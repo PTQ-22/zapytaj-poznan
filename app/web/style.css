@@ -54,6 +54,7 @@ button.step:hover b { text-decoration:underline }
 .pill { white-space:nowrap; flex:none; display:inline-flex; align-items:center; gap:12px; min-height:36px; margin-top:12px; padding:6px 6px 6px 16px; border-radius:999px; background:var(--accent); color:#fff; font-size:13px; font-weight:500 }
 .pill::after { content:"\2192"; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#fff; color:var(--accent) }
 .pill:hover { background:#003d26 }
+.pill.next { margin:0 0 0 auto; animation:rise .3s both }
 .grey { min-height:32px; padding:6px 14px; border-radius:999px; background:var(--fill2); font-size:13px }
 .grey:hover { background:var(--line2) }
 .composer { display:flex; align-items:flex-end; gap:8px; margin:0 24px 24px; padding:8px 8px 8px 16px; border:1px solid var(--line); border-radius:16px }

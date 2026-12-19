@@ -1,0 +1,76 @@
+{
+ "czy warto spowolnic auta przed przejazdem rowerowym przy rondzie srodka?": {
+  "u": {
+   "vehicle": 0,
+   "age": null,
+   "time": null,
+   "topic": null,
+   "cars": true,
+   "area": null,
+   "street": "Jana Pawła Ii",
+   "road": true,
+   "fibre": "here",
+   "place": "ul. Jana Pawła II"
+  },
+  "is_proposal": true,
+  "statement": "Ta osoba popiera spowolnienie samochodów przed przejazdem rowerowym przy rondzie Śródka.",
+  "touched": {
+   "label": "Rowerzyści i kierowcy przy rondzie Śródka",
+   "where": {
+    "transport": [
+     "rower",
+     "auto"
+    ]
+   }
+  }
+ },
+ "czy wprowadzic limit 12 km/h dla hulajnog w centrum i zakaz wypozyczen w weekendowe noce?": {
+  "u": {
+   "vehicle": 1,
+   "age": null,
+   "time": "wn",
+   "topic": null,
+   "cars": false,
+   "area": "Stare Miasto",
+   "street": null,
+   "road": true,
+   "fibre": null,
+   "place": "Stare Miasto"
+  },
+  "is_proposal": true,
+  "statement": "Ta osoba popiera wprowadzenie limitu 12 km/h dla hulajnóg w centrum i zakaz wypożyczeń hulajnóg w weekendowe noce.",
+  "touched": {
+   "label": "Użytkownicy hulajnóg w centrum",
+   "where": {
+    "transport": [
+     "hulajnoga"
+    ],
+    "osiedle": [
+     "Stare Miasto"
+    ]
+   }
+  }
+ },
+ "czy rozdawac dzieciom kaski w szkolach?": {
+  "u": {
+   "vehicle": null,
+   "age": 0,
+   "time": null,
+   "topic": "kask",
+   "cars": false,
+   "area": null,
+   "street": null,
+   "road": false,
+   "fibre": null,
+   "place": null
+  },
+  "is_proposal": true,
+  "statement": "Ta osoba popiera rozdawanie dzieciom kasków w szkołach.",
+  "touched": {
+   "label": "Rodzice dzieci",
+   "where": {
+    "dzieci": true
+   }
+  }
+ }
+}

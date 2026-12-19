@@ -181,7 +181,8 @@ function progress(e, k, f) {
   return 'Sprawdzam, czy mamy pomiar z tej ulicy…'
 }
 
-if (location.search.includes('fast')) setTimeout(() => { for (const k in PACE) PACE[k] *= .04 })  // tryb testowy: bez czekania na animacje
+const FAST = location.search.includes('fast')
+if (FAST) setTimeout(() => { for (const k in PACE) PACE[k] *= .04 })  // tryb testowy: bez czekania na animacje
 window.__zp = thread
 const PACE = {intro: 2600, people: 4200, health: 4600, police: 4200, fibre: 2600, context: 3400, gap: 700, hold: 3200}
 
@@ -189,10 +190,19 @@ function run(e) {
   const id = ++runId
   current = e
   e.order.forEach(k => e.state[k] = e.apply[k] ? 'wait' : 'off')
-  e.tab = null; e.live = null
+  e.tab = null; e.live = null; e.pause = null
   chat(); sheet()
   send.disabled = true
   let i = 0
+  // Po każdym etapie program czeka na „Dalej”, żeby dało się obejrzeć wynik. W trybie testowym (?fast) idzie sam.
+  const pause = go => {
+    if (FAST) return setTimeout(go, PACE.gap)
+    let j = i
+    while (j < e.order.length && e.state[e.order[j]] === 'off') j++
+    e.pause = {label: j === e.order.length ? 'Pokaż wniosek' : 'Dalej: ' + SOURCES[e.order[j]][0], go: () => { e.pause = null; $('[data-next]')?.remove(); go() }}
+    $('.tabs .spin')?.remove()  // ekran etapu zostaje bez przerysowania, dochodzi tylko przycisk
+    $('.tabs')?.insertAdjacentHTML('beforeend', `<button class="pill next" data-next>${e.pause.label}</button>`)
+  }
   const next = () => {
     if (id !== runId) return
     while (i < e.order.length && e.state[e.order[i]] === 'off') i++
@@ -216,11 +226,11 @@ function run(e) {
       const sim = k === 'people' && e.sim && !e.sim.failed ? e.sim : null
       if (performance.now() - start < length || (sim && (!sim.result || performance.now() - sim.at < PACE.hold))) return requestAnimationFrame(tick)
       e.state[k] = 'done'; i++
-      chat(); setTimeout(next, PACE.gap)
+      chat(); pause(next)
     }
     requestAnimationFrame(tick)
   }
-  setTimeout(next, PACE.intro)
+  setTimeout(() => id === runId && pause(next), PACE.intro)
 }
 
 function answer(e) {
@@ -379,7 +389,7 @@ function sheet() {
   } else body = `<div class="body ${live ? 'live' : ''} ${k === 'fibre' ? 'wide' : ''}"><section class="section">
       <div class="under"><span class="eyebrow">${info(e, k)[0]}</span>${kind(k)}</div>${{people, health, police, fibre, context}[k](e)}</section>${side(e, k)}</div>`
   file.innerHTML = `<div><span class="eyebrow">Pytanie</span><h1>${esc(e.question)}</h1></div>
-    <div class="tabs">${tab('summary', 'Wniosek')}${e.order.map(key => tab(key, SOURCES[key][0])).join('')}</div>${body}`
+    <div class="tabs">${tab('summary', 'Wniosek')}${e.order.map(key => tab(key, SOURCES[key][0])).join('')}${e.pause ? `<button class="pill next" data-next>${e.pause.label}</button>` : ''}</div>${body}`
   if (k === 'fibre') stopPlayer = mountPlayer(tracks)
   animate(live)
   file.scrollTop = 0
@@ -642,6 +652,7 @@ document.addEventListener('click', ev => {
   const target = ev.target.closest('button')
   if (!target || !data) return
   const d = target.dataset
+  if ('next' in d) { current?.pause?.go(); return }
   if (d.layer) { const on = target.getAttribute('aria-pressed') !== 'true'; target.setAttribute('aria-pressed', on); target.closest('figure').classList.toggle('hide-' + d.layer, !on); return }
   if (d.preset) { if (!send.disabled) ask(presets[+d.preset][1]); return }
   if (d.open) {
@@ -683,3 +694,6 @@ try {
   file.innerHTML = '<p class="loading">Nie udało się wczytać danych. Sprawdź, czy strona działa przez serwer HTTP, i odśwież.</p>'
   console.error(error)
 }
+
+// Enter albo strzałka w prawo przechodzi do następnego etapu, gdy program czeka na „Dalej”.
+document.addEventListener('keydown', ev => { if (current?.pause && (ev.key === 'Enter' || ev.key === 'ArrowRight') && !ev.isComposing) { ev.preventDefault(); current.pause.go() } })

@@ -1,3 +1,4 @@
+import pathlib
 """Serwer aplikacji „Zapytaj Poznań”: ekran z app/web i trzy usługi liczące na modelach PCSS.
 Uruchomienie: python3 app/server.py [port]   (domyślnie 8000). Tylko biblioteka standardowa."""
 import hashlib, json, sys, threading, urllib.parse, urllib.request
@@ -62,8 +63,14 @@ def describe(where):
     return text[:1].upper() + text[1:] if text else 'Wszyscy'
 
 
+PINNED = json.loads((pathlib.Path(__file__).parent / 'data' / 'presets.json').read_text(encoding='utf-8'))
+
+
 def understand(q):
     """Rozumienie pytania (pamiętane) plus położenie nazwanego miejsca (pamiętane osobno; nieudane szukanie ponawiamy przy następnym pytaniu)."""
+    pinned = PINNED.get(language.norm(q))
+    if pinned:  # gotowe pytania mają stałe rozumienie, żeby wynik na pokazie nie zależał od chwilowej odpowiedzi modelu
+        return json.loads(json.dumps(pinned))
     res = cached('understand4', language.norm(q), lambda: language.understand(q) or language.understand(q, model=BACKUP_MODEL))
     if res and not res.get('off_topic'):
         try:
