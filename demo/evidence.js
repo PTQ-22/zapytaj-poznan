@@ -11,11 +11,13 @@ const checklist = () => checks.map(([title,text],i)=>`<label class="check">
 function hospitalView() {
   return `<section class="sheet">
     <div class="eyebrow">${icon('hospital')}Szpital · SOR · Cały Poznań</div>
-    <div class="heading"><h1>Co mówi szpital?</h1><span class="tag">≈ 9 tys. notatek syntetycznych</span></div>
-    <p>Notatki nie zawierają lokalizacji. Pokazują mechanizmy urazów w całym mieście, a nie pacjentów z wybranego przejazdu.</p>
+    <div class="heading"><h1>Co dzieje się z poszkodowanymi?</h1><span class="tag">≈ 9 tys. notatek syntetycznych</span></div>
+    <p>Policja zapisuje zdarzenia, do których ją wezwano, głównie z udziałem auta. Szpital widzi każdego, kto trafił na SOR, także po samotnym upadku. Lekarz zapisuje to jednak wolnym tekstem, więc najpierw trzeba go odczytać.</p>
     ${src('synt','Szpital WCMC · 9 039 notatek SOR · 8 100 przypadków · bez lokalizacji')}
+    <h3 class="sub num"><b>1</b>Zamieniamy tekst notatek na dane</h3>
     ${noteCard()}
     <div id="findings" class="${notesRead?'':'wait'}">
+    <h3 class="sub num"><b>2</b>Co wychodzi z 9 039 notatek z całego miasta</h3>
     <div class="columns">
       <article class="box">
         <h2>Ryzyko skierowania</h2>
@@ -27,12 +29,14 @@ function hospitalView() {
         <div class="ring-row"><div class="ring">64%</div><div><h3>wszystkich skierowań wynika z upadków</h3>
           <p>Rzadziej prowadzą do skierowania, ale jest ich znacznie więcej.</p></div></div>
       </article>
-      ${whoCard()}
+      ${mechCard()}
     </div>
+    <h3 class="sub num"><b>3</b>Co z tego wynika dla miejsca: ${place.n}</h3>
+    <p>Notatki nie mają adresu, więc nie wiemy, które urazy są z tego przejazdu. Dlatego bierzemy to, co najczęściej szkodzi ludziom w całym mieście, i zamieniamy na listę rzeczy do sprawdzenia na miejscu.</p>
     <div class="columns">
       <article class="box" style="grid-column:1/-1">
         <div class="between"><h2>Co sprawdzić na miejscu?</h2><span id="counter" class="tag">${selectedChecks.size} / 4</span></div>
-        <p>${place.n} · lista do wizji lokalnej</p>
+        <p>Lista do wizji lokalnej</p>
         ${checklist()}
       </article>
     </div>

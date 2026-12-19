@@ -102,18 +102,16 @@ function readNotes() {
   }
   step()
 }
-const whoCard = () => `<article class="box">
-  <h2>Kto trafia na SOR?</h2>
-  <p>8 100 przypadków z całego miasta</p>
-  <div class="groups wide">
-    <div>Rower${bar(74)}<b>74%</b></div>
-    <div>Hulajnoga${bar(26)}<b>26%</b></div>
+const mechCard = () => `<article class="box">
+  <h2>Jak dochodzi do urazu?</h2>
+  <p>8 100 przypadków · rower 74%, hulajnoga 26%</p>
+  <div class="groups wide mech">
+    <div>Upadek${bar(79.5)}<b>79,5%</b></div>
+    <div>Potrącenie${bar(9.5,'red')}<b>9,5%</b></div>
+    <div>Zderzenie${bar(3.2,'red')}<b>3,2%</b></div>
+    <div>Nieustalony${bar(7.7)}<b>7,7%</b></div>
   </div>
-  <div class="facts">
-    <div><b>38%</b><span>poszkodowanych na hulajnogach ma mniej niż 16 lat (wszystkie hulajnogi, także dziecięce)</span></div>
-    <div><b>6,4%</b><span>rowerzystów 60+ dostaje skierowanie do szpitala, przy 3,5% dla wszystkich</span></div>
-    <div><b>72%</b><span>notatek nie mówi nic o kasku. Tego pola brakuje najczęściej.</span></div>
-  </div>
+  <p class="verdict"><b>Tego policja nie widzi:</b> cztery na pięć urazów to upadki, zwykle bez udziału auta i bez wezwania policji.</p>
 </article>`
 const clockCards = () => `<div class="mini">
   <article class="box"><small>Zegar wypadków · lata</small><b>78%</b><p>szans na kwartał bez zdarzenia przy Śródce, nawet bez żadnej zmiany</p></article>

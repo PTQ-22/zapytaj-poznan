@@ -145,16 +145,20 @@ function results() {
 }
 function placesPanel() {
   return `<div class="eyebrow"><i></i>Rower i hulajnoga · Policja</div>
-    <h1>${finished?'25 kolejnych miejsc':'Gdzie wraca ryzyko?'}</h1>
-    <p>Do końca 2021 roku przy 26 przejazdach rowerowych doszło do co najmniej 3 zdarzeń. Wybierz jeden z nich, żeby przejść dalej.</p>
+    <h1>${finished?'25 kolejnych miejsc':'Gdzie zdarzenia się powtarzają?'}</h1>
+    <ol class="how">
+      <li>Każde zdarzenie z rowerem lub hulajnogą z bazy policji przypisujemy do najbliższego przejazdu rowerowego (do 20 m).</li>
+      <li>Zaznaczamy <b>26 przejazdów</b>, przy których w latach 2018–2021 były co najmniej 3 zdarzenia.</li>
+      <li>Sprawdzamy, czy w latach 2022–2024 doszło tam do kolejnych.</li>
+    </ol>
     <div class="box timeline">
-      <div class="between"><h3>Historia zdarzeń</h3><b id="years"></b></div>
+      <div class="between"><h3>Test na kolejnych latach</h3><b id="years"></b></div>
       <input type="range" min="2021" max="2024" value="${year}" id="year" aria-label="Pokaż zdarzenia do roku">
       <div class="ticks">${[2021,2022,2023,2024].map(y=>`<button data-year="${y}">${y}</button>`).join('')}</div>
       ${action('years','', 'primary')}
     </div>
     <div id="recurrence"></div>
-    <div class="between"><h3>Przejazdy</h3>${action('all',`Wszystkie (26) ${icon('list',17)}`)}</div>
+    <div class="between"><h3>Wybierz przejazd do analizy</h3>${action('all',`Wszystkie (26) ${icon('list',17)}`)}</div>
     <div id="sites"></div>`
 }
 function siteRow(p) {
@@ -167,11 +171,12 @@ function updateYear() {
   $('#year').value=year
   $('#years').textContent='2018–'+year
   const n=data.przejazdy.filter(p=>p.zd.some(z=>z[2]>2021&&z[2]<=year)).length
-  $('[data-action=years]').innerHTML=timer?icon('pause')+' Pauza':year===2024?icon('replay')+' Odtwórz ponownie':icon('play',17)+' Odtwórz lata 2022–2024'
-  $('#recurrence').innerHTML=`<div class="result"><strong>${year===2021?26:n+'<em> / 26</em>'}</strong><span>${year===2021?'przejazdów<br>do obserwacji':'przejazdów z kolejnym<br>zdarzeniem od 2022 r.'}</span></div>`+
+  $('[data-action=years]').innerHTML=timer?icon('pause')+' Pauza':year===2024?icon('replay')+' Odtwórz ponownie':icon('play',17)+' Sprawdź lata 2022–2024'
+  $('#recurrence').innerHTML=`<div class="result"><strong>${year===2021?26:n+'<em> / 26</em>'}</strong><span>${year===2021?'przejazdów z co najmniej<br>3 zdarzeniami do 2021 r.':'z nich miało kolejne<br>zdarzenie od 2022 r.'}</span></div>`+
     (year===2024?`<h3>Średnia na przejazd · 2022–2024</h3>
-      <div class="groups"><div>Wcześniej ≥ 3${bar(92,'red')}<b>2,3</b></div><div>Wcześniej 1–2${bar(24)}<b>0,6</b></div></div>`:
-      '<p>Przesuń suwak lub uruchom odtwarzanie, żeby zobaczyć, gdzie doszło do kolejnych zdarzeń.</p>')
+      <div class="groups"><div>Wcześniej ≥ 3${bar(92,'red')}<b>2,3</b></div><div>Wcześniej 1–2${bar(24)}<b>0,6</b></div></div>
+      <p class="verdict"><b>Wniosek:</b> miejsca z historią zdarzeń to te, gdzie będą następne. To lista przejazdów do zajęcia się w pierwszej kolejności.</p>`:
+      '<p>Liczba w kółku na mapie to liczba zdarzeń przy przejeździe.</p>')
   $('#sites').innerHTML=ordered().slice(finished?1:0,finished?3:2).map(siteRow).join('')
   drawMap()
 }

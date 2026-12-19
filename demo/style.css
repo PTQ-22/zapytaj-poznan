@@ -443,3 +443,12 @@ small.step {text-transform:uppercase;letter-spacing:.07em;font-size:.66rem;font-
 #findings .bar i {transition:width 1s ease-out}
 #findings.wait .bar i {width:0!important}
 @media (max-width:960px) {.readgrid,.readbar {grid-template-columns:1fr}.readbar b {text-align:left}}
+
+/* --- kroki 2 i 3: opis metody i numerowane sekcje --- */
+.how {margin:0;padding-left:1.25em;display:grid;gap:7px;font-size:.9rem;line-height:1.4;color:var(--muted)}
+.how b {color:var(--ink)}
+.verdict {border-left:3px solid var(--blue);padding:8px 12px;background:var(--ground);border-radius:0 10px 10px 0;font-size:.9rem;line-height:1.4;color:var(--ink)}
+.sub.num {display:flex;align-items:center;gap:12px;font-size:1.2rem;margin:34px 0 4px}
+.sub.num b {display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:.95rem;flex:none}
+.sub.num+p {margin:6px 0 0}
+.groups.mech>div {grid-template-columns:110px 1fr 58px}

@@ -59,6 +59,7 @@ Symulacja mieszkańców:
 - Przeliczenie 42 minut nagrania (292 ślady, 82 z 127 długich powyżej 50 km/h) pochodzi z recenzji i nie zostało odtworzone.
 - Symulacja mieszkańców nie ma walidacji. Kandydat na punkt odniesienia: raport Rowerowego Poznania z 12.11.2026 (z recenzji, niezweryfikowany).
 - Notatki SOR nie mają lokalizacji, więc urazów nie da się położyć na mapie. Postulat do szpitala: jedno pole z miejscem zdarzenia.
+- **Danych GUS nikt jeszcze nie pobrał.** Profile „wg GUS” to założenie koncepcji. W demo kropki mieszkańców są tylko rozłożone według liczby mieszkańców osiedli z miejskiego pliku osiedli. API BDL GUS działa bez klucza, więc da się to uzupełnić.
 - W demo poparcie grup jest wpisane na sztywno i nie wynika z kolorów kropek.
 - Skrypt pitchu trzeba przepisać pod pięć kroków. Nazwa nie jest ostateczna.
 
