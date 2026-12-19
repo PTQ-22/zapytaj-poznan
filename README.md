@@ -7,14 +7,14 @@ Zespół świadomie nie buduje działającej aplikacji. Dopracowuje pomysł, pit
 ## Od czego zacząć
 
 1. [KONCEPCJA.md](KONCEPCJA.md) – aktualny pomysł, sprawdzone liczby, ograniczenia, otwarte sprawy. Czytaj najpierw.
-2. [demo/](demo/) – makieta aplikacji (statyczna strona).
+2. [demo_v3/](demo_v3/) – aktualna makieta: jedna sprawa urzędu (osobne zielone na przejazdach), etapy w kolejności miejsce → zakres audytu → konsultacje → pomiar → karta decyzji. [demo/](demo/) to poprzednia wersja, zostawiona do porównania.
 3. [research/](research/) – materiały, z których pomysł powstał. Część jest starsza niż obecna koncepcja, patrz uwagi w `research/README.md`.
 4. [tools/](tools/) – skrypty, którymi liczono dane. Bez danych źródłowych się nie uruchomią.
 
 ## Uruchomienie demo
 
 ```sh
-cd demo && python3 -m http.server 8000
+cd demo_v3 && python3 -m http.server 8000
 ```
 
 Otwórz http://localhost:8000. Serwer jest potrzebny, bo strona wczytuje `data.json`.

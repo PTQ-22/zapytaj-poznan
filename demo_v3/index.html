@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zapytaj Poznań · Karta decyzji dla miasta</title>
+  <meta name="claude:search" content="Makieta dla urzędu: od mapy przejazdów i notatek SOR przez konsultacje i światłowód do decyzji o osobnym zielonym na Śródce.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./art.js"></script>
+  <script defer src="./map.js"></script>
+  <script defer src="./fiber.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <button class="brand" data-action="home" aria-label="Zapytaj Poznań, początek">
+      <svg viewBox="0 0 40 42" width="38" height="40" aria-hidden="true">
+        <path fill="currentColor" d="M20 42C13 35 2 28 2 18a18 18 0 1 1 36 0c0 10-11 17-18 24"/>
+        <path stroke="var(--lime)" stroke-width="4.5" d="M20 6v24M9.6 12l20.8 12m0-12L9.6 24"/>
+      </svg>
+      Zapytaj Poznań
+    </button>
+    <div class="case"><span>Sprawa urzędu</span>Osobne zielone na przejazdach rowerowych</div>
+    <div class="actions"></div>
+  </header>
+  <nav aria-label="Przygotowanie decyzji"></nav>
+  <main><p>Wczytuję dane Poznania…</p></main>
+  <footer></footer>
+  <dialog aria-labelledby="dialog-title"></dialog>
+</body>
+</html>
