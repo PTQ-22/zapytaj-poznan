@@ -1,0 +1,77 @@
+B1 650 mediana odl. do srodka przejazdu 157 m; <=30 m 4.6% (30/650) <=60 m 15.2% (99/650)
+rower+auto bez B1 600 mediana odl. do srodka przejazdu 217 m; <=30 m 5.3% (32/600) <=60 m 9.7% (58/600)
+B1 a rodzaj pojazdu: z rowerem/hul 626 z 650
+przyczyny kierowcow aut przy B1 [('A2_2015', 293), ('02', 246), ('07', 10), ('11', 9), ('B2', 3)]
+B1 udzial wg lat (wsrod rower/hul+auto):
+   2018 23.3% (72/309)
+   2019 27.3% (75/275)
+   2020 23.8% (68/286)
+   2021 26.5% (73/275)
+   2022 28.2% (102/362)
+   2023 29.6% (108/365)
+   2024 25.5% (100/392)
+rower 60+ wszystkie role hosp 6.4% (47/740) zlam 20.5% (152/740)
+rower 60+ kier+niejasna hosp 6.2% (45/721) zlam 20.4% (147/721)
+[notatki] rower 60+ hosp 6.0% (50/838) zlam 20.5% (172/838)
+hul 60+ wszystkie role 1.7% (33/1989) <16 37.6% (748/1989) <13 25.0% (498/1989)
+  szpital 0-12 1349 hosp 3.3% (45/1349) zlam 17.5% (236/1349)
+  szpital 13-15 635 hosp 2.4% (15/635) zlam 13.7% (87/635)
+  szpital 16-18 409 hosp 2.7% (11/409) zlam 16.4% (67/409)
+  szpital 19-29 1370 hosp 3.5% (48/1370) zlam 17.0% (233/1370)
+  szpital 30-44 1754 hosp 2.5% (44/1754) zlam 15.6% (273/1754)
+  szpital 45-59 1006 hosp 3.0% (30/1006) zlam 17.2% (173/1006)
+  szpital 60+ 707 hosp 5.8% (41/707) zlam 20.2% (143/707)
+pogoda od 2022-01-01T00:00 do 2026-10-31T23:00
+
+Pierwszy cieply dzien weekendowy (tmax>=18) i porownanie z dniami weekendowymi o podobnej temp. (+-2C) w ciagu kolejnych 8 tygodni
+  szpital 2022: 2022-04-30 tmax 18C deszcz 0.0mm  przypadkow/dzien 4.5  vs podobne weekendy 4.2 (n=4)
+  szpital 2023: 2023-04-22 tmax 19C deszcz 0.0mm  przypadkow/dzien 3.0  vs podobne weekendy 5.5 (n=6)
+  szpital 2024: 2024-03-30 tmax 22C deszcz 0.0mm  przypadkow/dzien 4.0  vs podobne weekendy 5.8 (n=4)
+  szpital 2025: 2025-04-13 tmax 21C deszcz 0.0mm  przypadkow/dzien 6.0  vs podobne weekendy 9.0 (n=2)
+  szpital 2026: 2026-04-05 tmax 22C deszcz 4.8mm  przypadkow/dzien 2.0  vs podobne weekendy 9.3 (n=3)
+  policja 2022: 2022-04-30 tmax 18C deszcz 0.0mm  przypadkow/dzien 0.0  vs podobne weekendy 1.2 (n=4)
+  policja 2023: 2023-04-22 tmax 19C deszcz 0.0mm  przypadkow/dzien 0.5  vs podobne weekendy 1.5 (n=6)
+  policja 2024: 2024-03-30 tmax 22C deszcz 0.0mm  przypadkow/dzien 1.0  vs podobne weekendy 1.5 (n=4)
+
+Policja: zdarzenia rower/hul na dzien wg tmax (2022-2024)
+  tmax -5..0C dni 33 policja 0.64/dzien szpital 1.30/dzien  ratio szpital/policja 2.0
+  tmax 0..5C dni 157 policja 0.57/dzien szpital 1.59/dzien  ratio szpital/policja 2.8
+  tmax 5..10C dni 192 policja 0.67/dzien szpital 2.36/dzien  ratio szpital/policja 3.5
+  tmax 10..15C dni 170 policja 0.85/dzien szpital 3.19/dzien  ratio szpital/policja 3.7
+  tmax 15..20C dni 170 policja 1.36/dzien szpital 4.52/dzien  ratio szpital/policja 3.3
+  tmax 20..25C dni 199 policja 1.90/dzien szpital 6.12/dzien  ratio szpital/policja 3.2
+  tmax 25..30C dni 132 policja 1.95/dzien szpital 7.42/dzien  ratio szpital/policja 3.8
+  tmax 30..35C dni 43 policja 2.00/dzien szpital 8.95/dzien  ratio szpital/policja 4.5
+  tmax>=15 roboczy: policja 2.03 szpital 6.00
+  tmax>=15 weekend: policja 1.08 szpital 6.55
+  tmax>=15 sucho: dni 378 policja 1.84 szpital 6.55
+  tmax>=15 deszcz>=2mm: dni 80 policja 1.38 szpital 5.21
+
+Godzina: policja% | szpital%
+  00   0.3 |   2.2
+  01   0.4 |   1.2
+  02   0.3 |   0.7
+  03   0.3 |   0.8
+  04   0.2 |   0.4
+  05   1.2 |   0.2
+  06   3.5 |   0.8
+  07   7.5 |   1.3
+  08   6.0 |   3.4
+  09   4.4 |   4.7
+  10   3.6 |   5.6
+  11   4.5 |   6.1
+  12   5.1 |   5.3
+  13   6.0 |   5.7
+  14   8.3 |   5.4
+  15   9.4 |   5.2
+  16  10.7 |   8.4
+  17   8.3 |   6.6
+  18   6.9 |   7.1
+  19   5.1 |   7.0
+  20   3.6 |   7.3
+  21   2.3 |   6.4
+  22   1.3 |   4.8
+  23   0.9 |   3.3
+Dzien tyg policja ['16.4', '15.5', '17.1', '16.9', '17.0', '9.5', '7.7'] szpital ['15.2', '15.0', '13.2', '13.1', '14.0', '15.2', '14.4']
+szpital dorosli 19-59 dni robocze godz 7-9: 5.8% (181/3117)  policja wszyscy 7-9: 13.5% (356/2641)
+szpital: potracenie/zderzenie 12.8% (1035/8100)

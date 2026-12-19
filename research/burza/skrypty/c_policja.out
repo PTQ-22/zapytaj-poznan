@@ -1,0 +1,148 @@
+zdarzenia ogolem 56871 z rowerem/hulajnoga 2641 rower 2404 hulajnoga 264
+
+== ROCZNIE ==
+rok  zdarz_rower zdarz_hul  ranni_rowerz ranni_hul  w tym ciezko+zab  zabici  udzial_z_motor
+2018 347 0 154 0 61 1 89.0% (309/347)
+2019 317 0 161 0 49 1 86.8% (275/317)
+2020 327 0 141 0 45 2 87.5% (286/327)
+2021 314 0 83 0 31 1 87.6% (275/314)
+2022 346 84 130 32 60 1 85.8% (362/422)
+2023 371 78 126 24 54 1 82.8% (365/441)
+2024 382 102 123 37 51 1 82.9% (392/473)
+ranni kierujacy rower/hul ogolem 1011 na rok 144.4
+hulajnoga: kierujacy ogolem 262 <16 13
+udzial z pojazdem silnikowym (wszystkie zdarzenia rower/hul) 85.7% (2264/2641)
+
+== PIESI: kto ich rani? ==
+piesi vs rower/hulajnoga (bez pojazdu silnikowego): zdarzen 165, pieszych 172, rannych/zab 68 (9.7/rok), ciezko+zab 25, zabitych 0; wiek rannych: 60+ 35.3% (24/68), 70+ 17.6% (12/68), <16 29.4% (20/68), mediana 40.0
+  - rower: zdarzen 143, pieszych 150, rannych/zab 56 (8.0/rok), ciezko+zab 20, zabitych 0; wiek rannych: 60+ 32.1% (18/56), 70+ 19.6% (11/56), <16 30.4% (17/56), mediana 33.0
+  - hulajnoga (2022-24): zdarzen 22, pieszych 22, rannych/zab 12 (1.7/rok), ciezko+zab 5, zabitych 0; wiek rannych: 60+ 50.0% (6/12), 70+ 8.3% (1/12), <16 25.0% (3/12), mediana 57.5
+piesi vs pojazd silnikowy: zdarzen 1875, pieszych 1981, rannych/zab 1140 (162.9/rok), ciezko+zab 476, zabitych 46; wiek rannych: 60+ 25.6% (291/1135), 70+ 12.5% (142/1135), <16 11.2% (127/1135), mediana 39
+rocznie piesi ranni przez rower/hul vs silnikowe:
+  2018 lekkie 11 ciezko 3 | silnikowe 227 ciezko 89
+  2019 lekkie 8 ciezko 1 | silnikowe 258 ciezko 108
+  2020 lekkie 8 ciezko 1 | silnikowe 157 ciezko 64
+  2021 lekkie 9 ciezko 8 | silnikowe 120 ciezko 57
+  2022 lekkie 5 ciezko 4 | silnikowe 118 ciezko 58
+  2023 lekkie 12 ciezko 3 | silnikowe 131 ciezko 47
+  2024 lekkie 15 ciezko 5 | silnikowe 129 ciezko 53
+piesi 60+ ranni: przez rower/hul 24 przez pojazdy silnikowe 291 (ciezko/zab przez silnikowe 154 )
+ranni kierujacy rower/hul 60+ 112
+
+== PROPORCJE: wszyscy ranni/zabici w Poznaniu 2018-2024 ==
+  kierowca/pasazer pojazdu silnikowego: ranni+zab 3085 (58.1%), ciezko+zab 663, zabici 55
+  pieszy (pojazd silnikowy/inne): ranni+zab 1140 (21.5%), ciezko+zab 476, zabici 46
+  rowerzysta: ranni+zab 921 (17.4%), ciezko+zab 322, zabici 8
+  hulajnoga: ranni+zab 94 (1.8%), ciezko+zab 29, zabici 0
+  pieszy (sprawca: rower/hul): ranni+zab 68 (1.3%), ciezko+zab 25, zabici 0
+  razem 5308 ciezko+zab 1515 zabici 109
+
+== KTO ZAWINIL (rower vs samochod) ==
+zdarzenia rower/hul + pojazd silnikowy 2264 {'kierowca auta': 1432, 'rowerzysta/hul': 742, 'brak': 80, 'oboje': 10}
+  rower 2066 {'kierowca': '64.2% (1326/2066)', 'lekki': '31.8% (658/2066)', 'brak': '3.5% (72/2066)', 'oboje': '0.5% (10/2066)'}
+     2018 kierowca winny 64.1% (198/309)
+     2019 kierowca winny 65.1% (179/275)
+     2020 kierowca winny 62.6% (179/286)
+     2021 kierowca winny 62.2% (171/275)
+     2022 kierowca winny 68.5% (200/292)
+     2023 kierowca winny 65.7% (203/309)
+     2024 kierowca winny 64.4% (206/320)
+  hul 198 {'lekki': '42.4% (84/198)', 'kierowca': '53.5% (106/198)', 'brak': '4.0% (8/198)'}
+     2022 kierowca winny 55.7% (39/70)
+     2023 kierowca winny 55.4% (31/56)
+     2024 kierowca winny 50.0% (36/72)
+najczestsze przyczyny kierowcow aut w zdarzeniach z rowerem: [('02', 725), ('A2_2015', 331), ('07', 83), ('B2', 42), ('03', 40), ('09', 25), ('13', 18), ('04', 16)]
+najczestsze przyczyny rowerzystow: [('02', 330), ('04', 70), ('B2', 64), ('11', 54), ('01', 46), ('07', 37), ('13', 22), ('12', 15)]
+najczestsze przyczyny hulajnogistow: [('02', 43), ('01', 21), ('11', 15), ('B1', 13), ('04', 11), ('B2', 8), ('05', 8), ('A3', 3)]
+
+== MIEJSCE: charakter, rodzaj zdarzenia ==
+chmz rower/hul [('A1', 1097), ('B1', 626), ('A3_2015', 365), ('10', 273), ('01', 200), ('A6_2015', 28), ('14', 15), ('A4', 15)]
+chmz wszystkie [('A1', 44053), ('A6_2015', 7075), ('01', 1331), ('11', 1108), ('10', 906), ('B1', 650), ('A3_2015', 546), ('A4', 474)]
+B1 (prawdop. przejazd dla rowerzystow) wsrod rower/hul+silnik: 26.4% (598/2264)
+szrd rower/hul+silnik [('02', 1774), ('01', 155), ('03', 115), ('12', 97), ('05', 71)]
+predkosc dopuszczalna: rower/hul vs wszystkie
+  20 5.9% (157/2641) vs 10.4% (5937/56871)
+  30 9.5% (250/2641) vs 7.2% (4102/56871)
+  40 1.7% (46/2641) vs 1.9% (1061/56871)
+  50 80.4% (2124/2641) vs 71.3% (40572/56871)
+  60 0.6% (17/2641) vs 1.1% (599/56871)
+  70 1.4% (38/2641) vs 5.4% (3079/56871)
+  v<=30 2018 13.3% (46/347) wszystkie 15.2% (1398/9174)
+  v<=30 2019 15.5% (49/317) wszystkie 15.8% (1462/9238)
+  v<=30 2020 11.6% (38/327) wszystkie 16.4% (1194/7276)
+  v<=30 2021 15.9% (50/314) wszystkie 16.0% (1240/7727)
+  v<=30 2022 15.9% (67/422) wszystkie 18.6% (1337/7201)
+  v<=30 2023 17.9% (79/441) wszystkie 21.9% (1653/7547)
+  v<=30 2024 16.9% (80/473) wszystkie 21.0% (1833/8708)
+ulice top (rower/hul): [('GRUNWALDZKA', 183), ('BUKOWSKA', 113), ('DOLNA WILDA', 83), ('DĄBROWSKIEGO', 75), ('GŁOGOWSKA', 58), ('HETMAŃSKA', 54), ('STRZESZYŃSKA', 51), ('BUŁGARSKA', 40), ('AL.SOLIDARNOŚCI', 40), ('KRAKOWSKA', 33), ('ROOSEVELTA', 31), ('STAROŁĘCKA', 30), ('MARCELIŃSKA', 28), ('GARBARY', 26), ('MIESZKA I', 26)]
+ulice top hulajnoga: [('GRUNWALDZKA', 20), ('BUKOWSKA', 13), ('ROOSEVELTA', 8), ('DOLNA WILDA', 6), ('ŚW.MARCIN', 5), ('PALACZA', 5), ('GŁOGOWSKA', 5), ('DROGA DĘBIŃSKA', 5), ('KRÓLOWEJ JADWIGI', 4), ('WIERZBIĘCICE', 4)]
+top10 ulic 2018-21 i ich liczby w 2022-24: [('GRUNWALDZKA', 86, 97), ('BUKOWSKA', 63, 50), ('DOLNA WILDA', 38, 45), ('DĄBROWSKIEGO', 35, 40), ('HETMAŃSKA', 26, 28), ('GŁOGOWSKA', 24, 34), ('AL.SOLIDARNOŚCI', 24, 16), ('STRZESZYŃSKA', 20, 31), ('BUŁGARSKA', 18, 22), ('KRAKOWSKA', 18, 15)]
+udzial top10 ulic (2018-21) w zdarzeniach 2022-24: 28.3% (378/1336)
+
+== GODZINY / DNI / MIESIACE (policja) ==
+godz 0:0.3 1:0.4 2:0.3 3:0.3 4:0.2 5:1.2 6:3.5 7:7.5 8:6.0 9:4.4 10:3.6 11:4.5 12:5.1 13:6.0 14:8.3 15:9.4 16:10.7 17:8.3 18:6.9 19:5.1 20:3.6 21:2.3 22:1.3 23:0.9
+dzieci <16 jako kierujacy rower/hul w SEWIK: 143 z tego hul 13
+dzien tyg ['16.4', '15.5', '17.1', '16.9', '17.0', '9.5', '7.7']
+miesiac ['3.0', '2.9', '5.1', '6.5', '12.1', '14.9', '13.3', '12.2', '11.8', '8.6', '5.9', '3.8']
+wiek kierujacych rower 2392 {'0-12': '2.6', '13-15': '2.9', '16-18': '3.9', '19-29': '29.7', '30-44': '37.4', '45-59': '14.6', '60+': '9.0'}
+  ranni 918 {'0-12': '1.9', '13-15': '2.5', '16-18': '3.1', '19-29': '26.5', '30-44': '37.4', '45-59': '16.9', '60+': '11.9'}
+wiek kierujacych hul 245 {'0-12': '0.4', '13-15': '4.9', '16-18': '11.8', '19-29': '44.1', '30-44': '28.6', '45-59': '8.6', '60+': '1.6'}
+  ranni 93 {'0-12': '0.0', '13-15': '4.3', '16-18': '9.7', '19-29': '45.2', '30-44': '30.1', '45-59': '7.5', '60+': '3.2'}
+  ciezko+zab wsrod rannych kierujacych 0-12 35.3% (6/17)
+  ciezko+zab wsrod rannych kierujacych 13-15 25.9% (7/27)
+  ciezko+zab wsrod rannych kierujacych 16-18 27.0% (10/37)
+  ciezko+zab wsrod rannych kierujacych 19-29 27.0% (77/285)
+  ciezko+zab wsrod rannych kierujacych 30-44 37.2% (138/371)
+  ciezko+zab wsrod rannych kierujacych 45-59 38.3% (62/162)
+  ciezko+zab wsrod rannych kierujacych 60+ 45.5% (51/112)
+ogolem ciezko+zab wsrod rannych rower/hul 34.7% (351/1011)
+  2022-24 rower 35.9% (136/379)
+  2022-24 hul 31.2% (29/93)
+ciezko+zab noc 22-5 22.6% (12/53)
+ciezko+zab dzien 35.4% (339/958)
+szos rower/hul Counter({'01': 2206, '03': 295, '02': 122, '05': 18}) wszystkie Counter({'01': 42288, '03': 10118, '02': 3646, '05': 819})
+
+== OBYWATELSTWO (policja) ==
+  rower 2018 cudzoziemcy 4.8% (17/355) [('UK', 13), ('CA', 2), ('EG', 1), ('IT', 1)]
+  rower 2019 cudzoziemcy 5.9% (19/323) [('UK', 12), ('BI', 2), ('NL', 1), ('NG', 1)]
+  rower 2020 cudzoziemcy 4.6% (15/325) [('UK', 10), ('IT', 1), ('ZI', 1), ('RO', 1)]
+  rower 2021 cudzoziemcy 5.2% (16/305) [('UK', 6), ('BI', 2), ('GU', 2), ('TU', 2)]
+  rower 2022 cudzoziemcy 11.9% (41/345) [('UK', 24), ('BI', 9), ('TU', 2), ('UZ', 2)]
+  rower 2023 cudzoziemcy 18.3% (67/366) [('UK', 32), ('BI', 11), ('UZ', 4), ('TU', 3)]
+  rower 2024 cudzoziemcy 22.7% (84/370) [('UK', 53), ('BI', 4), ('GU', 4), ('NG', 4)]
+  hul 2022 cudzoziemcy 16.0% (12/75) [('UK', 6), ('US', 2), ('BI', 1), ('IR', 1)]
+  hul 2023 cudzoziemcy 13.3% (10/75) [('UK', 5), ('BI', 2), ('JO', 1), ('TU', 1)]
+  hul 2024 cudzoziemcy 16.8% (16/95) [('UK', 14), ('BI', 1), ('FR', 1)]
+  kierowcy aut 2018 cudzoziemcy 3.7% (569/15234)
+  kierowcy aut 2019 cudzoziemcy 4.7% (716/15313)
+  kierowcy aut 2020 cudzoziemcy 4.7% (534/11465)
+  kierowcy aut 2021 cudzoziemcy 5.5% (686/12395)
+  kierowcy aut 2022 cudzoziemcy 12.4% (1365/11019)
+  kierowcy aut 2023 cudzoziemcy 13.0% (1443/11085)
+  kierowcy aut 2024 cudzoziemcy 12.2% (1514/12458)
+  cudzoz. rowerzysci 2022-24 192 wieczor/noc 19-5 22.9% (44/192) mediana wieku 26 mezczyzni 84.9% (163/192) sprawca 53.6% (103/192)
+  PL rowerzysci 2022-24 889 wieczor/noc 19-5 13.8% (123/889) mediana wieku 36 mezczyzni 71.4% (635/889) sprawca 31.2% (277/889)
+  cudzoz. hulajnoga 38 wieczor/noc 19-5 34.2% (13/38) mediana wieku 22.5
+  PL hulajnoga 207 wieczor/noc 19-5 17.4% (36/207) mediana wieku 27
+
+== CZAS PRZYJAZDU POLICJI (min od zgloszenia) ==
+  wszystkie: n=49038 mediana 20 min, P75 35, P90 62, >30 min 30.8% (15081/49038)
+  wszystkie z rannymi: n=3981 mediana 17 min, P75 29, P90 50, >30 min 22.3% (886/3981)
+  kolizje bez rannych: n=45057 mediana 20 min, P75 35, P90 62, >30 min 31.5% (14195/45057)
+  rower/hul: n=2347 mediana 20 min, P75 34, P90 59, >30 min 29.4% (690/2347)
+  rower/hul z rannymi: n=952 mediana 18 min, P75 30, P90 53, >30 min 24.8% (236/952)
+  rower/hul bez pojazdu silnik.: n=344 mediana 19 min, P75 30, P90 57, >30 min 25.6% (88/344)
+  pieszy vs rower/hul: n=149 mediana 20 min, P75 35, P90 69, >30 min 34.2% (51/149)
+  pieszy vs silnikowy: n=1663 mediana 17 min, P75 28, P90 46, >30 min 21.0% (349/1663)
+  z rannymi 2018: n=245 mediana 16 min, P75 27, P90 51, >30 min 21.2% (52/245)
+  z rannymi 2019: n=940 mediana 15 min, P75 20, P90 30, >30 min 9.8% (92/940)
+  z rannymi 2020: n=623 mediana 15 min, P75 20, P90 29, >30 min 6.4% (40/623)
+  z rannymi 2021: n=477 mediana 21 min, P75 39, P90 70, >30 min 34.8% (166/477)
+  z rannymi 2022: n=555 mediana 22 min, P75 36, P90 64, >30 min 34.6% (192/555)
+  z rannymi 2023: n=537 mediana 21 min, P75 34, P90 59, >30 min 30.4% (163/537)
+  z rannymi 2024: n=604 mediana 20 min, P75 34, P90 61, >30 min 30.0% (181/604)
+  z rannymi godz 6-10: n=744 mediana 18 min, P75 27, P90 40, >30 min 19.9% (148/744)
+  z rannymi godz 10-14: n=903 mediana 17 min, P75 26, P90 40, >30 min 19.2% (173/903)
+  z rannymi godz 14-18: n=1236 mediana 19 min, P75 30, P90 58, >30 min 24.4% (302/1236)
+  z rannymi godz 18-22: n=737 mediana 18 min, P75 32, P90 68, >30 min 27.0% (199/737)
+  z rannymi godz 22-6: n=361 mediana 15 min, P75 23, P90 42, >30 min 17.7% (64/361)

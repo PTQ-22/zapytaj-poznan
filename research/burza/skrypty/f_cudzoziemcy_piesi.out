@@ -1,0 +1,33 @@
+kompletnosc SOBY wsrod rowerzystow-kierujacych wg roku:
+  2018 brak SOBY 1.4% (5/360) | OBCOKRAJOWIEC=T 2.8% (10/360) | obc pole puste 97.2% (350/360)
+  2019 brak SOBY 1.5% (5/328) | OBCOKRAJOWIEC=T 4.3% (14/328) | obc pole puste 95.7% (314/328)
+  2020 brak SOBY 4.7% (16/341) | OBCOKRAJOWIEC=T 3.2% (11/341) | obc pole puste 90.9% (310/341)
+  2021 brak SOBY 5.6% (18/323) | OBCOKRAJOWIEC=T 4.6% (15/323) | obc pole puste 26.0% (84/323)
+  2022 brak SOBY 5.2% (19/364) | OBCOKRAJOWIEC=T 11.0% (40/364) | obc pole puste 21.4% (78/364)
+  2023 brak SOBY 6.9% (27/393) | OBCOKRAJOWIEC=T 16.0% (63/393) | obc pole puste 26.2% (103/393)
+  2024 brak SOBY 5.9% (23/393) | OBCOKRAJOWIEC=T 20.6% (81/393) | obc pole puste 19.6% (77/393)
+cudzoz 192 weekend 21.4% (41/192) godz 7-9 6.2% (12/192) godz 17-22 37.0% (71/192) ranny 25.5% (49/192) ciezko 36.7% (18/49) z autem 84.9% (163/192) kask Counter({'H': 13})
+   ulice [('GRUNWALDZKA', 22), ('GŁOGOWSKA', 11), ('DĄBROWSKIEGO', 8), ('BUKOWSKA', 6), ('DOLNA WILDA', 6), ('KRÓLOWEJ JADWIGI', 5)]
+   przyczyny [('02', 38), ('04', 16), ('01', 15), ('11', 10), ('B1', 6)]
+PL 889 weekend 15.9% (141/889) godz 7-9 15.0% (133/889) godz 17-22 25.9% (230/889) ranny 37.1% (330/889) ciezko 35.8% (118/330) z autem 79.2% (704/889) kask Counter({'H': 32})
+   ulice [('GRUNWALDZKA', 59), ('BUKOWSKA', 36), ('DOLNA WILDA', 35), ('DĄBROWSKIEGO', 30), ('STRZESZYŃSKA', 25), ('HETMAŃSKA', 21)]
+   przyczyny [('02', 108), ('01', 30), ('04', 20), ('05', 20), ('07', 19)]
+cudzoz M 18-35 z autem 97 uznany za sprawce 53.6% (52/97)
+PL M 18-35 z autem 198 uznany za sprawce 20.7% (41/198)
+
+piesi vs rower/hul: zdarzen 165 chmz [('10', 93), ('A3_2015', 25), ('A1', 19), ('01', 15), ('B1', 6), ('A5', 2)] szrd [('04', 155), ('12', 8), ('10', 2)]
+  wina: pieszy (sppi) 40 rowerzysta/hul (spsz) 121
+  godz [(5, 1), (6, 4), (7, 5), (8, 7), (9, 10), (10, 4), (11, 8), (12, 15), (13, 18), (14, 18), (15, 12), (16, 15), (17, 17), (18, 13), (19, 7), (20, 5), (21, 3), (22, 3)]
+  ulice [('GŁOGOWSKA', 8), ('PÓŁWIEJSKA', 7), ('DĄBROWSKIEGO', 6), ('BUKOWSKA', 6), ('GRUNWALDZKA', 5), ('MOSTOWA', 4), ('KRÓLOWEJ JADWIGI', 4), ('BUŁGARSKA', 4)]
+  2018-20 vs 2022-24: lekkie 27 32
+  silnikowe ranni 2018-20 vs 2022-24 642 378
+
+kompletnosc czasu przyjazdu, zdarzenia z rannymi:
+  2018 z czasem 28.3% (245/866) mediana 16.2
+  2019 z czasem 100.0% (940/940) mediana 15.0
+  2020 z czasem 99.8% (623/624) mediana 15.0
+  2021 z czasem 100.0% (477/477) mediana 21.366666666666667
+  2022 z czasem 100.0% (555/555) mediana 22.3
+  2023 z czasem 100.0% (537/537) mediana 20.65
+  2024 z czasem 100.0% (604/604) mediana 20.483333333333334
+zgl==dt (do minuty) 17.2% (8766/50934)
