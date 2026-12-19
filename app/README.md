@@ -51,3 +51,9 @@ Znaczenie pól `u` jak w `demo_v6/engine.js` (`understand`). `statement`: neutra
 
 ### `app/data/sor_cube.json` (moduł `notes/`)
 Ten sam format co `sor` w `demo_v6/data.json`: wiersze `[vehicle, ageBand, timeBand, weekendNight, mech, helmet, alcohol, head, hosp, count]` (opis w `tools/buduj_dane_demo.py`).
+
+## Uruchomienie bez kluczy
+
+Katalog `app/cache/` jest w repozytorium. Zawiera zapamiętane odpowiedzi modeli PCSS dla pytań, które już zadano (rozumienie pytania, odpowiedzi profili, wniosek, położenie miejsca). Bez pliku `.env` program działa na tych pytaniach tak samo jak z kluczami: trzy gotowe pytania i wszystkie wcześniej zadane. Nowe pytanie bez kluczy przechodzi na proste reguły i pokazuje komunikat, że modele nie odpowiedziały.
+
+W cache nie ma kluczy ani danych źródłowych, tylko wyniki dla profili syntetycznych.
