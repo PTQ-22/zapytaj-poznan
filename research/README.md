@@ -14,3 +14,4 @@ Materiały robocze. Obowiązuje [../KONCEPCJA.md](../KONCEPCJA.md); tam, gdzie p
 | `recenzja_astra_2.md` | Druga niezależna recenzja (76/100). Stąd pomysł ze Śródką i wykrycie błędu GPS. |
 
 Ścieżki `<lokalnie>/…` i `/Users/…/Downloads/…` wskazują pliki, których w repo nie ma (dane źródłowe, transkrypt, regulamin).
+- [symulacje_dowody.md](symulacje_dowody.md) – literatura o symulowaniu odpowiedzi ludzi modelami językowymi (prace wspierające i krytyczne), przegląd repo krakowskiego i lista braków w naszym przepływie.

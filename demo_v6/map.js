@@ -53,6 +53,27 @@ export function cityMap(data, mode, area = -1) {
   </div>`
 }
 
+// Profile mieszkańców: każdy punkt to jeden profil, kolor mówi, czy popiera zmianę.
+// share: przeciętne poparcie 0–1; rozkład po mieście jest poglądowy.
+export function peopleMap(data, share, seed = 1) {
+  const names = ['Morasko', 'Piątkowo', 'Jeżyce', 'Grunwald', 'Wilda', 'Rataje', 'Naramowice', 'Głuszyna', 'Antoninek', 'Strzeszyn', 'Ławica', 'Szczepankowo']
+  const labels = names.map(n => {
+    const a = data.areas.find(a => a.name.startsWith(n))
+    if (!a) return ''
+    const ring = data.osiedla[a.id].r[0], c = xy([ring.reduce((s, p) => s + p[0], 0) / ring.length, ring.reduce((s, p) => s + p[1], 0) / ring.length])
+    return `<text x="${c[0].toFixed(1)}" y="${c[1].toFixed(1)}">${n}</text>`
+  }).join('')
+  const rand = i => { const v = Math.sin(i * 12.9898 + seed * 78.233) * 43758.5453; return v - Math.floor(v) }
+  return `<div class="cartography voices">
+    <svg viewBox="0 0 620 590" class="city" role="img" aria-label="Poznań. Profile mieszkańców, zielone za zmianą, pomarańczowe przeciw">
+      <g class="districts">${data.areas.map(a => `<path d="${a.path}"><title>${a.name}</title></path>`).join('')}</g>
+      <g class="dots">${data.mieszkancy.map((p, i) => dot(p, 2.7, rand(i) > share + .22 * Math.sin(p[0] * 45 + seed) * Math.cos(p[1] * 60) ? 'no' : '')).join('')}</g>
+      <g class="names">${labels}</g>
+    </svg>
+    <span class="north">N<svg width="16" height="21" viewBox="0 0 16 21"><path fill="currentColor" d="M0 21L8 0L16 21L8 16Z"/></svg></span>
+  </div>`
+}
+
 // Mapa miasta ze zdarzeniami pasującymi do pytania. focus: punkty [lon, lat], do których mapa się przybliża.
 export function eventMap(data, matched, {area = -1, focus = null, marker = null} = {}) {
   let view = [0, 0, 620, 590]

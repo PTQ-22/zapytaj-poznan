@@ -237,3 +237,39 @@ dialog > p { margin:8px 0; color:var(--ink2) }
 .read .fields div { animation:fade .5s calc(var(--i) * .75s + .6s) forwards }
 .years { max-width:520px }
 @media (max-width:1100px) { .body { grid-template-columns:1fr } .side { position:static; height:380px } }
+
+/* Mieszkańcy: wynik, grupy, profile, mapa za/przeciw */
+.score { display:flex; align-items:center; gap:20px }
+.score strong { font-size:56px; font-weight:400; line-height:1; letter-spacing:-.03em; color:var(--accent) }
+.score div { display:grid; gap:2px }
+.score b { font-size:19px }
+.score span { color:var(--ink2); font-size:13px; max-width:34ch }
+h3.under span { color:var(--faint); font-size:12px }
+.gbars { display:grid; border-top:1px solid var(--line) }
+.gbars > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 44px; gap:16px; align-items:center; padding:9px 0; border-bottom:1px solid var(--line) }
+.gbars i { height:6px; border-radius:3px; background:var(--fill2); overflow:hidden }
+.gbars i b { display:block; height:100%; border-radius:3px; background:var(--accent); transform-origin:left; animation:growx 1.2s var(--ease) both }
+.gbars em, .persons em { font-style:normal; text-align:right }
+.persons { display:grid; border-top:1px solid var(--line) }
+.persons button { display:flex; align-items:center; gap:12px; padding:9px 0; border-bottom:1px solid var(--line); width:100% }
+.persons i { width:32px; height:32px; border-radius:50%; background:var(--fill2); display:grid; place-items:center; font-style:normal; font-size:13px; flex:none }
+.persons span { flex:1; display:grid }
+.persons small { color:var(--ink2); font-size:13px }
+.persons [aria-pressed=true] i { background:var(--accent); color:#fff }
+.persons button:hover b { text-decoration:underline }
+.voices .dots { fill:var(--accent); fill-opacity:.85 }
+.voices .dots .no, .key.warm { fill:#d9822b; background:#d9822b }
+.names text { font-size:13px; fill:var(--ink); stroke:var(--bg); stroke-width:4; paint-order:stroke; text-anchor:middle; font-weight:500 }
+/* Notatki: siatka przypadków */
+.side.reader { gap:12px }
+.side.reader canvas { display:block }
+.key.sq { border-radius:2px }
+.note { padding:16px; gap:8px }
+.note p { font-size:16px; margin:0 }
+.fields { grid-template-columns:repeat(4,1fr) }
+
+.score b small { color:var(--ink2); font-size:13px; font-weight:400; margin-left:6px }
+.trust { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:10px 0 }
+.trust summary { cursor:pointer; font-size:14px; font-weight:500 }
+.trust[open] summary { margin-bottom:12px }
+.trust .fine { margin-top:10px }

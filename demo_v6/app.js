@@ -1,5 +1,5 @@
 import { cases, profiles, exampleNotes, presets } from './content.js'
-import { prepare, cityMap, crossingMap, eventMap } from './map.js'
+import { prepare, cityMap, eventMap, peopleMap } from './map.js'
 import { mountPlayer, recording } from './recording.js'
 import { $, icon, esc, number } from './ui.js'
 import { understand, sorQuery, policeQuery, norm, AGES, BANDS } from './engine.js'
@@ -31,6 +31,10 @@ function ask(question) {
     apply: {people: true, health: true, police: id >= 0 || u.road, fibre: id >= 0 || !!u.fibre},
     state: {}, ran: false, view: 'detail', profile: 0, memo: '', read: false}
   e.found = id === 1 ? policeQuery({...u, area: null}, data).n : id === 0 ? 7 : e.pol.n
+  const names = id === 1 ? ['Seniorzy', 'Piesi', 'Uczniowie', 'Korzystający z hulajnóg']
+    : ['Piesi 65+', 'Rodzice uczniów', 'Kierowcy dojeżdżający do pracy', u.vehicle === 1 ? 'Użytkownicy hulajnóg' : 'Rowerzyści', 'Młodzież 15–19 lat']
+  const groups = id === 1 ? [86, 73, 49, 22].map((v, i) => [names[i], v]) : names.map(g => [g, 18 + hash(question + g) % 68])
+  e.support = {groups, overall: id === 1 ? 68 : Math.round(groups.reduce((s, g) => s + g[1], 0) / groups.length)}
   e.tasks = tasks(e).map(() => true)
   thread.push(e)
   run(e)
@@ -176,17 +180,17 @@ function policeMap(e) {
 function side(e, k) {
   if (k === 'fibre') return ''
   if (k === 'health') {
-    const note = exampleNotes[e.u.vehicle === 1 ? 1 : 0]
-    return `<figure class="side reader"><div class="panel note ${e.read ? 'read' : ''}">
-      <span class="eyebrow">Skąd te liczby</span>
-      <h3>Program czyta notatkę lekarza i wypełnia pola. Z pól liczymy wynik.</h3>
-      <p>${note.parts.map((part, i) => i % 2 ? `<mark style="--i:${(i - 1) / 2}">${part}</mark>` : part).join('')}</p>
-      <div class="fields">${note.fields.map((name, i) => `<div style="--i:${i}"><small>${name}</small>${note.values[i]}</div>`).join('')}</div>
-      <button class="soft" data-action="read">${e.read ? 'Odczytaj jeszcze raz' : 'Odczytaj notatkę'}</button></div>
-      <figcaption>Przykład napisany przez nas. Prawdziwe notatki nie opuszczają szpitala i nie podają miejsca zdarzenia, dlatego tu nie ma mapy.</figcaption></figure>`
+    const note = exampleNotes[e.u.vehicle === 1 ? 1 : 0], {m, all} = e.sor
+    return `<figure class="side reader"><canvas data-matrix></canvas>
+      <figcaption>Każdy kwadrat to jeden przypadek z notatek SOR (${number(all.n)}).<br>
+        <span class="key sq green"></span>pasuje do pytania: ${number(m.n)} <span class="key sq" style="margin-left:12px"></span>z nich skierowani do szpitala: ${number(m.hosp)} <span class="key sq quiet" style="margin-left:12px"></span>pozostałe</figcaption>
+      <div class="panel note ${e.read ? 'read' : ''}">
+        <div class="under"><span class="eyebrow">Jedna notatka z bliska · przykład napisany przez nas</span><button class="soft" data-action="read">Odczytaj</button></div>
+        <p>${note.parts.map((part, i) => i % 2 ? `<mark style="--i:${(i - 1) / 2}">${part}</mark>` : part).join('')}</p>
+        <div class="fields">${note.fields.map((name, i) => `<div style="--i:${i}"><small>${name}</small>${note.values[i]}</div>`).join('')}</div></div></figure>`
   }
   if (k === 'people' || (k === 'summary' && !e.apply.police))
-    return fig(cityMap(data, 'people'), '<span class="key green"></span>2 500 profili rozłożonych według ludności osiedli. To nie są głosy mieszkańców.')
+    return fig(peopleMap(data, e.support.overall / 100, hash(e.question) % 50), `<span class="key green"></span>za <span class="key warm" style="margin-left:12px"></span>przeciw · 2 500 profili w 42 osiedlach. Każdy punkt to jeden profil, nie głos mieszkańca.${e.id === 1 ? ' Rozkład na mapie jest przykładowy.' : ' Wynik przykładowy.'}`)
   if (k === 'police' && e.id === 0 && e.view !== 'detail') return fig(cityMap(data, e.view), e.view === 'late'
     ? '<span class="key"></span>22 przejazdy z kolejnym zdarzeniem <span class="key quiet" style="margin-left:12px"></span>4 bez kolejnych'
     : '<span class="key green"></span>26 przejazdów z co najmniej 3 zdarzeniami w latach 2018–2021')
@@ -239,8 +243,35 @@ function sheet() {
   file.scrollTop = 0
 }
 
+// Notatki jako siatka kwadratów: program przechodzi przez wszystkie przypadki i zaznacza pasujące.
+function matrix(canvas, e, live) {
+  const {m, all} = e.sor, cols = 120, rows = Math.ceil(all.n / cols)
+  const cell = Math.max(3, Math.floor(canvas.parentElement.clientWidth / cols)), dpr = window.devicePixelRatio || 1
+  canvas.style.width = cols * cell + 'px'; canvas.style.height = rows * cell + 'px'
+  canvas.width = cols * cell * dpr; canvas.height = rows * cell * dpr
+  const kinds = new Uint8Array(all.n).fill(1, 0, m.n).fill(2, 0, m.hosp)
+  let seed = hash(e.question) || 1
+  for (let i = all.n - 1; i > 0; i--) { seed = (seed * 1664525 + 1013904223) >>> 0; const j = seed % (i + 1); [kinds[i], kinds[j]] = [kinds[j], kinds[i]] }
+  const ctx = canvas.getContext('2d'), colors = ['#dedbd4', '#005032', '#c4321f'], start = performance.now()
+  ctx.scale(dpr, dpr)
+  const draw = () => {
+    if (!canvas.isConnected) return
+    const f = live ? Math.min(1, (performance.now() - start - 500) / 3000) : 1, seen = Math.max(0, f) * all.n
+    ctx.clearRect(0, 0, cols * cell, rows * cell)
+    for (let i = 0; i < all.n; i++) {
+      const hit = i < seen && kinds[i] > 0 && m.n < all.n
+      ctx.fillStyle = i < seen ? colors[kinds[i]] : '#efede8'
+      ctx.fillRect(i % cols * cell - (hit ? 1 : 0), Math.floor(i / cols) * cell - (hit ? 1 : 0), cell - 1 + (hit ? 2 : 0), cell - 1 + (hit ? 2 : 0))
+    }
+    if (f < 1) requestAnimationFrame(draw)
+  }
+  draw()
+}
+
 // Przybliżenie mapy, punkty zapalane po kolei i liczniki. W trybie „na żywo” wolniej.
 function animate(live) {
+  const grid = file.querySelector('canvas[data-matrix]')
+  if (grid) matrix(grid, current, live)
   const svg = file.querySelector('svg[data-view]')
   if (svg) {
     const to = svg.dataset.view.split(' ').map(Number), from = [0, 0, 620, 590], start = performance.now()
@@ -261,13 +292,13 @@ function animate(live) {
     const step = () => {
       if (!el.isConnected) return
       const f = Math.min(1, (performance.now() - start) / 2600)
-      el.textContent = number(Math.round(n * f))
+      el.textContent = number(Math.round(n * f)) + (el.dataset.suffix ?? '')
       if (f < 1) requestAnimationFrame(step)
     }
     step()
   })
   const reader = file.querySelector('.reader .note')
-  if (reader && !current.read) setTimeout(() => { if (reader.isConnected) { current.read = true; reader.classList.add('read') } }, 700)
+  if (reader && !current.read) setTimeout(() => { if (reader.isConnected) { current.read = true; reader.classList.add('read') } }, 1800)
 }
 
 const bars = (values, labels, hit) => {
@@ -350,22 +381,25 @@ function police(e) {
 }
 
 function people(e) {
-  const i = e.id, j = e.profile
-  if (i < 0) {
-    const groups = ['Piesi 65+', 'Rodzice uczniów', 'Kierowcy dojeżdżający do pracy', e.u.vehicle === 1 ? 'Użytkownicy hulajnóg' : 'Rowerzyści', 'Młodzież 15–19 lat']
-    return `<h2>Jak zareagują mieszkańcy?</h2>
-      <p class="lead">2 500 profili dostaje to samo pytanie, a model decyzyjny zwraca szansę poparcia. <b>W makiecie model nie jest uruchomiony, liczby poniżej są przykładowe.</b></p>
-      <div class="ask"><small>Pytanie do profili</small>Czy popierasz taką zmianę: „${esc(e.question.replace(/^czy\s+/i, '').replace(/\?$/, ''))}”?</div>
-      <div><h3>Szansa poparcia według grupy</h3><div class="groups">${groups.map((g, k) => { const v = 18 + hash(e.question + g) % 68
-        return `<div><b>${g}</b><em>${v}%</em><i style="width:${v}%;animation-delay:${600 + k * 350}ms"></i></div>` }).join('')}</div></div>
-      <p class="fine">W produkcie profile powstają z danych GUS o wieku, płci i dojazdach, a odpowiada model decyzyjny PCSS basal-omni. To symulacja, nie sondaż.</p>`
-  }
-  return `<h2>${i ? 'Zapytaj oddzielnie o limit i nocny zakaz.' : 'Sprawdź, komu wolniejszy dojazd może utrudnić podróż.'}</h2>
-    <p class="lead">${i ? 'Model decyzyjny PCSS oszacował szansę poparcia całego pakietu dla trzech profili. To nie odsetek mieszkańców.' : 'Reakcje są przykładowe. To nie wyniki modelu ani sondaż. Wybierz osobę, żeby zobaczyć pytanie do konsultacji.'}</p>
-    <div><h3>${i ? 'Szansa poparcia · wybierz osobę' : 'Trzy przykładowe osoby · wybierz jedną'}</h3><div class="groups">${profiles[i].map(([who, response], k) =>
-      `<button data-profile="${k}" aria-pressed="${j === k}"><b>${who}</b>${i ? `<em>${response}%</em><i style="width:${response}%;animation-delay:${600 + k * 350}ms"></i>` : `<em></em><span>${response}</span>`}</button>`).join('')}</div></div>
-    <div class="ask"><small>Pytanie do konsultacji</small>${profiles[i][j][2]}</div>
-    <p class="fine">${i ? 'Model decyzyjny PCSS: basal-omni, trzy profile. To symulacja, nie sondaż.' : 'Dojeżdżających spoza miasta nie ma na mapie.'}</p>`
+  const i = e.id, j = e.profile, {groups, overall} = e.support
+  const persons = i < 0 ? null : profiles[i]
+  return `<h2>${i === 1 ? 'Zapytaj oddzielnie o limit i nocny zakaz.' : i === 0 ? 'Sprawdź, komu wolniejszy dojazd może utrudnić podróż.' : 'Jak zareagują mieszkańcy?'}</h2>
+    <div class="score"><strong data-count="${overall}" data-suffix="%">${overall}%</strong><div><b>poparcia <small>±10 pkt proc.</small></b><span>Wynik przykładowy. W makiecie model nie odpowiada za wszystkie 2 500 profili.</span></div></div>
+    <div><h3 class="under">Poparcie według grup<span>przykład</span></h3>
+      <div class="gbars">${groups.map(([g, v], k) => `<div><span>${g}</span><i><b style="width:${v}%;animation-delay:${500 + k * 300}ms"></b></i><em>${v}%</em></div>`).join('')}</div></div>
+    ${persons ? `<div><h3 class="under">Trzy profile z bliska<span>${i ? 'odpowiedzi modelu PCSS' : 'przykład'}</span></h3>
+      <div class="persons">${persons.map(([who, response], k) => `<button data-profile="${k}" aria-pressed="${j === k}"><i>${who[0]}</i><span><b>${who}</b>${i ? '' : `<small>${response}</small>`}</span>${i ? `<em>${response}%</em>` : ''}</button>`).join('')}</div></div>
+      <div class="ask"><small>Pytanie do konsultacji dla tej osoby</small>${persons[j][2]}</div>`
+    : `<div class="ask"><small>Pytanie, które dostaje każdy profil</small>Czy popierasz taką zmianę: „${esc(e.question.replace(/^czy\s+/i, '').replace(/\?$/, ''))}”?</div>`}
+    <details class="trust"><summary>Na ile można ufać takiej symulacji?</summary>
+      <dl class="stats">
+        <div><dt>Zgodność z deklaracjami prawdziwych respondentów · Argyle i in., Political Analysis 2023</dt><dd>korelacja 0,90–0,94</dd></div>
+        <div><dt>Trafność przy samej demografii · Park i in., Stanford, 1 052 osoby</dt><dd>60% <small>ludzie sami ze sobą: 80%</small></dd></div>
+        <div><dt>Typowy błąd przy samej demografii · Pew Research 2026</dt><dd>11–16 pkt proc.</dd></div>
+        <div><dt>Znana słabość · Bisbee i in., Political Analysis 2024</dt><dd>grupy odpowiadają zbyt jednolicie</dd></div>
+      </dl>
+      <p class="fine">Dlatego traktujemy wynik jako pierwszą hipotezę do sprawdzenia w konsultacjach, nie jako sondaż. Badania dotyczą modeli językowych i głównie USA.</p></details>
+    <p class="fine">Symulacja, nie sondaż. W produkcie profile powstają z danych GUS o wieku, płci i dojazdach, a szansę poparcia zwraca model decyzyjny PCSS basal-omni.</p>`
 }
 
 const fibre = e => recording(e.id === 1 ? true : e.id === 0 || e.u.fibre === 'here' ? false : 'else')
