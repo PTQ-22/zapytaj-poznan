@@ -22,7 +22,7 @@ const sources = [
    'Nagranie z 7 maja 2024 r., 260 m kabla wzdłuż Jana Pawła II, 6 minut przeliczonych detektorem.',
    'Jak szybko naprawdę jeżdżą pojazdy, bez kamer?','fiber','Światłowód'],
   ['users','Mieszkańcy · populacja syntetyczna i model decyzyjny PCSS','sim',
-   '2 500 fikcyjnych mieszkańców wylosowanych tak, żeby zgadzali się ze statystyką GUS (wiek, płeć, wykształcenie) i z ludnością 42 osiedli. To nie są dane o prawdziwych osobach. Odpowiada za nich model decyzyjny uruchomiony w PCSS.',
+   '2 500 fikcyjnych mieszkańców rozmieszczonych według ludności 42 osiedli. To nie są dane o prawdziwych osobach. Dopasowanie do statystyk GUS (wiek, płeć, wykształcenie) jest w planie. Odpowiada za nich model decyzyjny uruchomiony w PCSS.',
    'Jak różne grupy mogą przyjąć zmianę, zanim ją ogłosimy?','ask','Zapytaj miasto']
 ]
 function sourcesView() {
@@ -59,7 +59,7 @@ const sampleNote = [
 let notesRead=false, reading=false
 const noteCard = () => { let m=0; return `<article class="box reader ${notesRead?'done':''}">
   <div class="between"><h2>Odczyt notatek</h2>${badge('mock')}</div>
-  <p>Model językowy z PCSS zamienia wolny tekst notatki na pola. Notatka poniżej jest napisana na potrzeby demo.</p>
+  <p>Tak opis urazu staje się danymi. 2 606 notatek odczytał model językowy, pozostałe klasyfikator nauczony na tych odczytach. Notatka poniżej jest napisana na potrzeby demo.</p>
   <div class="readgrid">
     <blockquote class="notetext">${sampleNote.map(([t,f])=>f?`<mark data-m="${m++}" title="${f}">${t}</mark>`:t).join('')}</blockquote>
     <div class="fields">${sampleNote.filter(([,f])=>f).map(([,f,v],i)=>`<div data-f="${i}"><small>${f}</small><b>${v}</b></div>`).join('')}</div>
@@ -77,7 +77,7 @@ function readNotes() {
   const card=$('.reader'), out=$('#findings'), btn=$('[data-action=readNotes]')
   card.classList.remove('done'); card.querySelectorAll('.on').forEach(e=>e.classList.remove('on'))
   out.classList.add('wait'); btn.disabled=true
-  $('#readfill').style.width='0%'
+  $('#readfill').style.width='0%'; $('#readcount').textContent='0 / 9 039 notatek'
   const n=card.querySelectorAll('mark').length
   let i=0
   const count=()=>{
@@ -91,6 +91,7 @@ function readNotes() {
       reading=false; notesRead=true
       card.classList.add('done'); out.classList.remove('wait')
       btn.disabled=false; btn.innerHTML=icon('replay')+' Odczytaj ponownie'
+      header(); out.scrollIntoView({behavior:'smooth',block:'start'})
     }
     requestAnimationFrame(tick)
   }
@@ -115,7 +116,7 @@ const mechCard = () => `<article class="box">
 </article>`
 const clockCards = () => `<div class="mini">
   <article class="box"><small>Zegar wypadków · lata</small><b>78%</b><p>szans na kwartał bez zdarzenia przy Śródce, nawet bez żadnej zmiany</p></article>
-  <article class="box"><small>Zegar prędkości · tygodnie</small><b>2 tyg.</b><p>wystarczą, żeby porównać prędkości przed zmianą i po niej</p></article>
+  <article class="box"><small>Zegar prędkości · tygodnie</small><b>2 tyg.</b><p>pomiaru przed zmianą i po niej, tak planujemy pilotaż</p></article>
   <article class="box"><small>Następny krok</small><b>Pomiar referencyjny</b><p>jednoczesny pomiar ZDM, żeby znać błąd detektora</p></article>
 </div>`
 const owners = () => `<h3 class="sub">Kto co robi w pilotażu</h3><div class="mini">

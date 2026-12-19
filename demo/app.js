@@ -15,7 +15,7 @@ const questions = [
 const scenarios = ['Hulajnogi w centrum','Zielone na rondach']
 const srodka = 13503
 const stages = [
-  ['ask','Zapytaj miasto','Jak mieszkańcy przyjmą zmianę?','sim','Profile wg GUS + model PCSS'],
+  ['ask','Zapytaj miasto','Jak mieszkańcy przyjmą zmianę?','sim','Profile syntetyczne + model PCSS'],
   ['places','Miejsca','Gdzie dochodzi do zdarzeń?','real','Policja + mapa dróg rowerowych'],
   ['hospital','Szpital','Co dzieje się z człowiekiem?','synt','Notatki SOR · szpital WCMC'],
   ['fiber','Światłowód','Jak szybko jeżdżą pojazdy?','real','Czujnik w kablu · Jana Pawła II'],
@@ -24,11 +24,9 @@ const stages = [
 const kindName = {real:'Dane rzeczywiste',synt:'Dane hackathonu · syntetyczne',sim:'Symulacja',all:'Razem'}
 const stageOf = p => ({ask:0,places:1,detail:1,hospital:2,fiber:3,decision:4})[p] ?? -1
 const seen = new Set()
-let asked=false, chosen=false
+let asked=false, chosen=false, askedResult=''
 // Przejście między etapami: czego bieżące źródło nie powie i kto odpowie dalej.
-const bridge = (lacks,to,label,knows='') => `<div class="bridge">
-  ${knows?`<div><small>Co wiemy po tym kroku</small><p>${knows}</p></div>`:''}
-  <div><small>Czego to źródło nie powie</small><p>${lacks}</p></div>
+const bridge = (text,to,label) => `<div class="bridge"><p>${text}</p>
   <button class="primary" data-go="${to}">${label}${icon('arrow')}</button></div>`
 let data, tracks, place, page='ask', phase='edit', local=false, question=questions[0]
 let year=2021, timer, progress=0, eventIndex=-1, showLabels=true, ticker, finished=false
@@ -47,7 +45,7 @@ function header() {
   $('#actions').innerHTML=`<button class="text srcbtn" data-go="data" ${page==='data'?'aria-current="page"':''}>${icon('data',18)}Wszystkie źródła</button>`+tools('theme','Zmień motyw',icon(dark()?'sun':'moon'))
   const now=stageOf(page)
   if (now>=0) seen.add(now)
-  const done=[asked&&`${support()}% poparcia w symulacji`,chosen&&`${place.n} · ${place.zd.length} zdarzeń`,'Upadki dają 64% skierowań','Mediana 56–60 km/h','Karta dla urzędu']
+  const done=[asked&&askedResult,chosen&&`${place.n} · ${place.zd.length} zdarzeń`,notesRead&&'Upadki dają 64% skierowań','Mediana 56–60 km/h','Karta dla urzędu']
   $('#rail').innerHTML=stages.map(([id,title,ask,kind,source],i)=>{
     const ok=i!==now&&seen.has(i)&&done[i]
     return `<button class="stage ${i===now?'now':''} ${ok?'ok':''}" data-go="${id}" ${i===now?'aria-current="step"':''}>
@@ -101,7 +99,7 @@ function consult() {
     <textarea id="question" maxlength="420" placeholder="Wpisz pytanie o planowaną zmianę…" rows="4">${esc(question)}</textarea></div>
     <div class="block"><label for="scope">Kogo zapytać?</label>${scope()}</div>
     <div class="submit">${action('run',`Uruchom symulację ${icon('arrow')}`,'primary')}
-      ${src('sim','Profile losowane ze statystyk GUS i ludności osiedli · odpowiada model decyzyjny PCSS · to nie sondaż')}</div>`
+      ${src('sim','Profile syntetyczne rozmieszczone według ludności osiedli · odpowiada model decyzyjny PCSS · to nie sondaż')}</div>`
 }
 function scope() {
   return `<div class="select">${icon('pin',19)}
@@ -123,7 +121,7 @@ function run() {
     $('.bar i').style.width=progress*100+'%'
     drawMap()
     if (progress<1) ticker=requestAnimationFrame(frame)
-    else {phase='results';asked=true;render()}
+    else {phase='results';asked=true;askedResult=support()+'% poparcia w symulacji';render()}
   }
   ticker=requestAnimationFrame(frame)
 }
@@ -141,15 +139,15 @@ function results() {
     <div class="between"><h3>Profile syntetyczne</h3><small>${first?'Odpowiedzi PCSS':'Przykład'}</small></div>
     <div class="people">${['Emerytka, 74 lata','Uczeń, 15 lat','Użytkownik hulajnogi, 34 lata'].map((n,i)=>`<div>${avatar(i)}<span>${n}</span><b>${persons[i]}%</b></div>`).join('')}</div>
     <p class="cost">${first?'Trzy profile to odpowiedzi modelu PCSS, poparcie grup jest przykładowe.':'Wartości przykładowe dla tego pytania.'} ${fmt(count())} zapytań, ok. ${(count()*640/1e6).toFixed(1).replace('.',',')} mln tokenów.</p>
-    <div class="submit">${local?go('detail','Wróć do przejazdu'):bridge('Symulacja mówi, kto poprze zmianę. Nie mówi, gdzie na ulicach faktycznie dochodzi do zdarzeń.','places','Krok 2: sprawdź w danych policji')}</div>`
+    <div class="submit">${local?go('detail','Wróć do przejazdu'):bridge('Symulacja podpowiada, między którymi grupami może być spór. O miejscu zmiany nie decyduje poparcie: gdzie zdarzenia faktycznie się powtarzają?','places','Krok 2: sprawdź dane policji')}</div>`
 }
 function placesPanel() {
-  return `<div class="eyebrow"><i></i>Rower i hulajnoga · Policja</div>
+  return `<div class="eyebrow"><i></i>Zdarzenia z rowerem · Policja</div>
     <h1>${finished?'25 kolejnych miejsc':'Gdzie zdarzenia się powtarzają?'}</h1>
     <ol class="how">
-      <li>Każde zdarzenie z rowerem lub hulajnogą z bazy policji przypisujemy do najbliższego przejazdu rowerowego (do 20 m).</li>
+      <li>Cofamy się do końca 2021 r. Zdarzenia z udziałem roweru z bazy policji przypisujemy do najbliższego przejazdu rowerowego (do 20 m).</li>
       <li>Zaznaczamy <b>26 przejazdów</b>, przy których w latach 2018–2021 były co najmniej 3 zdarzenia.</li>
-      <li>Sprawdzamy, czy w latach 2022–2024 doszło tam do kolejnych.</li>
+      <li>Sprawdzamy, czy mielibyśmy rację: co stało się tam w latach 2022–2024?</li>
     </ol>
     <div class="box timeline">
       <div class="between"><h3>Test na kolejnych latach</h3><b id="years"></b></div>
@@ -175,8 +173,8 @@ function updateYear() {
   $('#recurrence').innerHTML=`<div class="result"><strong>${year===2021?26:n+'<em> / 26</em>'}</strong><span>${year===2021?'przejazdów z co najmniej<br>3 zdarzeniami do 2021 r.':'z nich miało kolejne<br>zdarzenie od 2022 r.'}</span></div>`+
     (year===2024?`<h3>Średnia na przejazd · 2022–2024</h3>
       <div class="groups"><div>Wcześniej ≥ 3${bar(92,'red')}<b>2,3</b></div><div>Wcześniej 1–2${bar(24)}<b>0,6</b></div></div>
-      <p class="verdict"><b>Wniosek:</b> miejsca z historią zdarzeń to te, gdzie będą następne. To lista przejazdów do zajęcia się w pierwszej kolejności.</p>`:
-      '<p>Liczba w kółku na mapie to liczba zdarzeń przy przejeździe.</p>')
+      <p class="verdict"><b>Wybór z 2021 r. się potwierdził:</b> na tych przejazdach było potem prawie cztery razy więcej zdarzeń niż na przejazdach z krótszą historią.</p>`:
+      '')
   $('#sites').innerHTML=ordered().slice(finished?1:0,finished?3:2).map(siteRow).join('')
   drawMap()
 }
@@ -194,11 +192,11 @@ function sitePanel() {
   const all=place.zd.length, heavy=place.zd.filter(z=>z[3]>=2).length
   return `<div class="between">${action('city',icon('back',17)+' Wszystkie miejsca')}<small class="tag">2018–2024</small></div>
     <h1>${place.n}</h1><p>${locationTitle()}</p>
-    <div class="stats"><div><b>${all}</b>zdarzeń</div><div><b>${heavy}</b>z ciężkimi obrażeniami</div></div>
+    <div class="stats"><div><b>${all}</b>zdarzeń</div><div><b>${heavy}</b>z ciężko rannymi lub zabitymi</div></div>
     ${place.id===srodka?'<p>We wszystkich 7 zdarzeniach z rowerem uczestniczył pojazd silnikowy.</p>':''}
     <h3>Historia przy przejeździe</h3>
     <div class="events">${place.zd.map(([, ,y,s,v],i)=>`<button data-event="${i}"><b>${y}</b><i class="dot ${s>=2?'no':''}"></i>${severity(s)}<small>${v} poj.</small></button>`).join('')}</div>
-    <div class="submit">${bridge('Policja wie, gdzie i kiedy. Nie widzi upadków bez udziału auta i nie wie, co stało się z człowiekiem.','hospital','Krok 3: zapytaj szpital')}
+    <div class="submit">${bridge((place.id===srodka?'Wszystkie zgłoszenia stąd to zdarzenia z pojazdem silnikowym. ':'Policja zna zgłoszone zdarzenia, samotne upadki zwykle do niej nie trafiają. ')+'Czy wystarczy więc zapobiegać zderzeniom?','hospital','Krok 3: sprawdź dane z SOR')}
     ${action('near',icon('ask')+' Wróć do kroku 1: zapytaj okolicę','text')}</div>`
 }
 function modal(title,body) {

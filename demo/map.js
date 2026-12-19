@@ -22,14 +22,14 @@ const project = p => {
 
 function mapHTML() {
   const city = page==='ask'
-  const key = city ? (phase==='results' ? `<i class="dot yes"></i>Za <i class="dot no"></i>Przeciw` : `<i class="dot"></i>1 profil ≈ 214 mieszkańców`) :
+  const key = city ? (phase==='results' ? `<i class="dot yes"></i>Za <i class="dot no"></i>Przeciw` : `<i class="dot"></i>1 punkt = 1 profil syntetyczny`) :
     page==='detail' ? `<i class="dot no"></i>Ciężko ranny <i class="dot"></i>Inne zdarzenie` :
     `<i class="dot"></i>2018–2021 <i class="dot no"></i>2022–2024 <b class="marker">3</b> Liczba zdarzeń`
   return `<section class="map" aria-label="Mapa Poznania">
     <canvas aria-label="${city?'Rozmieszczenie profili syntetycznych':'Zdarzenia policyjne'}"></canvas>
     <div id="pins"></div><div id="tooltip" hidden></div>
     <div class="map-head">
-      <span class="status">${city?'Profile ze statystyk GUS':page==='detail'?'Infrastruktura rowerowa':'Dane policyjne'}</span>
+      <span class="status">${city?'Profile syntetyczne':page==='detail'?'Infrastruktura rowerowa':'Dane policyjne'}</span>
       <strong id="mapStat">${city?profiles(count()):page==='detail'?place.n:'2018–'+year}</strong>
       <span>${city?(local?'Promień 2 km':'42 osiedla'):page==='detail'?'Schemat przejazdu':'Rower i hulajnoga'}</span>
     </div>

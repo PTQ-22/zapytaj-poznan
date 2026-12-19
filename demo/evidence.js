@@ -5,13 +5,14 @@ const checks = [
   ['Skręcające samochody','Czy kierowca i rowerzysta widzą się, zanim ich tory jazdy się przetną?']
 ]
 const selectedChecks = new Set()
-const checklist = () => checks.map(([title,text],i)=>`<label class="check">
-  <input type="checkbox" data-check="${i}" ${selectedChecks.has(i)?'checked':''}>
-  <span>${title}<small>${text}</small></span></label>`).join('')
+const checklist = () => `<div class="hyp">
+  <div><small>Wynika z danych policji · zderzenia</small>${checks.slice(3).map(([t,x])=>`<p><b>${t}</b>${x}</p>`).join('')}</div>
+  <div><small>Dochodzi po danych z SOR · upadki</small>${checks.slice(0,3).map(([t,x])=>`<p><b>${t}</b>${x}</p>`).join('')}</div>
+</div>`
 function hospitalView() {
   return `<section class="sheet">
     <div class="eyebrow">${icon('hospital')}Szpital · SOR · Cały Poznań</div>
-    <div class="heading"><h1>Co dzieje się z poszkodowanymi?</h1><span class="tag">≈ 9 tys. notatek syntetycznych</span></div>
+    <div class="heading"><h1>Co dzieje się z poszkodowanymi?</h1></div>
     <p>Policja zapisuje zdarzenia, do których ją wezwano, głównie z udziałem auta. Szpital widzi każdego, kto trafił na SOR, także po samotnym upadku. Lekarz zapisuje to jednak wolnym tekstem, więc najpierw trzeba go odczytać.</p>
     ${src('synt','Szpital WCMC · 9 039 notatek SOR · 8 100 przypadków · bez lokalizacji')}
     <h3 class="sub num"><b>1</b>Zamieniamy tekst notatek na dane</h3>
@@ -24,7 +25,7 @@ function hospitalView() {
         <p>Odsetek przypadków ze skierowaniem do szpitala</p>
         <div class="hospital-bars">
           <div class="between">Zderzenie lub potrącenie<b>7,0%</b></div>${bar(87.5,'red')}
-          <div class="between">Upadek<b>2,7%</b></div>${bar(33.75)}
+          <div class="between">Upadek<b>2,8%</b></div>${bar(35)}
         </div>
         <div class="ring-row"><div class="ring">64%</div><div><h3>wszystkich skierowań wynika z upadków</h3>
           <p>Rzadziej prowadzą do skierowania, ale jest ich znacznie więcej.</p></div></div>
@@ -32,16 +33,15 @@ function hospitalView() {
       ${mechCard()}
     </div>
     <h3 class="sub num"><b>3</b>Co z tego wynika dla miejsca: ${place.n}</h3>
-    <p>Notatki nie mają adresu, więc nie wiemy, które urazy są z tego przejazdu. Dlatego bierzemy to, co najczęściej szkodzi ludziom w całym mieście, i zamieniamy na listę rzeczy do sprawdzenia na miejscu.</p>
+    <p>Notatki nie mają adresu, więc nie wiemy, które urazy są z tego przejazdu. Sama policja kazałaby sprawdzić konflikt z autami. Dane z SOR dokładają drugą grupę: czy rowerzysta może tu bezpiecznie zahamować i nie upaść.</p>
     <div class="columns">
       <article class="box" style="grid-column:1/-1">
-        <div class="between"><h2>Co sprawdzić na miejscu?</h2><span id="counter" class="tag">${selectedChecks.size} / 4</span></div>
-        <p>Lista do wizji lokalnej</p>
+        <div class="between"><h2>Co sprawdzić na miejscu?</h2><span class="tag">Hipotezy do wizji lokalnej, nie stwierdzone usterki</span></div>
         ${checklist()}
       </article>
     </div>
     </div>
-    ${bridge('Notatki nie mają miejsca zdarzenia. Na efekt zmiany w statystyce urazów trzeba czekać latami.','fiber','Krok 4: zmierz ulicę światłowodem','Zderzenia są groźniejsze, ale większość skierowań do szpitala to upadki. Stąd lista do sprawdzenia na miejscu.')}
+    ${bridge('Efekt zmiany w statystyce urazów widać dopiero po latach. Jeden czynnik ryzyka, prędkość pojazdów, da się obserwować dużo wcześniej.','fiber','Krok 4: zmierz ulicę światłowodem')}
   </section>`
 }
 document.addEventListener('change',e=>{
@@ -93,7 +93,7 @@ function fiberView() {
     </div>
     ${note('Odtwarzanie na podstawie nagrania i wyników detektora. Linie przybliżone. Położenie kabla na ulicy niepotwierdzone. Detektor nie rozróżnia typów pojazdów i nie widzi rowerów.')}
     <h3 class="sub">Po co to miastu: dwa zegary</h3>${clockCards()}
-    ${bridge('Czujnik nie widzi rowerów ani pieszych i nie rozróżnia typów pojazdów. Sam pomiar nie mówi, co zmienić.','decision','Krok 5: złóż kartę decyzji','Prędkość pojazdów da się porównać przed zmianą i po niej w kilka tygodni, bez kamer.')}
+    ${bridge('Pomiar pokaże, czy ruch się zmienił. Sam nie powie, co miasto ma zrobić.','decision','Krok 5: złóż kartę decyzji')}
   </section>`
 }
 function setupPlayer() {
@@ -184,12 +184,13 @@ function decisionView() {
   return `<section class="sheet decision">
     <div class="eyebrow">${icon('card')}Karta decyzji · Bezpieczeństwo ruchu</div>
     <div class="heading"><h1>${place.n}</h1><span class="tag">${locationTitle()}</span></div>
-    <p>${isMain?'Miasto przygotowuje dwa warianty przebudowy ronda. Karta określa wspólne wymagania, nie wybiera wariantu.':'Wstępne wymagania dla wybranego przejazdu. Przed decyzją potrzebna jest wizja lokalna.'}</p>
+    <p>${isMain?'W sprawie przebudowy ronda złożono interpelację nr 381.2026.':'Wstępne wymagania dla wybranego przejazdu. Przed decyzją potrzebna jest wizja lokalna.'}</p>
+    <p class="verdict reco"><b>Rekomendacja:</b> przed wyborem rozwiązania zlecić audyt przejazdu. Sprawdzić konflikt ze skręcającymi pojazdami i warunki bezpiecznego hamowania, a równolegle potwierdzić możliwość pomiaru prędkości światłowodem.</p>
     <div class="cards">
       <article class="box"><small class="step">Z kroku 2 · Miejsca</small><button data-go="detail">${icon('pin')}Dlaczego tutaj? ${icon('right')}</button>
         <div class="stats"><div><b>${place.a}</b>2018–2021</div><div><b>${place.b}</b>2022–2024</div></div>
         <p>${isMain?'7 zdarzeń rowerowych z pojazdami silnikowymi, w tym 3 z ciężko rannymi.':'Liczba zdarzeń przy przejeździe w dwóch okresach. Zweryfikuj przebieg i ciężkość w historii miejsca.'}</p>${src('real','Policja · mapa dróg rowerowych')}</article>
-      <article class="box"><small class="step">Z kroku 3 · Szpital</small><button data-go="hospital">${icon('hospital')}${isMain?'Wymagania dla obu wariantów':'Wymagania dla przejazdu'} ${icon('right')}</button>
+      <article class="box"><small class="step">Z kroku 3 · Szpital</small><button data-go="hospital">${icon('hospital')}Co sprawdzić przed projektem ${icon('right')}</button>
         <ul><li>Sygnalizacja widoczna przed hamowaniem.</li><li>Przyczepna nawierzchnia także na mokro.</li><li>Brak uskoków blokujących małe koła.</li><li>Bezpieczny przejazd przy skręcie aut.</li></ul>
         ${src('synt','Notatki SOR · cały Poznań, bez lokalizacji')}</article>
       <article class="box"><small class="step">Z kroku 1 · Zapytaj miasto</small><button data-action="near">${icon('users')}Kogo zapytać? ${icon('right')}</button>

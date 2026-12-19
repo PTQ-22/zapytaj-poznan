@@ -452,3 +452,18 @@ small.step {text-transform:uppercase;letter-spacing:.07em;font-size:.66rem;font-
 .sub.num b {display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:.95rem;flex:none}
 .sub.num+p {margin:6px 0 0}
 .groups.mech>div {grid-template-columns:110px 1fr 58px}
+
+/* --- po recenzjach: prostsze przejścia, hipotezy zamiast pól wyboru --- */
+.bridge {gap:10px}
+.bridge p {margin:0;font-size:.9rem}
+.sheet>.bridge {grid-template-columns:1fr auto}
+.sheet>.bridge p {font-size:1rem}
+.hyp {display:grid;grid-template-columns:1fr 2fr;gap:28px;margin-top:20px}
+.hyp>div {display:grid;gap:12px;align-content:start;border-top:2px solid var(--line);padding-top:12px}
+.hyp>div:last-child {grid-template-columns:repeat(3,1fr);border-color:var(--blue)}
+.hyp small {grid-column:1/-1;text-transform:uppercase;letter-spacing:.07em;font-size:.68rem;font-weight:800}
+.hyp>div:last-child small {color:var(--blue)}
+.hyp p {margin:0;font-size:.88rem;line-height:1.4}
+.hyp b {display:block;color:var(--ink);font-size:.98rem;margin-bottom:3px}
+.reco {font-size:1.05rem;margin:var(--space) 0 0;padding:14px 18px}
+@media (max-width:960px) {.hyp,.hyp>div:last-child {grid-template-columns:1fr}}
