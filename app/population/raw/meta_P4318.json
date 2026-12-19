@@ -1,0 +1,299 @@
+{
+ "temat": {
+  "id": "P4318",
+  "parentId": "G640",
+  "name": "Ludność rezydująca w wieku 13 lat i więcej wg poziomu wykształcenia i płci",
+  "hasVariables": true,
+  "children": [],
+  "years": [
+   2021
+  ],
+  "availability": [
+   {
+    "year": "2021",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   }
+  ],
+  "dimensions": [
+   "Płeć",
+   "Wykształcenie"
+  ],
+  "lastUpdate": "2023-09-21T11:41:50.15",
+  "description": "Dane dotyczą osób w wieku 13 lat i więcej. Dane o wykształceniu średnim zawodowym i średnim ogólnokształcącym są ujęte w wykształceniu średnim i policealnym ogółem."
+ },
+ "zmienne": [
+  {
+   "id": 1719968,
+   "subjectId": "P4318",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719969,
+   "subjectId": "P4318",
+   "n1": "ogółem",
+   "n2": "wyższe",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719970,
+   "subjectId": "P4318",
+   "n1": "ogółem",
+   "n2": "średnie i policealne - ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719971,
+   "subjectId": "P4318",
+   "n1": "ogółem",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719972,
+   "subjectId": "P4318",
+   "n1": "ogółem",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719973,
+   "subjectId": "P4318",
+   "n1": "ogółem",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719974,
+   "subjectId": "P4318",
+   "n1": "ogółem",
+   "n2": "gimnazjalne",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719975,
+   "subjectId": "P4318",
+   "n1": "ogółem",
+   "n2": "podstawowe ukończone",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719976,
+   "subjectId": "P4318",
+   "n1": "ogółem",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719977,
+   "subjectId": "P4318",
+   "n1": "ogółem",
+   "n2": "nieustalony",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719978,
+   "subjectId": "P4318",
+   "n1": "mężczyźni",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719979,
+   "subjectId": "P4318",
+   "n1": "mężczyźni",
+   "n2": "wyższe",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719980,
+   "subjectId": "P4318",
+   "n1": "mężczyźni",
+   "n2": "średnie i policealne - ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719981,
+   "subjectId": "P4318",
+   "n1": "mężczyźni",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719982,
+   "subjectId": "P4318",
+   "n1": "mężczyźni",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719983,
+   "subjectId": "P4318",
+   "n1": "mężczyźni",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719984,
+   "subjectId": "P4318",
+   "n1": "mężczyźni",
+   "n2": "gimnazjalne",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719985,
+   "subjectId": "P4318",
+   "n1": "mężczyźni",
+   "n2": "podstawowe ukończone",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719986,
+   "subjectId": "P4318",
+   "n1": "mężczyźni",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719987,
+   "subjectId": "P4318",
+   "n1": "mężczyźni",
+   "n2": "nieustalony",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719988,
+   "subjectId": "P4318",
+   "n1": "kobiety",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719989,
+   "subjectId": "P4318",
+   "n1": "kobiety",
+   "n2": "wyższe",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719990,
+   "subjectId": "P4318",
+   "n1": "kobiety",
+   "n2": "średnie i policealne - ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719991,
+   "subjectId": "P4318",
+   "n1": "kobiety",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719992,
+   "subjectId": "P4318",
+   "n1": "kobiety",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719993,
+   "subjectId": "P4318",
+   "n1": "kobiety",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719994,
+   "subjectId": "P4318",
+   "n1": "kobiety",
+   "n2": "gimnazjalne",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719995,
+   "subjectId": "P4318",
+   "n1": "kobiety",
+   "n2": "podstawowe ukończone",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719996,
+   "subjectId": "P4318",
+   "n1": "kobiety",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1719997,
+   "subjectId": "P4318",
+   "n1": "kobiety",
+   "n2": "nieustalony",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  }
+ ]
+}

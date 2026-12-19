@@ -1,0 +1,836 @@
+{
+ "temat": {
+  "id": "P2137",
+  "parentId": "G7",
+  "name": "Ludność wg grup wieku i płci",
+  "hasVariables": true,
+  "children": [],
+  "years": [
+   1995,
+   1996,
+   1997,
+   1998,
+   1999,
+   2000,
+   2001,
+   2002,
+   2003,
+   2004,
+   2005,
+   2006,
+   2007,
+   2008,
+   2009,
+   2010,
+   2011,
+   2012,
+   2013,
+   2014,
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "availability": [
+   {
+    "year": "1995",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "1996",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "1997",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "1998",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "1999",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2000",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2001",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2002",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2003",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2004",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2005",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2006",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2007",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2008",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2009",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2010",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2011",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2012",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2013",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2014",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2015",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2016",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2017",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2018",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2019",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2020",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2021",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2022",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2023",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2024",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2025",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   }
+  ],
+  "dimensions": [
+   "Wiek",
+   "Płeć"
+  ],
+  "lastUpdate": "2026-05-06T09:18:21.973",
+  "description": "Dane wg podziału administracyjnego na dzień 31 grudnia."
+ },
+ "zmienne": [
+  {
+   "id": 72305,
+   "subjectId": "P2137",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72300,
+   "subjectId": "P2137",
+   "n1": "ogółem",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72295,
+   "subjectId": "P2137",
+   "n1": "ogółem",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72306,
+   "subjectId": "P2137",
+   "n1": "0-4",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72301,
+   "subjectId": "P2137",
+   "n1": "0-4",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72296,
+   "subjectId": "P2137",
+   "n1": "0-4",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72307,
+   "subjectId": "P2137",
+   "n1": "5-9",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72302,
+   "subjectId": "P2137",
+   "n1": "5-9",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72297,
+   "subjectId": "P2137",
+   "n1": "5-9",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72308,
+   "subjectId": "P2137",
+   "n1": "10-14",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72303,
+   "subjectId": "P2137",
+   "n1": "10-14",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72298,
+   "subjectId": "P2137",
+   "n1": "10-14",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72309,
+   "subjectId": "P2137",
+   "n1": "15-19",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72304,
+   "subjectId": "P2137",
+   "n1": "15-19",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72299,
+   "subjectId": "P2137",
+   "n1": "15-19",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47734,
+   "subjectId": "P2137",
+   "n1": "20-24",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47711,
+   "subjectId": "P2137",
+   "n1": "20-24",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47738,
+   "subjectId": "P2137",
+   "n1": "20-24",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47694,
+   "subjectId": "P2137",
+   "n1": "25-29",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47736,
+   "subjectId": "P2137",
+   "n1": "25-29",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47696,
+   "subjectId": "P2137",
+   "n1": "25-29",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47722,
+   "subjectId": "P2137",
+   "n1": "30-34",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47724,
+   "subjectId": "P2137",
+   "n1": "30-34",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47695,
+   "subjectId": "P2137",
+   "n1": "30-34",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47701,
+   "subjectId": "P2137",
+   "n1": "35-39",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47712,
+   "subjectId": "P2137",
+   "n1": "35-39",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47716,
+   "subjectId": "P2137",
+   "n1": "35-39",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47707,
+   "subjectId": "P2137",
+   "n1": "40-44",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47725,
+   "subjectId": "P2137",
+   "n1": "40-44",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47698,
+   "subjectId": "P2137",
+   "n1": "40-44",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47726,
+   "subjectId": "P2137",
+   "n1": "45-49",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47728,
+   "subjectId": "P2137",
+   "n1": "45-49",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47727,
+   "subjectId": "P2137",
+   "n1": "45-49",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47717,
+   "subjectId": "P2137",
+   "n1": "50-54",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47706,
+   "subjectId": "P2137",
+   "n1": "50-54",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47723,
+   "subjectId": "P2137",
+   "n1": "50-54",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47732,
+   "subjectId": "P2137",
+   "n1": "55-59",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47715,
+   "subjectId": "P2137",
+   "n1": "55-59",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47702,
+   "subjectId": "P2137",
+   "n1": "55-59",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47739,
+   "subjectId": "P2137",
+   "n1": "60-64",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47721,
+   "subjectId": "P2137",
+   "n1": "60-64",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 47693,
+   "subjectId": "P2137",
+   "n1": "60-64",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72239,
+   "subjectId": "P2137",
+   "n1": "65-69",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72243,
+   "subjectId": "P2137",
+   "n1": "65-69",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72241,
+   "subjectId": "P2137",
+   "n1": "65-69",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72240,
+   "subjectId": "P2137",
+   "n1": "70 i więcej",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72238,
+   "subjectId": "P2137",
+   "n1": "70 i więcej",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 72242,
+   "subjectId": "P2137",
+   "n1": "70 i więcej",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76022,
+   "subjectId": "P2137",
+   "n1": "70-74",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76018,
+   "subjectId": "P2137",
+   "n1": "70-74",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76014,
+   "subjectId": "P2137",
+   "n1": "70-74",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76023,
+   "subjectId": "P2137",
+   "n1": "75-79",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76019,
+   "subjectId": "P2137",
+   "n1": "75-79",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76015,
+   "subjectId": "P2137",
+   "n1": "75-79",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76024,
+   "subjectId": "P2137",
+   "n1": "80-84",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76020,
+   "subjectId": "P2137",
+   "n1": "80-84",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76016,
+   "subjectId": "P2137",
+   "n1": "80-84",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76025,
+   "subjectId": "P2137",
+   "n1": "85 i więcej",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76021,
+   "subjectId": "P2137",
+   "n1": "85 i więcej",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 76017,
+   "subjectId": "P2137",
+   "n1": "85 i więcej",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 454048,
+   "subjectId": "P2137",
+   "n1": "0-14",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 454047,
+   "subjectId": "P2137",
+   "n1": "0-14",
+   "n2": "mężczyźni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 454046,
+   "subjectId": "P2137",
+   "n1": "0-14",
+   "n2": "kobiety",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  }
+ ]
+}

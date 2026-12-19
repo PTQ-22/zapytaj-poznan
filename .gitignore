@@ -1,3 +1,5 @@
 .DS_Store
 _t_*.html
 .env
+app/cache/
+__pycache__/

@@ -1,0 +1,110 @@
+{
+ "_zapytanie": "https://bdl.stat.gov.pl/api/v1/data/by-unit/023016264011 var-id=[1652549, 1652550, 1652551, 1652552, 1652553, 1652554, 1652555, 1652556]",
+ "_pobrano": "2026-12-19",
+ "strony": [
+  {
+   "totalRecords": 8,
+   "unitId": "023016264011",
+   "unitName": "Poznań",
+   "aggregateId": 1,
+   "results": [
+    {
+     "id": 1652549,
+     "measureUnitId": 37,
+     "lastUpdate": "2023-06-14T13:51:43.277",
+     "values": [
+      {
+       "year": "2021",
+       "val": 220993,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1652550,
+     "measureUnitId": 37,
+     "lastUpdate": "2023-06-14T13:51:43.277",
+     "values": [
+      {
+       "year": "2021",
+       "val": 70535,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1652551,
+     "measureUnitId": 37,
+     "lastUpdate": "2023-06-14T13:51:43.277",
+     "values": [
+      {
+       "year": "2021",
+       "val": 67132,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1652552,
+     "measureUnitId": 37,
+     "lastUpdate": "2023-06-14T13:51:43.277",
+     "values": [
+      {
+       "year": "2021",
+       "val": 39012,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1652553,
+     "measureUnitId": 37,
+     "lastUpdate": "2023-06-14T13:51:43.277",
+     "values": [
+      {
+       "year": "2021",
+       "val": 26566,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1652554,
+     "measureUnitId": 37,
+     "lastUpdate": "2023-06-14T13:51:43.277",
+     "values": [
+      {
+       "year": "2021",
+       "val": 17748,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1652555,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-06-14T13:51:43.277",
+     "values": [
+      {
+       "year": "2021",
+       "val": 533143,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1652556,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-06-14T13:51:43.277",
+     "values": [
+      {
+       "year": "2021",
+       "val": 2.41,
+       "attrId": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

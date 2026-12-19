@@ -1,0 +1,266 @@
+{
+ "_zapytanie": "https://bdl.stat.gov.pl/api/v1/data/by-unit/023016264011 var-id=[1725076, 1725077, 1725078, 1725079, 1725080, 1725081, 1725082, 1725083, 1725084, 1725085, 1725086, 1725087, 1725088, 1725089, 1725090, 1725091, 1725092, 1725093, 1725094, 1725095, 1725096]",
+ "_pobrano": "2026-12-19",
+ "strony": [
+  {
+   "totalRecords": 21,
+   "unitId": "023016264011",
+   "unitName": "Poznań",
+   "aggregateId": 1,
+   "results": [
+    {
+     "id": 1725076,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 278940,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725077,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 21461,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725078,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 81085,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725079,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 74654,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725080,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 49889,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725081,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 35967,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725082,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 15884,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725083,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 141738,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725084,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 10678,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725085,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 41027,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725086,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 38120,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725087,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 24309,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725088,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 18742,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725089,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 8862,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725090,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 137202,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725091,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 10783,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725092,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 40058,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725093,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 36534,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725094,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 25580,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725095,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 17225,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1725096,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-25T08:34:28.337",
+     "values": [
+      {
+       "year": "2021",
+       "val": 7022,
+       "attrId": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

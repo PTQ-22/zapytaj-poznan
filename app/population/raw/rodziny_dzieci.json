@@ -1,0 +1,122 @@
+{
+ "_zapytanie": "https://bdl.stat.gov.pl/api/v1/data/by-unit/023016264011 var-id=[1641728, 1641729, 1641730, 1641731, 1641732, 1641733, 1641734, 1641735, 1641736]",
+ "_pobrano": "2026-12-19",
+ "strony": [
+  {
+   "totalRecords": 9,
+   "unitId": "023016264011",
+   "unitName": "Poznań",
+   "aggregateId": 1,
+   "results": [
+    {
+     "id": 1641728,
+     "measureUnitId": 1,
+     "lastUpdate": "2024-01-04T09:05:16.533",
+     "values": [
+      {
+       "year": "2021",
+       "val": 143004,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1641729,
+     "measureUnitId": 1,
+     "lastUpdate": "2024-01-04T09:05:16.533",
+     "values": [
+      {
+       "year": "2021",
+       "val": 47504,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1641730,
+     "measureUnitId": 1,
+     "lastUpdate": "2024-01-04T09:05:16.533",
+     "values": [
+      {
+       "year": "2021",
+       "val": 95500,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1641731,
+     "measureUnitId": 1,
+     "lastUpdate": "2024-01-04T09:05:16.533",
+     "values": [
+      {
+       "year": "2021",
+       "val": 59123,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1641732,
+     "measureUnitId": 1,
+     "lastUpdate": "2024-01-04T09:05:16.533",
+     "values": [
+      {
+       "year": "2021",
+       "val": 29881,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1641733,
+     "measureUnitId": 1,
+     "lastUpdate": "2024-01-04T09:05:16.533",
+     "values": [
+      {
+       "year": "2021",
+       "val": 5270,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1641734,
+     "measureUnitId": 1,
+     "lastUpdate": "2024-01-04T09:05:16.533",
+     "values": [
+      {
+       "year": "2021",
+       "val": 1226,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1641735,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-04T09:05:16.533",
+     "values": [
+      {
+       "year": "2021",
+       "val": 140097,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1641736,
+     "measureUnitId": 26,
+     "lastUpdate": "2024-01-04T09:05:16.533",
+     "values": [
+      {
+       "year": "2021",
+       "val": 1.47,
+       "attrId": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

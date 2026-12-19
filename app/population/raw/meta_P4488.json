@@ -1,0 +1,218 @@
+{
+ "temat": {
+  "id": "P4488",
+  "parentId": "G640",
+  "name": "Ludność według rodzaju głównego źródła utrzymania i płci",
+  "hasVariables": true,
+  "children": [],
+  "years": [
+   2021
+  ],
+  "availability": [
+   {
+    "year": "2021",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   }
+  ],
+  "dimensions": [
+   "Płeć",
+   "Źródła utrzymania"
+  ],
+  "lastUpdate": "2024-10-22T11:08:11.61",
+  "description": "W NSP 2021 informacje dotyczące głównego źródła utrzymania ludności ustalone zostały na podstawie administracyjnych źródeł danych. Jeżeli osoba miała jedno źródło dochodów to było ono jej głównym źródłem utrzymania, natomiast w przypadku kilku źródeł ustalane było główne źródło utrzymania według przyjętych kryteriów uwzględniających m.in. fakt pracy, rodzaj i okres pobierania świadczenia oraz uwarunkowania prawne. Rodzaje źródeł utrzymania ustalane były dla osób w wieku 15 lat i więcej. Osoby w wieku 0-14 lat pozostawały na utrzymaniu. Osobom, dla których nie zostało ustalone źródło dochodu, nie przypisano źródła utrzymania. Pozycje w tabeli: <br/>praca na rachunek własny dotyczy - pracy poza rolnictwem, w rolnictwie i dochodów z wynajmu; <br/>pozostałe źródła obejmują m.in. zasiłki dla bezrobotnych, zasiłki i świadczenia przedemerytalne, świadczenia pomocy społecznej, świadczenia wychowawcze."
+ },
+ "zmienne": [
+  {
+   "id": 1735107,
+   "subjectId": "P4488",
+   "n1": "ogółem",
+   "n2": "razem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735108,
+   "subjectId": "P4488",
+   "n1": "ogółem",
+   "n2": "praca najemna",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735109,
+   "subjectId": "P4488",
+   "n1": "ogółem",
+   "n2": "praca na rachunek własny",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735110,
+   "subjectId": "P4488",
+   "n1": "ogółem",
+   "n2": "emerytury",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735111,
+   "subjectId": "P4488",
+   "n1": "ogółem",
+   "n2": "renty",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735112,
+   "subjectId": "P4488",
+   "n1": "ogółem",
+   "n2": "pozostałe źródła",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735113,
+   "subjectId": "P4488",
+   "n1": "ogółem",
+   "n2": "na utrzymaniu lub nieustalone źródło utrzymania",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735114,
+   "subjectId": "P4488",
+   "n1": "mężczyźni",
+   "n2": "razem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735115,
+   "subjectId": "P4488",
+   "n1": "mężczyźni",
+   "n2": "praca najemna",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735116,
+   "subjectId": "P4488",
+   "n1": "mężczyźni",
+   "n2": "praca na rachunek własny",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735117,
+   "subjectId": "P4488",
+   "n1": "mężczyźni",
+   "n2": "emerytury",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735118,
+   "subjectId": "P4488",
+   "n1": "mężczyźni",
+   "n2": "renty",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735119,
+   "subjectId": "P4488",
+   "n1": "mężczyźni",
+   "n2": "pozostałe źródła",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735120,
+   "subjectId": "P4488",
+   "n1": "mężczyźni",
+   "n2": "na utrzymaniu lub nieustalone źródło utrzymania",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735121,
+   "subjectId": "P4488",
+   "n1": "kobiety",
+   "n2": "razem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735122,
+   "subjectId": "P4488",
+   "n1": "kobiety",
+   "n2": "praca najemna",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735123,
+   "subjectId": "P4488",
+   "n1": "kobiety",
+   "n2": "praca na rachunek własny",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735124,
+   "subjectId": "P4488",
+   "n1": "kobiety",
+   "n2": "emerytury",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735125,
+   "subjectId": "P4488",
+   "n1": "kobiety",
+   "n2": "renty",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735126,
+   "subjectId": "P4488",
+   "n1": "kobiety",
+   "n2": "pozostałe źródła",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1735127,
+   "subjectId": "P4488",
+   "n1": "kobiety",
+   "n2": "na utrzymaniu lub nieustalone źródło utrzymania",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  }
+ ]
+}

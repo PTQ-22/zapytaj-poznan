@@ -1,0 +1,92 @@
+{
+ "temat": {
+  "id": "P4287",
+  "parentId": "G651",
+  "name": "Gospodarstwa domowe według liczby osób",
+  "hasVariables": true,
+  "children": [],
+  "years": [
+   2021
+  ],
+  "availability": [
+   {
+    "year": "2021",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   }
+  ],
+  "dimensions": [
+   "Liczba osób"
+  ],
+  "lastUpdate": "2023-06-14T13:51:43.277",
+  "description": "Stan w dniu 31 marca 2021 r. - wyniki NSP 2021"
+ },
+ "zmienne": [
+  {
+   "id": 1652549,
+   "subjectId": "P4287",
+   "n1": "ogółem",
+   "level": 6,
+   "measureUnitId": 37,
+   "measureUnitName": "gosp."
+  },
+  {
+   "id": 1652550,
+   "subjectId": "P4287",
+   "n1": "gospodarstwa domowe 1-osobowe",
+   "level": 6,
+   "measureUnitId": 37,
+   "measureUnitName": "gosp."
+  },
+  {
+   "id": 1652551,
+   "subjectId": "P4287",
+   "n1": "gospodarstwa domowe 2-osobowe",
+   "level": 6,
+   "measureUnitId": 37,
+   "measureUnitName": "gosp."
+  },
+  {
+   "id": 1652552,
+   "subjectId": "P4287",
+   "n1": "gospodarstwa domowe 3-osobowe",
+   "level": 6,
+   "measureUnitId": 37,
+   "measureUnitName": "gosp."
+  },
+  {
+   "id": 1652553,
+   "subjectId": "P4287",
+   "n1": "gospodarstwa domowe 4-osobowe",
+   "level": 6,
+   "measureUnitId": 37,
+   "measureUnitName": "gosp."
+  },
+  {
+   "id": 1652554,
+   "subjectId": "P4287",
+   "n1": "gospodarstwa domowe 5-osobowe i większe",
+   "level": 6,
+   "measureUnitId": 37,
+   "measureUnitName": "gosp."
+  },
+  {
+   "id": 1652555,
+   "subjectId": "P4287",
+   "n1": "ludność w gospodarstwach domowych",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1652556,
+   "subjectId": "P4287",
+   "n1": "przeciętna liczba osób w gospodarstwie domowym",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  }
+ ]
+}

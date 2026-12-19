@@ -1,0 +1,76 @@
+{
+ "_zapytanie": "https://bdl.stat.gov.pl/api/v1/data/by-unit/023016264000 var-id=[1752922]",
+ "_pobrano": "2026-12-19",
+ "strony": [
+  {
+   "totalRecords": 1,
+   "unitId": "023016264000",
+   "unitName": "Powiat m. Poznań",
+   "aggregateId": 1,
+   "results": [
+    {
+     "id": 1752922,
+     "measureUnitId": 8,
+     "lastUpdate": "2026-10-01T10:36:03.823",
+     "values": [
+      {
+       "year": "2015",
+       "val": 338984,
+       "attrId": 1
+      },
+      {
+       "year": "2016",
+       "val": 356788,
+       "attrId": 1
+      },
+      {
+       "year": "2017",
+       "val": 371610,
+       "attrId": 1
+      },
+      {
+       "year": "2018",
+       "val": 388958,
+       "attrId": 1
+      },
+      {
+       "year": "2019",
+       "val": 405254,
+       "attrId": 1
+      },
+      {
+       "year": "2020",
+       "val": 415382,
+       "attrId": 1
+      },
+      {
+       "year": "2021",
+       "val": 424183,
+       "attrId": 1
+      },
+      {
+       "year": "2022",
+       "val": 431181,
+       "attrId": 1
+      },
+      {
+       "year": "2023",
+       "val": 441341,
+       "attrId": 1
+      },
+      {
+       "year": "2024",
+       "val": 376083,
+       "attrId": 1
+      },
+      {
+       "year": "2025",
+       "val": 400110,
+       "attrId": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

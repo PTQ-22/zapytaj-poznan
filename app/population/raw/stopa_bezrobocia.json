@@ -1,0 +1,131 @@
+{
+ "_zapytanie": "https://bdl.stat.gov.pl/api/v1/data/by-unit/023016264000 var-id=[60270]",
+ "_pobrano": "2026-12-19",
+ "strony": [
+  {
+   "totalRecords": 1,
+   "unitId": "023016264000",
+   "unitName": "Powiat m. Poznań",
+   "aggregateId": 1,
+   "results": [
+    {
+     "id": 60270,
+     "measureUnitId": 50,
+     "lastUpdate": "2026-02-05T08:46:04.9",
+     "values": [
+      {
+       "year": "2004",
+       "val": 6.7,
+       "attrId": 1
+      },
+      {
+       "year": "2005",
+       "val": 6.2,
+       "attrId": 1
+      },
+      {
+       "year": "2006",
+       "val": 5.0,
+       "attrId": 1
+      },
+      {
+       "year": "2007",
+       "val": 2.9,
+       "attrId": 1
+      },
+      {
+       "year": "2008",
+       "val": 1.8,
+       "attrId": 1
+      },
+      {
+       "year": "2009",
+       "val": 3.2,
+       "attrId": 1
+      },
+      {
+       "year": "2010",
+       "val": 3.6,
+       "attrId": 1
+      },
+      {
+       "year": "2011",
+       "val": 3.6,
+       "attrId": 1
+      },
+      {
+       "year": "2012",
+       "val": 4.2,
+       "attrId": 1
+      },
+      {
+       "year": "2013",
+       "val": 4.2,
+       "attrId": 1
+      },
+      {
+       "year": "2014",
+       "val": 3.1,
+       "attrId": 1
+      },
+      {
+       "year": "2015",
+       "val": 2.4,
+       "attrId": 1
+      },
+      {
+       "year": "2016",
+       "val": 1.9,
+       "attrId": 1
+      },
+      {
+       "year": "2017",
+       "val": 1.4,
+       "attrId": 1
+      },
+      {
+       "year": "2018",
+       "val": 1.2,
+       "attrId": 1
+      },
+      {
+       "year": "2019",
+       "val": 1.1,
+       "attrId": 1
+      },
+      {
+       "year": "2020",
+       "val": 2.0,
+       "attrId": 1
+      },
+      {
+       "year": "2021",
+       "val": 1.6,
+       "attrId": 1
+      },
+      {
+       "year": "2022",
+       "val": 1.0,
+       "attrId": 1
+      },
+      {
+       "year": "2023",
+       "val": 1.0,
+       "attrId": 1
+      },
+      {
+       "year": "2024",
+       "val": 1.0,
+       "attrId": 1
+      },
+      {
+       "year": "2025",
+       "val": 1.4,
+       "attrId": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

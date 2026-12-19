@@ -1,0 +1,1001 @@
+{
+ "temat": {
+  "id": "P4320",
+  "parentId": "G640",
+  "name": "Ludność rezydująca w wieku 13 lat i więcej wg poziomu wykształcenia i grup wieku",
+  "hasVariables": true,
+  "children": [],
+  "years": [
+   2021
+  ],
+  "availability": [
+   {
+    "year": "2021",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   }
+  ],
+  "dimensions": [
+   "Grupy wieku",
+   "Poziomy wykształcenia"
+  ],
+  "lastUpdate": "2023-08-09T13:44:12.077",
+  "description": "Dane dotyczą osób w wieku 13 lat i więcej. Dane o wykształceniu średnim zawodowym i średnim ogólnokształcącym są ujęte w wykształceniu średnim i policealnym ogółem."
+ },
+ "zmienne": [
+  {
+   "id": 1701450,
+   "subjectId": "P4320",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701451,
+   "subjectId": "P4320",
+   "n1": "ogółem",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701452,
+   "subjectId": "P4320",
+   "n1": "ogółem",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701453,
+   "subjectId": "P4320",
+   "n1": "ogółem",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701454,
+   "subjectId": "P4320",
+   "n1": "ogółem",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701455,
+   "subjectId": "P4320",
+   "n1": "ogółem",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701456,
+   "subjectId": "P4320",
+   "n1": "ogółem",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701457,
+   "subjectId": "P4320",
+   "n1": "ogółem",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701458,
+   "subjectId": "P4320",
+   "n1": "ogółem",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701459,
+   "subjectId": "P4320",
+   "n1": "19 i mniej",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701460,
+   "subjectId": "P4320",
+   "n1": "19 i mniej",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701461,
+   "subjectId": "P4320",
+   "n1": "19 i mniej",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701462,
+   "subjectId": "P4320",
+   "n1": "19 i mniej",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701463,
+   "subjectId": "P4320",
+   "n1": "19 i mniej",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701464,
+   "subjectId": "P4320",
+   "n1": "19 i mniej",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701465,
+   "subjectId": "P4320",
+   "n1": "19 i mniej",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701466,
+   "subjectId": "P4320",
+   "n1": "19 i mniej",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701467,
+   "subjectId": "P4320",
+   "n1": "19 i mniej",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701468,
+   "subjectId": "P4320",
+   "n1": "20-24",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701469,
+   "subjectId": "P4320",
+   "n1": "20-24",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701470,
+   "subjectId": "P4320",
+   "n1": "20-24",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701471,
+   "subjectId": "P4320",
+   "n1": "20-24",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701472,
+   "subjectId": "P4320",
+   "n1": "20-24",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701473,
+   "subjectId": "P4320",
+   "n1": "20-24",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701474,
+   "subjectId": "P4320",
+   "n1": "20-24",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701475,
+   "subjectId": "P4320",
+   "n1": "20-24",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701476,
+   "subjectId": "P4320",
+   "n1": "20-24",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701477,
+   "subjectId": "P4320",
+   "n1": "25-29",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701478,
+   "subjectId": "P4320",
+   "n1": "25-29",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701479,
+   "subjectId": "P4320",
+   "n1": "25-29",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701480,
+   "subjectId": "P4320",
+   "n1": "25-29",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701481,
+   "subjectId": "P4320",
+   "n1": "25-29",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701482,
+   "subjectId": "P4320",
+   "n1": "25-29",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701483,
+   "subjectId": "P4320",
+   "n1": "25-29",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701484,
+   "subjectId": "P4320",
+   "n1": "25-29",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701485,
+   "subjectId": "P4320",
+   "n1": "25-29",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701486,
+   "subjectId": "P4320",
+   "n1": "30-34",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701487,
+   "subjectId": "P4320",
+   "n1": "30-34",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701488,
+   "subjectId": "P4320",
+   "n1": "30-34",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701489,
+   "subjectId": "P4320",
+   "n1": "30-34",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701490,
+   "subjectId": "P4320",
+   "n1": "30-34",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701491,
+   "subjectId": "P4320",
+   "n1": "30-34",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701492,
+   "subjectId": "P4320",
+   "n1": "30-34",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701493,
+   "subjectId": "P4320",
+   "n1": "30-34",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701494,
+   "subjectId": "P4320",
+   "n1": "30-34",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701495,
+   "subjectId": "P4320",
+   "n1": "35-39",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701496,
+   "subjectId": "P4320",
+   "n1": "35-39",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701497,
+   "subjectId": "P4320",
+   "n1": "35-39",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701498,
+   "subjectId": "P4320",
+   "n1": "35-39",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701499,
+   "subjectId": "P4320",
+   "n1": "35-39",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701500,
+   "subjectId": "P4320",
+   "n1": "35-39",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701501,
+   "subjectId": "P4320",
+   "n1": "35-39",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701502,
+   "subjectId": "P4320",
+   "n1": "35-39",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701503,
+   "subjectId": "P4320",
+   "n1": "35-39",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701504,
+   "subjectId": "P4320",
+   "n1": "40-44",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701505,
+   "subjectId": "P4320",
+   "n1": "40-44",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701506,
+   "subjectId": "P4320",
+   "n1": "40-44",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701507,
+   "subjectId": "P4320",
+   "n1": "40-44",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701508,
+   "subjectId": "P4320",
+   "n1": "40-44",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701509,
+   "subjectId": "P4320",
+   "n1": "40-44",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701510,
+   "subjectId": "P4320",
+   "n1": "40-44",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701511,
+   "subjectId": "P4320",
+   "n1": "40-44",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701512,
+   "subjectId": "P4320",
+   "n1": "40-44",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701513,
+   "subjectId": "P4320",
+   "n1": "45-49",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701514,
+   "subjectId": "P4320",
+   "n1": "45-49",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701515,
+   "subjectId": "P4320",
+   "n1": "45-49",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701516,
+   "subjectId": "P4320",
+   "n1": "45-49",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701517,
+   "subjectId": "P4320",
+   "n1": "45-49",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701518,
+   "subjectId": "P4320",
+   "n1": "45-49",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701519,
+   "subjectId": "P4320",
+   "n1": "45-49",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701520,
+   "subjectId": "P4320",
+   "n1": "45-49",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701521,
+   "subjectId": "P4320",
+   "n1": "45-49",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701522,
+   "subjectId": "P4320",
+   "n1": "50-54",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701523,
+   "subjectId": "P4320",
+   "n1": "50-54",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701524,
+   "subjectId": "P4320",
+   "n1": "50-54",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701525,
+   "subjectId": "P4320",
+   "n1": "50-54",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701526,
+   "subjectId": "P4320",
+   "n1": "50-54",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701527,
+   "subjectId": "P4320",
+   "n1": "50-54",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701528,
+   "subjectId": "P4320",
+   "n1": "50-54",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701529,
+   "subjectId": "P4320",
+   "n1": "50-54",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701530,
+   "subjectId": "P4320",
+   "n1": "50-54",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701531,
+   "subjectId": "P4320",
+   "n1": "55-59",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701532,
+   "subjectId": "P4320",
+   "n1": "55-59",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701533,
+   "subjectId": "P4320",
+   "n1": "55-59",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701534,
+   "subjectId": "P4320",
+   "n1": "55-59",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701535,
+   "subjectId": "P4320",
+   "n1": "55-59",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701536,
+   "subjectId": "P4320",
+   "n1": "55-59",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701537,
+   "subjectId": "P4320",
+   "n1": "55-59",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701538,
+   "subjectId": "P4320",
+   "n1": "55-59",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701539,
+   "subjectId": "P4320",
+   "n1": "55-59",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701540,
+   "subjectId": "P4320",
+   "n1": "60-64",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701541,
+   "subjectId": "P4320",
+   "n1": "60-64",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701542,
+   "subjectId": "P4320",
+   "n1": "60-64",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701543,
+   "subjectId": "P4320",
+   "n1": "60-64",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701544,
+   "subjectId": "P4320",
+   "n1": "60-64",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701545,
+   "subjectId": "P4320",
+   "n1": "60-64",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701546,
+   "subjectId": "P4320",
+   "n1": "60-64",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701547,
+   "subjectId": "P4320",
+   "n1": "60-64",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701548,
+   "subjectId": "P4320",
+   "n1": "60-64",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701549,
+   "subjectId": "P4320",
+   "n1": "65 i więcej",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701550,
+   "subjectId": "P4320",
+   "n1": "65 i więcej",
+   "n2": "wyższe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701551,
+   "subjectId": "P4320",
+   "n1": "65 i więcej",
+   "n2": "średnie i policealne - ogółem",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701552,
+   "subjectId": "P4320",
+   "n1": "65 i więcej",
+   "n2": "średnie i policealne - średnie ogólnokształcące",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701553,
+   "subjectId": "P4320",
+   "n1": "65 i więcej",
+   "n2": "średnie i policealne - średnie zawodowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701554,
+   "subjectId": "P4320",
+   "n1": "65 i więcej",
+   "n2": "zasadnicze zawodowe/branżowe",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701555,
+   "subjectId": "P4320",
+   "n1": "65 i więcej",
+   "n2": "gimnazjalne i podstawowe ukończone",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701556,
+   "subjectId": "P4320",
+   "n1": "65 i więcej",
+   "n2": "podstawowe nieukończone i bez wykształcenia szkolnego",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1701557,
+   "subjectId": "P4320",
+   "n1": "65 i więcej",
+   "n2": "nieustalony",
+   "level": 5,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  }
+ ]
+}

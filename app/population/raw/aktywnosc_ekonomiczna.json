@@ -1,0 +1,338 @@
+{
+ "_zapytanie": "https://bdl.stat.gov.pl/api/v1/data/by-unit/023016264011 var-id=[1655473, 1655474, 1655475, 1655476, 1655477, 1655478, 1655479, 1655480, 1655481, 1655482, 1655483, 1655484, 1655485, 1655486, 1655487, 1655488, 1655489, 1655490, 1655491, 1655492, 1655493, 1655494, 1655495, 1655496, 1655497, 1655498, 1655499]",
+ "_pobrano": "2026-12-19",
+ "strony": [
+  {
+   "totalRecords": 27,
+   "unitId": "023016264011",
+   "unitName": "Poznań",
+   "aggregateId": 1,
+   "results": [
+    {
+     "id": 1655473,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 469305,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655474,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 286417,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655475,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 278940,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655476,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 7477,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655477,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 158285,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655478,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 24603,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655479,
+     "measureUnitId": 50,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 64.4,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655480,
+     "measureUnitId": 50,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 62.7,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655481,
+     "measureUnitId": 50,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 2.6,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655482,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 216459,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655483,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 145824,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655484,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 141738,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655485,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 4086,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655486,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 57883,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655487,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 12752,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655488,
+     "measureUnitId": 50,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 71.6,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655489,
+     "measureUnitId": 50,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 69.6,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655490,
+     "measureUnitId": 50,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 2.8,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655491,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 252846,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655492,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 140593,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655493,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 137202,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655494,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 3391,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655495,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 100402,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655496,
+     "measureUnitId": 26,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 11851,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655497,
+     "measureUnitId": 50,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 58.3,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655498,
+     "measureUnitId": 50,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 56.9,
+       "attrId": 1
+      }
+     ]
+    },
+    {
+     "id": 1655499,
+     "measureUnitId": 50,
+     "lastUpdate": "2023-09-14T12:06:50.453",
+     "values": [
+      {
+       "year": "2021",
+       "val": 2.4,
+       "attrId": 1
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

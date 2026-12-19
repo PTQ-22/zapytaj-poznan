@@ -1,0 +1,288 @@
+{
+ "temat": {
+  "id": "P3583",
+  "parentId": "G239",
+  "name": "Pojazdy według rodzajów stosowanego paliwa",
+  "hasVariables": true,
+  "children": [],
+  "years": [
+   2015,
+   2016,
+   2017,
+   2018,
+   2019,
+   2020,
+   2021,
+   2022,
+   2023,
+   2024,
+   2025
+  ],
+  "availability": [
+   {
+    "year": "2015",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2016",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2017",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2018",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2019",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2020",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2021",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2022",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2023",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2024",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   },
+   {
+    "year": "2025",
+    "levels": [
+     5
+    ],
+    "quarterly": "R"
+   }
+  ],
+  "dimensions": [
+   "Pojazdy",
+   "Rodzaje paliwa"
+  ],
+  "lastUpdate": "2026-10-01T10:39:03.887"
+ },
+ "zmienne": [
+  {
+   "id": 1752922,
+   "subjectId": "P3583",
+   "n1": "samochody osobowe",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475618,
+   "subjectId": "P3583",
+   "n1": "samochody osobowe",
+   "n2": "benzyna",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475614,
+   "subjectId": "P3583",
+   "n1": "samochody osobowe",
+   "n2": "olej napędowy",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475610,
+   "subjectId": "P3583",
+   "n1": "samochody osobowe",
+   "n2": "gaz (LPG)",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475622,
+   "subjectId": "P3583",
+   "n1": "samochody osobowe",
+   "n2": "pozostałe",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 1752923,
+   "subjectId": "P3583",
+   "n1": "samochody ciężarowe",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475619,
+   "subjectId": "P3583",
+   "n1": "samochody ciężarowe",
+   "n2": "benzyna",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475615,
+   "subjectId": "P3583",
+   "n1": "samochody ciężarowe",
+   "n2": "olej napędowy",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475611,
+   "subjectId": "P3583",
+   "n1": "samochody ciężarowe",
+   "n2": "gaz (LPG)",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475623,
+   "subjectId": "P3583",
+   "n1": "samochody ciężarowe",
+   "n2": "pozostałe",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 1752924,
+   "subjectId": "P3583",
+   "n1": "autobusy",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475620,
+   "subjectId": "P3583",
+   "n1": "autobusy",
+   "n2": "benzyna",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475616,
+   "subjectId": "P3583",
+   "n1": "autobusy",
+   "n2": "olej napędowy",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475612,
+   "subjectId": "P3583",
+   "n1": "autobusy",
+   "n2": "gaz (LPG)",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475608,
+   "subjectId": "P3583",
+   "n1": "autobusy",
+   "n2": "pozostałe",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 1752925,
+   "subjectId": "P3583",
+   "n1": "ciągniki siodłowe",
+   "n2": "ogółem",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475621,
+   "subjectId": "P3583",
+   "n1": "ciągniki siodłowe",
+   "n2": "benzyna",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475617,
+   "subjectId": "P3583",
+   "n1": "ciągniki siodłowe",
+   "n2": "olej napędowy",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475613,
+   "subjectId": "P3583",
+   "n1": "ciągniki siodłowe",
+   "n2": "gaz (LPG)",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  },
+  {
+   "id": 475609,
+   "subjectId": "P3583",
+   "n1": "ciągniki siodłowe",
+   "n2": "pozostałe",
+   "level": 5,
+   "measureUnitId": 8,
+   "measureUnitName": "szt."
+  }
+ ]
+}

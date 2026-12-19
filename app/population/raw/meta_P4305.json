@@ -1,0 +1,839 @@
+{
+ "temat": {
+  "id": "P4305",
+  "parentId": "G652",
+  "name": "Aktywność ekonomiczna ludności w wieku 15 lat i więcej według płci i miejsca zamieszkania (miasta - wieś) - ludność rezydująca",
+  "hasVariables": true,
+  "children": [],
+  "years": [
+   2021
+  ],
+  "availability": [
+   {
+    "year": "2021",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   }
+  ],
+  "dimensions": [
+   "Lokalizacja",
+   "Płeć",
+   "Aktywność ekonomiczna ludności"
+  ],
+  "lastUpdate": "2023-09-14T12:06:50.453"
+ },
+ "zmienne": [
+  {
+   "id": 1655473,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "n3": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655474,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "n3": "aktywni zawodowo razem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655475,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "n3": "pracujący",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655476,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "n3": "bezrobotni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655477,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "n3": "bierni zawodowo",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655478,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "n3": "nieustalony status na rynku pracy",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655479,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "n3": "współczynnik aktywności zawodowej",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655480,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "n3": "wskaźnik zatrudnienia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655481,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "n3": "stopa bezrobocia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655482,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "mężczyźni",
+   "n3": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655483,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "mężczyźni",
+   "n3": "aktywni zawodowo razem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655484,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "mężczyźni",
+   "n3": "pracujący",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655485,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "mężczyźni",
+   "n3": "bezrobotni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655486,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "mężczyźni",
+   "n3": "bierni zawodowo",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655487,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "mężczyźni",
+   "n3": "nieustalony status na rynku pracy",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655488,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "mężczyźni",
+   "n3": "współczynnik aktywności zawodowej",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655489,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "mężczyźni",
+   "n3": "wskaźnik zatrudnienia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655490,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "mężczyźni",
+   "n3": "stopa bezrobocia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655491,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "kobiety",
+   "n3": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655492,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "kobiety",
+   "n3": "aktywni zawodowo razem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655493,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "kobiety",
+   "n3": "pracujący",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655494,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "kobiety",
+   "n3": "bezrobotni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655495,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "kobiety",
+   "n3": "bierni zawodowo",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655496,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "kobiety",
+   "n3": "nieustalony status na rynku pracy",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655497,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "kobiety",
+   "n3": "współczynnik aktywności zawodowej",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655498,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "kobiety",
+   "n3": "wskaźnik zatrudnienia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655499,
+   "subjectId": "P4305",
+   "n1": "ogółem",
+   "n2": "kobiety",
+   "n3": "stopa bezrobocia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655500,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "ogółem",
+   "n3": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655501,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "ogółem",
+   "n3": "aktywni zawodowo razem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655502,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "ogółem",
+   "n3": "pracujący",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655503,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "ogółem",
+   "n3": "bezrobotni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655504,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "ogółem",
+   "n3": "bierni zawodowo",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655505,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "ogółem",
+   "n3": "nieustalony status na rynku pracy",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655506,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "ogółem",
+   "n3": "współczynnik aktywności zawodowej",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655507,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "ogółem",
+   "n3": "wskaźnik zatrudnienia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655508,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "ogółem",
+   "n3": "stopa bezrobocia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655509,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "mężczyźni",
+   "n3": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655510,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "mężczyźni",
+   "n3": "aktywni zawodowo razem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655511,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "mężczyźni",
+   "n3": "pracujący",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655512,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "mężczyźni",
+   "n3": "bezrobotni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655513,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "mężczyźni",
+   "n3": "bierni zawodowo",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655514,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "mężczyźni",
+   "n3": "nieustalony status na rynku pracy",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655515,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "mężczyźni",
+   "n3": "współczynnik aktywności zawodowej",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655516,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "mężczyźni",
+   "n3": "wskaźnik zatrudnienia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655517,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "mężczyźni",
+   "n3": "stopa bezrobocia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655518,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "kobiety",
+   "n3": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655519,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "kobiety",
+   "n3": "aktywni zawodowo razem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655520,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "kobiety",
+   "n3": "pracujący",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655521,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "kobiety",
+   "n3": "bezrobotni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655522,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "kobiety",
+   "n3": "bierni zawodowo",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655523,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "kobiety",
+   "n3": "nieustalony status na rynku pracy",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655524,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "kobiety",
+   "n3": "współczynnik aktywności zawodowej",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655525,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "kobiety",
+   "n3": "wskaźnik zatrudnienia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655526,
+   "subjectId": "P4305",
+   "n1": "w miastach",
+   "n2": "kobiety",
+   "n3": "stopa bezrobocia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655527,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "ogółem",
+   "n3": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655528,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "ogółem",
+   "n3": "aktywni zawodowo razem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655529,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "ogółem",
+   "n3": "pracujący",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655530,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "ogółem",
+   "n3": "bezrobotni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655531,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "ogółem",
+   "n3": "bierni zawodowo",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655532,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "ogółem",
+   "n3": "nieustalony status na rynku pracy",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655533,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "ogółem",
+   "n3": "współczynnik aktywności zawodowej",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655534,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "ogółem",
+   "n3": "wskaźnik zatrudnienia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655535,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "ogółem",
+   "n3": "stopa bezrobocia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655536,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "mężczyźni",
+   "n3": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655537,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "mężczyźni",
+   "n3": "aktywni zawodowo razem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655538,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "mężczyźni",
+   "n3": "pracujący",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655539,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "mężczyźni",
+   "n3": "bezrobotni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655540,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "mężczyźni",
+   "n3": "bierni zawodowo",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655541,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "mężczyźni",
+   "n3": "nieustalony status na rynku pracy",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655542,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "mężczyźni",
+   "n3": "współczynnik aktywności zawodowej",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655543,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "mężczyźni",
+   "n3": "wskaźnik zatrudnienia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655544,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "mężczyźni",
+   "n3": "stopa bezrobocia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655545,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "kobiety",
+   "n3": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655546,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "kobiety",
+   "n3": "aktywni zawodowo razem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655547,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "kobiety",
+   "n3": "pracujący",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655548,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "kobiety",
+   "n3": "bezrobotni",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655549,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "kobiety",
+   "n3": "bierni zawodowo",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655550,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "kobiety",
+   "n3": "nieustalony status na rynku pracy",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1655551,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "kobiety",
+   "n3": "współczynnik aktywności zawodowej",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655552,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "kobiety",
+   "n3": "wskaźnik zatrudnienia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  },
+  {
+   "id": 1655553,
+   "subjectId": "P4305",
+   "n1": "na wsi",
+   "n2": "kobiety",
+   "n3": "stopa bezrobocia",
+   "level": 6,
+   "measureUnitId": 50,
+   "measureUnitName": "%"
+  }
+ ]
+}

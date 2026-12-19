@@ -1,0 +1,99 @@
+{
+ "temat": {
+  "id": "P4227",
+  "parentId": "G651",
+  "name": "Rodziny według liczby dzieci",
+  "hasVariables": true,
+  "children": [],
+  "years": [
+   2021
+  ],
+  "availability": [
+   {
+    "year": "2021",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   }
+  ],
+  "dimensions": [
+   "Liczba dzieci"
+  ],
+  "lastUpdate": "2024-01-04T09:05:16.533"
+ },
+ "zmienne": [
+  {
+   "id": 1641728,
+   "subjectId": "P4227",
+   "n1": "ogółem",
+   "level": 6,
+   "measureUnitId": 1,
+   "measureUnitName": "-"
+  },
+  {
+   "id": 1641729,
+   "subjectId": "P4227",
+   "n1": "rodziny bez dzieci",
+   "level": 6,
+   "measureUnitId": 1,
+   "measureUnitName": "-"
+  },
+  {
+   "id": 1641730,
+   "subjectId": "P4227",
+   "n1": "rodziny z dziećmi razem",
+   "level": 6,
+   "measureUnitId": 1,
+   "measureUnitName": "-"
+  },
+  {
+   "id": 1641731,
+   "subjectId": "P4227",
+   "n1": "rodziny z 1 dzieckiem",
+   "level": 6,
+   "measureUnitId": 1,
+   "measureUnitName": "-"
+  },
+  {
+   "id": 1641732,
+   "subjectId": "P4227",
+   "n1": "rodziny z 2 dzieci",
+   "level": 6,
+   "measureUnitId": 1,
+   "measureUnitName": "-"
+  },
+  {
+   "id": 1641733,
+   "subjectId": "P4227",
+   "n1": "rodziny z 3 dzieci",
+   "level": 6,
+   "measureUnitId": 1,
+   "measureUnitName": "-"
+  },
+  {
+   "id": 1641734,
+   "subjectId": "P4227",
+   "n1": "rodziny z 4 i więcej dzieci",
+   "level": 6,
+   "measureUnitId": 1,
+   "measureUnitName": "-"
+  },
+  {
+   "id": 1641735,
+   "subjectId": "P4227",
+   "n1": "dzieci w rodzinie ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1641736,
+   "subjectId": "P4227",
+   "n1": "przeciętna liczba dzieci w rodzinie",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  }
+ ]
+}

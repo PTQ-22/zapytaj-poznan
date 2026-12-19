@@ -1,0 +1,218 @@
+{
+ "temat": {
+  "id": "P4409",
+  "parentId": "G652",
+  "name": "Pracujący według wieku i płci - ludność rezydująca",
+  "hasVariables": true,
+  "children": [],
+  "years": [
+   2021
+  ],
+  "availability": [
+   {
+    "year": "2021",
+    "levels": [
+     6
+    ],
+    "quarterly": "R"
+   }
+  ],
+  "dimensions": [
+   "Płeć",
+   "Wiek"
+  ],
+  "lastUpdate": "2024-01-25T08:34:28.337",
+  "description": "Do pracujących zostały zaliczone wszystkie osoby w wieku 15 lat lub więcej, które w okresie badanego tygodnia tj. od 25 do 31 marca 2021 r.: - wykonywały przez co najmniej 1 godzinę pracę przynoszącą zarobek lub dochód, - nie wykonywały pracy, ale formalnie miały pracę, a czasową przyczyną niewykonywania pracy była np. choroba własna, urlop związany z wypoczynkiem lub opieką nad dzieckiem."
+ },
+ "zmienne": [
+  {
+   "id": 1725076,
+   "subjectId": "P4409",
+   "n1": "ogółem",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725077,
+   "subjectId": "P4409",
+   "n1": "ogółem",
+   "n2": "15-24",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725078,
+   "subjectId": "P4409",
+   "n1": "ogółem",
+   "n2": "25-34",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725079,
+   "subjectId": "P4409",
+   "n1": "ogółem",
+   "n2": "35-44",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725080,
+   "subjectId": "P4409",
+   "n1": "ogółem",
+   "n2": "45-54",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725081,
+   "subjectId": "P4409",
+   "n1": "ogółem",
+   "n2": "55-64",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725082,
+   "subjectId": "P4409",
+   "n1": "ogółem",
+   "n2": "65 i więcej",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725083,
+   "subjectId": "P4409",
+   "n1": "mężczyźni",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725084,
+   "subjectId": "P4409",
+   "n1": "mężczyźni",
+   "n2": "15-24",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725085,
+   "subjectId": "P4409",
+   "n1": "mężczyźni",
+   "n2": "25-34",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725086,
+   "subjectId": "P4409",
+   "n1": "mężczyźni",
+   "n2": "35-44",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725087,
+   "subjectId": "P4409",
+   "n1": "mężczyźni",
+   "n2": "45-54",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725088,
+   "subjectId": "P4409",
+   "n1": "mężczyźni",
+   "n2": "55-64",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725089,
+   "subjectId": "P4409",
+   "n1": "mężczyźni",
+   "n2": "65 i więcej",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725090,
+   "subjectId": "P4409",
+   "n1": "kobiety",
+   "n2": "ogółem",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725091,
+   "subjectId": "P4409",
+   "n1": "kobiety",
+   "n2": "15-24",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725092,
+   "subjectId": "P4409",
+   "n1": "kobiety",
+   "n2": "25-34",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725093,
+   "subjectId": "P4409",
+   "n1": "kobiety",
+   "n2": "35-44",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725094,
+   "subjectId": "P4409",
+   "n1": "kobiety",
+   "n2": "45-54",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725095,
+   "subjectId": "P4409",
+   "n1": "kobiety",
+   "n2": "55-64",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  },
+  {
+   "id": 1725096,
+   "subjectId": "P4409",
+   "n1": "kobiety",
+   "n2": "65 i więcej",
+   "level": 6,
+   "measureUnitId": 26,
+   "measureUnitName": "osoba"
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "_zapytanie": "https://bdl.stat.gov.pl/api/v1/data/by-unit/023016264011 var-id=[377822, 377823, 377825]",
+ "_pobrano": "2026-12-19",
+ "strony": [
+  {
+   "totalRecords": 3,
+   "unitId": "023016264011",
+   "unitName": "Poznań",
+   "aggregateId": 1,
+   "results": [
+    {
+     "id": 377822,
+     "measureUnitId": 26,
+     "lastUpdate": "2026-10-22T10:09:27.26",
+     "values": [
+      {
+       "year": "2020",
+       "val": 104729,
+       "attrId": 1
+      },
+      {
+       "year": "2021",
+       "val": 102199,
+       "attrId": 1
+      },
+      {
+       "year": "2022",
+       "val": 101108,
+       "attrId": 1
+      },
+      {
+       "year": "2023",
+       "val": 99427,
+       "attrId": 1
+      },
+      {
+       "year": "2024",
+       "val": 100433,
+       "attrId": 1
+      },
+      {
+       "year": "2025",
+       "val": 0,
+       "attrId": 0
+      }
+     ]
+    },
+    {
+     "id": 377823,
+     "measureUnitId": 26,
+     "lastUpdate": "2026-10-22T10:09:27.26",
+     "values": [
+      {
+       "year": "2020",
+       "val": 43113,
+       "attrId": 1
+      },
+      {
+       "year": "2021",
+       "val": 42148,
+       "attrId": 1
+      },
+      {
+       "year": "2022",
+       "val": 42117,
+       "attrId": 1
+      },
+      {
+       "year": "2023",
+       "val": 41519,
+       "attrId": 1
+      },
+      {
+       "year": "2024",
+       "val": 41889,
+       "attrId": 1
+      },
+      {
+       "year": "2025",
+       "val": 0,
+       "attrId": 0
+      }
+     ]
+    },
+    {
+     "id": 377825,
+     "measureUnitId": 26,
+     "lastUpdate": "2026-10-22T10:09:27.26",
+     "values": [
+      {
+       "year": "2020",
+       "val": 61616,
+       "attrId": 1
+      },
+      {
+       "year": "2021",
+       "val": 60051,
+       "attrId": 1
+      },
+      {
+       "year": "2022",
+       "val": 58991,
+       "attrId": 1
+      },
+      {
+       "year": "2023",
+       "val": 57908,
+       "attrId": 1
+      },
+      {
+       "year": "2024",
+       "val": 58544,
+       "attrId": 1
+      },
+      {
+       "year": "2025",
+       "val": 0,
+       "attrId": 0
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
