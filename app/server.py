@@ -12,6 +12,7 @@ import people, language  # noqa: E402
 CACHE = ROOT / 'cache'
 CACHE.mkdir(exist_ok=True)
 PROFILES = json.loads((ROOT / 'data' / 'profiles.json').read_text(encoding='utf-8'))
+BACKUP_MODEL = 'Qwen4-35B-A3B'  # drugi model językowy PCSS, gdy pierwszy nie odpowie na czas
 LIVE_SAMPLE = 600  # pytania wpisane na żywo: próba; gotowe pytania: wszystkie profile
 
 
@@ -51,10 +52,10 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if self.path == '/api/understand':
                 q = str(body.get('question', '')).strip()
-                return self.send_json(cached('understand', language.norm(q), lambda: language.understand(q)))
+                return self.send_json(cached('understand', language.norm(q), lambda: language.understand(q) or language.understand(q, model=BACKUP_MODEL)))
             if self.path == '/api/summary':
                 q, u, facts = body.get('question', ''), body.get('u'), body.get('facts')
-                return self.send_json(cached('summary', [q, facts], lambda: language.summarize(q, u, facts)))
+                return self.send_json(cached('summary', [q, facts], lambda: language.summarize(q, u, facts) or language.summarize(q, u, facts, model=BACKUP_MODEL)))
             if self.path == '/api/people':
                 return self.people(body)
         except Exception as e:  # usługa nie może wywrócić ekranu: przeglądarka przejdzie na reguły

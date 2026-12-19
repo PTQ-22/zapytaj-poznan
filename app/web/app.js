@@ -115,7 +115,8 @@ async function ask(question) {
   thread.push(e)
   e.thinking = true; send.disabled = true
   chat()
-  const r = await api('understand', {question}, 12000)
+  const r = await api('understand', {question}, 40000)
+  e.offline = !r
   if (r && id < 0) applyUnderstanding(e, r)
   e.survey = r && {statement: r.statement, touched: r.touched, proposal: r.is_proposal}
   e.thinking = false
@@ -225,6 +226,7 @@ function chat() {
     return `<div class="bubble">${esc(e.question)}</div>
       ${e.thinking ? `<div class="step"><i class="spin"></i><span><b>Czytam pytanie</b><br><span>model językowy PCSS</span></span></div>` : `<div class="step">${icon('check', 14)}<span><b>Rozumiem pytanie</b>
         <span class="tags">${e.u.chips.map(([l, v]) => `<span><i>${l}:</i> ${v}</span>`).join('')}</span></span></div>`}
+      ${e.offline ? `<div class="step off">${icon('close', 14)}<span>Modele PCSS nie odpowiedziały. Pytanie rozpoznane prostymi regułami, reakcje mieszkańców są przykładowe.</span></div>` : ''}
       ${e.order.map(k => {
         const s = e.state[k], name = SOURCES[k][0]
         if (s === 'wait') return ''
