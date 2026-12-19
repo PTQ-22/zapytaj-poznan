@@ -289,8 +289,8 @@ h3.under span { color:var(--faint); font-size:12px }
 .layer-cable path { fill:none; stroke:var(--ink); stroke-width:3; stroke-dasharray:6 4; vector-effect:non-scaling-stroke }
 .layer-cable text, .layer-counters text { fill:var(--ink); stroke:var(--bg); stroke-width:3; paint-order:stroke }
 .layer-counters rect { fill:#2456a6 }
-.layer-sor circle { fill:none; stroke:#7a3fa0; stroke-width:1.6; vector-effect:non-scaling-stroke }
-.key.ring { background:none; box-shadow:inset 0 0 0 2px #7a3fa0 }
+.layer-sor circle { fill:var(--warn); fill-opacity:.16 }
+.key.ring { background:var(--warn); opacity:.45 }
 .hide-sor .layer-sor, .hide-police .layer-police, .hide-people .layer-people, .hide-cable .layer-cable, .hide-counters .layer-counters { display:none }
 .kind.context::before { background:#2456a6 }
 .answers { display:flex; gap:8px; margin:10px 0 8px }
