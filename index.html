@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zapytaj Poznań</title>
+  <meta name="claude:search" content="Zmockowane demo aplikacji miejskiej z mapą miasta. Można uruchomić symulację pytania do mieszkańców, przeglądać miejsca z powtarzającymi się zdarzeniami rowerowymi, zobaczyć wnioski z danych szpitalnych, odtworzyć pomiar światłowodem i otworzyć kartę decyzji. Prototyp, makieta produktu, dashboard z mapą.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./art.js"></script>
+  <script defer src="./map.js"></script>
+  <script defer src="./evidence.js"></script>
+  <script defer src="./sources.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <header>
+    <button class="brand" data-go="ask">
+      <svg width="38" height="42" viewBox="0 0 40 44" fill="currentColor" aria-hidden="true">
+        <path d="M20 43S2 29 2 19a18 18 0 1 1 36 0c0 10-18 24-18 24Z"/>
+        <path stroke="white" stroke-width="4.5" d="M20 7v23M10 13l20 11M10 24l20-11"/>
+      </svg>
+      <span>Zapytaj <b>Poznań</b></span>
+    </button>
+    <nav aria-label="Obszary analizy"></nav>
+    <div id="actions"></div>
+  </header>
+  <div id="rail" aria-label="Etapy analizy"></div>
+  <main id="app"><div class="loading">Wczytuję mapę Poznania…</div></main>
+  <dialog id="modal" aria-labelledby="modalTitle"></dialog>
+</body>
+</html>
