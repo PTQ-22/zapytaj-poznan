@@ -60,6 +60,12 @@ Hulajnogi w bazie policji (policzone 19.12 z surowego SEWIK, pole `dt` zawiera g
 - Policja nie zapisuje, czy hulajnoga była wypożyczona. Brak liczby przejazdów, więc to nie jest ryzyko na przejazd.
 - Skierowania do szpitala po upadkach: 2,7% liczone po notatkach (196/7 141), 2,8% po przypadkach (182/6 442). Makiety używają obu, trzeba ujednolicić.
 
+Mechanizm dla dowolnego pytania (ustalony 19.12 wieczorem, pokazany w demo_v6):
+- Pytanie → rozpoznanie (w produkcie model językowy PCSS, w makiecie reguły): pojazd, kto, kiedy, gdzie, temat, czy drogowe.
+- Zawsze: profile mieszkańców (model decyzyjny PCSS, profile docelowo z GUS) i notatki SOR (filtr po polach odczytanych z tekstu).
+- Tylko pytania drogowe: baza policji (filtr po pojeździe, miejscu, porze) i światłowód (gdy pytanie dotyczy ruchu aut).
+- SOR, noce weekendowe: 110 z 2 083 poszkodowanych na hulajnodze (5,3%), liczone po 8 091 przypadkach (pierwsza notatka pacjenta). Zgadza się z policją (9 z 237).
+
 ## Niesprawdzone lub otwarte
 
 - **Położenie kabla** na Jana Pawła II (które 260 m) nie jest potwierdzone. Brak pomiaru referencyjnego prędkości.

@@ -1,0 +1,82 @@
+const xy = ([lon, lat]) => [310 + (lon - 16.9025) * 1582, 295 - (lat - 52.4006) * 2590]
+const coords = p => p.map(v => v.toFixed(2)).join(',')
+const line = (points, project) => 'M' + points.map(p => coords(project(p))).join('L')
+
+function contains([x, y], ring) {
+  let inside = false
+  for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+    const [ax, ay] = ring[i], [bx, by] = ring[j]
+    if ((ay > y) !== (by > y) && x < (bx - ax) * (y - ay) / (by - ay) + ax) inside = !inside
+  }
+  return inside
+}
+
+export function prepare(data) {
+  const areas = data.osiedla.map(({n, r}, i) => ({
+    name: n, id: i, path: r.map(ring => line(ring, xy) + 'Z').join(''),
+    events: data.zdarzenia.filter(p => r.some(ring => contains(p, ring)))
+  }))
+  areas.sort((a, b) => a.name.localeCompare(b.name, 'pl'))
+  const crossing = data.przejazdy.find(p => p.id === 13503)
+  return { ...data, areas, crossing }
+}
+
+export function points(data, area, mode) {
+  const all = data.areas.find(a => a.id === area)?.events ?? data.zdarzenia
+  return mode === 'scooter' ? all.filter(p => p[3]) : all
+}
+
+export function districtSelect(data, area) {
+  return `<select id="area" aria-label="Wybierz osiedle"><option value="-1">Cały Poznań</option>
+    ${data.areas.map(a => `<option value="${a.id}" ${a.id === area ? 'selected' : ''}>${a.name}</option>`).join('')}</select>`
+}
+
+function dot(point, size, cls = '') {
+  const [x, y] = xy(point)
+  return `<circle class="${cls}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${size}"/>`
+}
+
+export function cityMap(data, mode, area = -1) {
+  const population = mode === 'people'
+  const test = mode === 'early' || mode === 'late'
+  const events = population ? data.mieszkancy : points(data, area, mode)
+  const interactive = !population && !test
+  return `<div class="cartography ${mode}">
+    <svg viewBox="0 0 620 590" class="city" role="img" aria-label="Poznań, podział na osiedla. ${population ? 'Fikcyjne profile' : test ? 'Wybrane przejazdy rowerowe' : 'Policyjne zdarzenia drogowe'}">
+      <g class="districts">${data.areas.map(a => `<path ${interactive ? `data-area="${a.id}"` : ''}
+        class="${a.id === area ? 'selected' : ''}" d="${a.path}"><title>${a.name}</title></path>`).join('')}</g>
+      <g class="dots">${test ? data.przejazdy.map(p => dot(p.c, 9, mode === 'late' ? p.b ? 'again' : 'quiet' : '')).join('')
+        : events.map(p => dot(p, population ? 2.6 : mode === 'scooter' ? 4 : 2.65)).join('')}</g>
+      ${test ? `<g class="locator" transform="translate(${coords(xy(data.crossing.c))})"><circle r="18"/><path d="M16 -9L54 -49H80"/><text x="86" y="-42">Śródka</text></g>` : ''}
+    </svg>
+    <span class="north">N<svg width="16" height="21" viewBox="0 0 16 21"><path fill="currentColor" d="M0 21L8 0L16 21L8 16Z"/></svg></span>
+  </div>`
+}
+
+export function eventMap(data, matched, area = -1) {
+  const chosen = new Set(matched)
+  return `<div class="cartography">
+    <svg viewBox="0 0 620 590" class="city" role="img" aria-label="Poznań. Zdarzenia policyjne pasujące do pytania">
+      <g class="districts">${data.areas.map(a => `<path class="${a.id === area ? 'selected' : ''}" d="${a.path}"><title>${a.name}</title></path>`).join('')}</g>
+      <g class="dots rest">${data.zdarzenia.filter(p => !chosen.has(p)).map(p => dot(p, 1.9)).join('')}</g>
+      <g class="dots">${matched.map(p => dot(p, matched.length > 500 ? 2.7 : 5)).join('')}</g>
+    </svg>
+    <span class="north">N<svg width="16" height="21" viewBox="0 0 16 21"><path fill="currentColor" d="M0 21L8 0L16 21L8 16Z"/></svg></span>
+  </div>`
+}
+
+export function crossingMap(crossing) {
+  const project = ([x, y]) => [260 + (x - crossing.c[0]) * 67900 * 7, 189 - (y - crossing.c[1]) * 111200 * 7]
+  const route = line(crossing.ctx.find(([type]) => type === 1)[1], project)
+  return `<div class="closemap">
+    <svg viewBox="0 0 520 320" role="img" aria-label="Przejazd rowerowy i punkty siedmiu zdarzeń, trzy ciężkie">
+      ${crossing.ctx.filter(([type]) => type !== 1).map(([, pts]) => `<path d="${line(pts, project)}" class="cycle"/>`).join('')}
+      <path d="${route}" class="buffer"/><path d="${route}" class="crossing"/><path d="${route}" class="dash"/>
+      ${crossing.zd.map((p, i) => `<g class="pin ${p[3] >= 2 ? 'severe' : ''}" style="--i:${i}" transform="translate(${coords(project(p))})">
+        <circle r="10"/><title>${p[2]}${p[3] >= 2 ? ' · ciężkie' : ''}</title></g>`).join('')}
+      <path class="leader" d="M267 200L311 262H360"/>
+      <text x="366" y="268">Przejazd</text><path class="leader" d="M26 287v6h70v-6"/><text x="38" y="278">10 m</text>
+    </svg>
+    <span class="north">N ↑</span>
+  </div>`
+}

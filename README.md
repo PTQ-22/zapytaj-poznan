@@ -7,14 +7,14 @@ Zespół świadomie nie buduje działającej aplikacji. Dopracowuje pomysł, pit
 ## Od czego zacząć
 
 1. [KONCEPCJA.md](KONCEPCJA.md) – aktualny pomysł, sprawdzone liczby, ograniczenia, otwarte sprawy. Czytaj najpierw.
-2. [demo_v5/](demo_v5/) – aktualna makieta: pytanie → odpowiedź na górze → cztery źródła, każde odpowiada na własne podpytanie → notatka robocza z zadaniami. Dwa gotowe pytania: spowolnienie aut przy rondzie Śródka i hulajnogi w centrum. Starsze wersje do porównania: [demo_v4/](demo_v4/), [demo_v3/](demo_v3/) i [demo/](demo/).
+2. [demo_v6/](demo_v6/) – aktualna makieta: rozmowa po lewej, teczka pytania po prawej. Dowolne pytanie jest rozpoznawane regułami (`engine.js`) i trafia do profili mieszkańców oraz notatek SOR; pytania o ulice także do bazy policji i światłowodu. Notatki SOR i policja są liczone na żywo w przeglądarce (tabela liczników i zdarzenia z godzinami w `data.json`). Reakcje mieszkańców na własne pytania są przykładowe. Wygląd wzorowany na projekcie muutto. Starsze wersje: [demo_v5/](demo_v5/), [demo_v4/](demo_v4/), [demo_v3/](demo_v3/), [demo/](demo/).
 3. [research/](research/) – materiały, z których pomysł powstał. Część jest starsza niż obecna koncepcja, patrz uwagi w `research/README.md`.
 4. [tools/](tools/) – skrypty, którymi liczono dane. Bez danych źródłowych się nie uruchomią.
 
 ## Uruchomienie demo
 
 ```sh
-cd demo_v5 && python3 -m http.server 8000
+cd demo_v6 && python3 -m http.server 8000
 ```
 
 Otwórz http://localhost:8000. Serwer jest potrzebny, bo strona wczytuje `data.json`.
