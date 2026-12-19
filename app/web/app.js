@@ -491,7 +491,7 @@ function people(e) {
   const j = Math.min(e.profile, s.persons.length - 1), sorted = [...s.groups].sort((a, b) => b[1] - a[1])
   const rows = sorted.length > 8 ? [...sorted.slice(0, 4), ...sorted.slice(-4)] : sorted
   return `<h2>${e.id === 1 ? 'Zapytaj oddzielnie o limit i nocny zakaz.' : e.id === 0 ? 'Sprawdź, komu wolniejszy dojazd może utrudnić podróż.' : e.survey.proposal ? 'Jak zareagują mieszkańcy?' : 'Czy mieszkańcy poparliby działania w tej sprawie?'}</h2>
-    <div class="score"><strong data-count="${s.overall}" data-suffix="%">${s.overall}%</strong><div><b>poparcia${s.range ? ` <small>od ${s.range[0]}% do ${s.range[1]}% zależnie od sformułowania</small>` : ''}</b>
+    <div class="score"><strong data-count="${s.overall}" data-suffix="%">${s.overall}%</strong><div><b>poparcia${s.range && s.range[0] !== s.range[1] ? ` <small>od ${s.range[0]}% do ${s.range[1]}% zależnie od sformułowania</small>` : ''}</b>
       <span>Odpowiedzi modelu decyzyjnego PCSS dla ${s.n < 2500 ? `próby ${number(s.n)} z 2 500` : '2 500'} profili zbudowanych z danych GUS.</span></div></div>
     ${s.touched ? `<dl class="stats"><div><dt>Osoby, których zmiana dotyczy · ${esc(s.touched[0])} (${s.touched[2]})</dt><dd>${s.touched[1]}% <small>poparcia</small></dd></div>
       <div><dt>Pozostali mieszkańcy</dt><dd>${s.rest}% <small>poparcia</small></dd></div></dl>` : ''}
