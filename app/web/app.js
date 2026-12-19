@@ -41,7 +41,7 @@ function applyUnderstanding(e, r) {
     point: r.location?.point ?? null, spot: r.location?.label ?? null})
   u.chips = chips(u)
   e.sor = sorQuery(u, data.sor); e.pol = policeQuery(u, data); e.found = e.pol.n
-  Object.assign(e.apply, {police: u.road, fibre: !!u.fibre, context: u.road})
+  plan(e)
   e.tasks = tasks(e).map(() => true)
 }
 
@@ -72,7 +72,7 @@ function real(e, r) {
   e.sim.result = r; e.sim.at = performance.now()
   e.support = {real: true, overall: round(r.overall), n: r.n, cached: r.cached, persons: r.persons,
     groups: r.groups.map(g => [g.label, round(g.pct), g.n]),
-    touched: r.touched?.n && r.touched.n < r.n * .8 ? [r.touched.label, round(r.touched.pct), r.touched.n] : null, rest: r.rest && round(r.rest.pct),
+    touched: r.touched?.n >= 15 && r.touched.n < r.n * .8 ? [r.touched.label, round(r.touched.pct), r.touched.n] : null, rest: r.rest && round(r.rest.pct),
     range: w?.mode === 'obie wersje' ? [round(Math.min(w.affirmative, w.negated)), round(Math.max(w.affirmative, w.negated))] : null,
     votes: new Map(r.ids.map((id, i) => [id, r.votes[i]]))}
   e.profile = 0
@@ -82,17 +82,33 @@ function real(e, r) {
 const share = (a, b) => b ? Math.round(a / b * 1000) / 10 : null
 function facts(e) {
   const {m, all} = e.sor, u = e.u, s = e.support
-  const f = !e.sor.narrowed ? {notatki_sor: {dane: 'syntetyczne, WCMC', uwaga: 'pytanie nie zawęża notatek, bo notatki nie podają miejsca zdarzenia; nie wynika z nich nic o tym miejscu', wszystkie_przypadki: all.n}}
-    : {notatki_sor: {dane: 'syntetyczne, WCMC', przypadki_pasujace_do_pytania: m.n, wszystkie_przypadki: all.n,
-    skierowani_do_szpitala_proc: share(m.hosp, m.n), skierowani_do_szpitala_caly_zbior_proc: share(all.hosp, all.n),
-    uraz_glowy_proc: share(m.head, m.n), upadek_bez_innego_pojazdu_proc: share(m.fall, m.n)}}
-  if (u.topic === 'kask') Object.assign(f.notatki_sor, {uraz_glowy_w_kasku_proc: share(m.headY, m.helmY), uraz_glowy_bez_kasku_proc: share(m.headN, m.helmN)})
-  if (u.topic === 'alk') f.notatki_sor.alkohol_potwierdzony_proc = share(m.alk, m.n)
-  if (e.apply.police) f.policja = {dane: 'rzeczywiste', miejsce: u.point ? `do 300 m od miejsca: ${u.spot}` : u.place ?? 'cały Poznań', zdarzenia_pasujace: e.pol.n, w_tym_z_ciezkim_urazem: e.pol.severe, wszystkie_zdarzenia_w_zakresie: e.pol.scope}
+  const f = {rodzaj_pytania: e.survey?.proposal ? 'propozycja zmiany' : 'pytanie o stan lub fakty: odpowiedz na nie wprost liczbami',
+    zakres_danych: 'policja i notatki SOR obejmują wyłącznie zdarzenia z rowerem lub hulajnogą'}
+  if (!e.apply.health) f.notatki_sor = {uwaga: placed(u) ? 'pominięte: notatki nie podają miejsca zdarzenia, więc nic z nich nie wynika dla tego miejsca' : 'pominięte: pytanie niczego w notatkach nie zawęża'}
+  else {
+    f.notatki_sor = {dane: 'syntetyczne, WCMC, bez miejsca zdarzenia', przypadki_pasujace_do_pytania: m.n, wszystkie_przypadki: all.n,
+      skierowani_do_szpitala: {liczba: m.hosp, proc: share(m.hosp, m.n), proc_w_calym_zbiorze: share(all.hosp, all.n)},
+      uraz_glowy: {liczba: m.head, proc: share(m.head, m.n)}, upadek_bez_innego_pojazdu: {liczba: m.fall, proc: share(m.fall, m.n)},
+      potracenie_lub_zderzenie: {liczba: m.hit, proc: share(m.hit, m.n)}}
+    if (u.vehicle == null) [['rower', 0], ['hulajnoga', 1]].forEach(([name, v]) => { const x = sorQuery({...u, vehicle: v}, data.sor).m
+      f.notatki_sor['w_tym_' + name] = {przypadki: x.n, uraz_glowy_proc: share(x.head, x.n), skierowani_do_szpitala_proc: share(x.hosp, x.n)} })
+    if (u.topic === 'kask') f.notatki_sor.kask = {w_kasku: {przypadki: m.helmY, uraz_glowy_proc: share(m.headY, m.helmY)}, bez_kasku: {przypadki: m.helmN, uraz_glowy_proc: share(m.headN, m.helmN)}, kask_odnotowano_w_proc_notatek: share(m.helmY + m.helmN, m.n)}
+    if (u.topic === 'alk') f.notatki_sor.alkohol_potwierdzony = {liczba: m.alk, proc: share(m.alk, m.n)}
+  }
+  if (!e.apply.police) f.policja = {uwaga: 'pominięta: pytanie nie wskazuje miejsca ani pojazdu albo nie dotyczy ulicy'}
+  else {
+    f.policja = {dane: 'rzeczywiste, zdarzenia zgłoszone policji', miejsce: u.point ? `do 300 m od miejsca: ${u.spot}` : u.place ?? 'cały Poznań',
+      zdarzenia_pasujace: e.pol.n, w_tym_z_ciezkim_urazem: e.pol.severe}
+    if (u.time) f.policja.wszystkie_zdarzenia_o_kazdej_porze = e.pol.scope
+    else f.policja.w_tym_w_weekendowe_noce = policeQuery({...u, time: 'wn'}, data).n
+    if (!placed(u)) f.policja.osiedla_z_najwieksza_liczba_zdarzen = data.areas.map(a => { const set = new Set(a.events); return {osiedle: a.name, zdarzenia: e.pol.list.filter(p => set.has(p)).length} })
+      .sort((a, b) => b.zdarzenia - a.zdarzenia).slice(0, 3)
+  }
   if (s.real) {
     const sorted = [...s.groups].sort((a, b) => b[1] - a[1]), top = sorted[0], low = sorted.at(-1)
-    f.mieszkancy = {dane: 'symulacja, nie sondaż', liczba_profili: s.n, poparcie_proc: s.overall,
-      ...(s.range ? {poparcie_zaleznie_od_sformulowania_proc: s.range} : {}),
+    f.mieszkancy = {dane: 'symulacja, nie sondaż', ...(e.survey?.proposal ? {} : {uwaga: 'symulacja mierzy poparcie dla działań w tej sprawie, nie odpowiada na pytanie o fakty'}),
+      liczba_profili: s.n, poparcie_proc: s.overall,
+      ...(s.range && s.range[0] !== s.range[1] ? {poparcie_zaleznie_od_sformulowania_proc: s.range} : {}),
       najwyzsze_poparcie: {grupa: top[0], proc: top[1]}, najnizsze_poparcie: {grupa: low[0], proc: low[1]},
       ...(s.touched ? {osoby_ktorych_zmiana_dotyczy: {kto: s.touched[0], poparcie_proc: s.touched[1], liczba_profili: s.touched[2]}} : {})}
   }
@@ -112,12 +128,17 @@ async function ask(question) {
   const groups = id === 1 ? [86, 73, 49, 22].map((v, i) => [names[i], v]) : names.map(g => [g, 18 + hash(question + g) % 68])
   const touched = id === 1 ? ['Korzystający z hulajnóg w centrum', 22] : id === 0 ? ['Kierowcy i rowerzyści jeżdżący przez rondo', 41] : [u.age === 0 ? 'Rodzice i uczniowie' : u.vehicle === 1 ? 'Korzystający z hulajnóg' : u.place ? `Mieszkający lub jeżdżący: ${u.place}` : 'Jeżdżący rowerem lub hulajnogą', 18 + hash(question + 'x') % 60]
   e.support = {touched, groups, overall: id === 1 ? 68 : Math.round(groups.reduce((s, g) => s + g[1], 0) / groups.length)}
+  if (id < 0) plan(e)
   e.tasks = tasks(e).map(() => true)
   thread.push(e)
   e.thinking = true; send.disabled = true
   chat()
   const r = await api('understand', {question}, 40000)
   e.offline = !r
+  if (r && id < 0 && (r.off_topic || !r.statement)) {
+    Object.assign(e, {thinking: false, reject: true, ran: true}); send.disabled = false
+    return chat()
+  }
   if (r && id < 0) applyUnderstanding(e, r)
   e.survey = r && {statement: r.statement, touched: r.touched, proposal: r.is_proposal}
   e.thinking = false
@@ -137,7 +158,17 @@ function info(e, k) {
   return ['Jak zmierzyć efekt zmiany?', e.u.fibre === 'here' ? 'Jest nagranie z tej ulicy.' : 'Pomiar tam, gdzie biegnie miejski kabel.']
 }
 
-const skipped = k => k === 'police' ? 'pominięta, pytanie nie dotyczy ulicy' : k === 'context' ? 'pominięte, pytanie nie dotyczy ulicy' : 'pominięty, pytanie nie dotyczy ruchu aut'
+// Źródło uruchamiamy tylko wtedy, gdy pytanie coś w nim zawęża; inaczej pokazałoby cały zbiór jako „pasujący”.
+const placed = u => u.street != null || u.area != null || !!u.point
+function plan(e) {
+  const u = e.u
+  e.apply.health = e.sor.narrowed || !!u.topic
+  e.apply.police = !!u.road && (placed(u) || u.vehicle != null || u.time != null)
+  e.apply.fibre = !!u.fibre && e.apply.police
+  e.apply.context = e.apply.police
+}
+const skipped = (k, e) => k === 'health' ? (e && placed(e.u) ? 'pominięte, nie podają miejsca zdarzenia' : 'pominięte, pytanie ich nie zawęża (pojazd, wiek, pora)')
+  : k === 'police' ? (e?.u.road ? 'pominięta, pytanie nie wskazuje miejsca ani pojazdu' : 'pominięta, pytanie nie dotyczy ulicy') : k === 'context' ? 'pominięte, pytanie nie dotyczy ulicy' : 'pominięty, pytanie nie dotyczy ruchu aut'
 
 function progress(e, k, f) {
   const n = v => number(Math.round(v * f))
@@ -149,7 +180,9 @@ function progress(e, k, f) {
   return 'Sprawdzam, czy mamy pomiar z tej ulicy…'
 }
 
-const PACE = {intro: 2600, people: 4200, health: 4600, police: 4200, fibre: 2600, context: 3400, gap: 700}
+if (location.search.includes('fast')) setTimeout(() => { for (const k in PACE) PACE[k] *= .04 })  // tryb testowy: bez czekania na animacje
+window.__zp = thread
+const PACE = {intro: 2600, people: 4200, health: 4600, police: 4200, fibre: 2600, context: 3400, gap: 700, hold: 3200}
 
 function run(e) {
   const id = ++runId
@@ -180,7 +213,7 @@ function run(e) {
       const counter = k === 'people' && $('[data-simcount]')
       if (counter) counter.textContent = number(e.sim.done)
       const sim = k === 'people' && e.sim && !e.sim.failed ? e.sim : null
-      if (performance.now() - start < length || (sim && (!sim.result || performance.now() - sim.at < 3200))) return requestAnimationFrame(tick)
+      if (performance.now() - start < length || (sim && (!sim.result || performance.now() - sim.at < PACE.hold))) return requestAnimationFrame(tick)
       e.state[k] = 'done'; i++
       chat(); setTimeout(next, PACE.gap)
     }
@@ -199,7 +232,7 @@ function answer(e) {
   if (u.topic === 'alk') why.push(`Alkohol potwierdzono w ${rate(m.alk, m.n)} notatek.`)
   if (e.apply.police) why.push(`Policja: ${events_(e.pol.n)}, w tym ${e.pol.severe} z ciężkim urazem.`)
   return {title: e.apply.police && u.place ? `Policja: ${events_(e.pol.n)}, ${u.place}. Ciężkich: ${e.pol.severe}.` : narrowed ? `Pytanie dotyczy ${rate(m.n, all.n)} urazów z notatek SOR.` : 'Pytanie obejmuje wszystkie urazy z notatek SOR.',
-    why: why.join(' '), basis: 'Liczby policzone teraz na danych. Reakcje mieszkańców są przykładowe. W produkcie wniosek układa z tych liczb model językowy PCSS.'}
+    why: why.join(' '), basis: e.support?.real ? `Liczby policzone teraz na danych. Symulacja mieszkańców: poparcie ${e.support.overall}%. Model językowy PCSS nie ułożył wniosku, więc pokazuję same liczby.` : 'Liczby policzone teraz na danych. Reakcje mieszkańców są przykładowe.'}
 }
 
 function tasks(e) {
@@ -207,7 +240,7 @@ function tasks(e) {
   if (c) return c.tasks
   return [
     ['people', 'Sprawdzić wynik symulacji w konsultacjach z grupami o najniższym poparciu.'],
-    ['health', `Przekazać WCMC zestawienie (${cases_(e.sor.m.n)}). Poprosić o dopisywanie miejsca zdarzenia w notatkach.`],
+    e.apply.health ? ['health', `Przekazać WCMC zestawienie (${cases_(e.sor.m.n)}). Poprosić o dopisywanie miejsca zdarzenia w notatkach.`] : ['health', 'Poprosić WCMC o dopisywanie miejsca zdarzenia w notatkach, żeby dało się je łączyć z ulicami.'],
     ...(e.apply.police ? [['police', `Przejrzeć ${events_(e.pol.n)} z mapy i wskazać miejsca do oględzin.`]] : []),
     ...(e.apply.fibre ? [['fibre', 'Ustalić, czy wzdłuż ulicy biegnie miejski światłowód, i zmierzyć prędkości przed zmianą i po niej.']] : [])
   ]
@@ -223,6 +256,7 @@ function chat() {
     return
   }
   scroll.innerHTML = thread.map((e, i) => {
+    if (e.reject) return `<div class="bubble">${esc(e.question)}</div><div class="bot"><h2>Na to pytanie nie mam danych.</h2>Program odpowiada na pytania o bezpieczeństwo w ruchu w Poznaniu: o konkretną zmianę, miejsce, pojazd albo grupę osób.<small>Spróbuj na przykład: „Czy wprowadzić strefę tempo 30 na Jeżycach?”</small></div>`
     const a = e.ran && answer(e)
     return `<div class="bubble">${esc(e.question)}</div>
       ${e.thinking ? `<div class="step"><i class="spin"></i><span><b>Czytam pytanie</b><br><span>model językowy PCSS</span></span></div>` : `<div class="step">${icon('check', 14)}<span><b>Rozumiem pytanie</b>
@@ -231,7 +265,7 @@ function chat() {
       ${e.order.map(k => {
         const s = e.state[k], name = SOURCES[k][0]
         if (s === 'wait') return ''
-        if (s === 'off') return `<div class="step off">${icon('close', 14)}<span>${name}: ${skipped(k)}</span></div>`
+        if (s === 'off') return `<div class="step off">${icon('close', 14)}<span>${name}: ${skipped(k, e)}</span></div>`
         if (s === 'run') return `<div class="step"><i class="spin"></i><span><b>${name}</b><br><span data-live></span></span></div>`
         return `<button class="step ${e === current && e.tab === k ? 'on' : ''}" data-open="${i}:${k}">${icon('check', 14)}<span><b>${name}</b> · ${info(e, k)[1] || info(e, k)[0]}</span></button>`
       }).join('')}
@@ -250,7 +284,7 @@ const fig = (map, caption) => `<figure class="side">${map}<figcaption>${caption}
 const sourceRows = (e, live) => e.order.map((k, n) => {
   const on = e.apply[k]
   return `<${live ? 'div' : `button data-tab="${k}"`} class="${on ? '' : 'skip'}" style="animation-delay:${live ? 500 + n * 380 : 0}ms" ${on || live ? '' : 'disabled'}>
-    <b>${SOURCES[k][0]}</b><p>${on ? (live ? WHY[k] : `${info(e, k)[0]} ${info(e, k)[1]}`) : SOURCES[k][0] + ' ' + skipped(k) + '.'}</p>${on ? kind(k) : ''}</${live ? 'div' : 'button'}>`
+    <b>${SOURCES[k][0]}</b><p>${on ? (live ? WHY[k] : `${info(e, k)[0]} ${info(e, k)[1]}`) : SOURCES[k][0] + ' ' + skipped(k, e) + '.'}</p>${on ? kind(k) : ''}</${live ? 'div' : 'button'}>`
 }).join('')
 const WHY = {
   people: 'Pytamy profile mieszkańców zbudowane z danych GUS.',

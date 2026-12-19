@@ -24,6 +24,8 @@ def locate(question):
          'skrzyżowanie). Zwróć JSON {"opis": "jak w pytaniu, w mianowniku, np. klub Czekolada", "nazwa": "sama nazwa własna do wyszukania na mapie, '
          'np. Czekolada"}. Gdy pytanie nie wymienia konkretnego miejsca albo wymienia tylko dzielnicę lub całe miasto, zwróć {"opis": null, "nazwa": null}.'},
         {'role': 'user', 'content': question}], max_tokens=120, timeout=8)
+    if text is None:
+        raise TimeoutError('model nie odpowiedział')
     out = language.parse_json(text) or {}
     name, label = out.get('nazwa'), out.get('opis')
     if not isinstance(name, str) or not name.strip():
@@ -33,21 +35,39 @@ def locate(question):
             continue
         url = 'https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode(
             {'q': q + ', Poznań', 'format': 'jsonv2', 'limit': 1, 'viewbox': '16.73,52.51,17.08,52.29', 'bounded': 1})
-        try:
-            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'zapytaj-miasto-demo/1.0'}), timeout=8) as r:
-                hits = json.load(r)
-        except Exception:
-            return None
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'zapytaj-miasto-demo/1.0'}), timeout=8) as r:
+            hits = json.load(r)
         if hits:
             return {'label': (label or name).strip(), 'point': [round(float(hits[0]['lon']), 5), round(float(hits[0]['lat']), 5)]}
     return None
 
 
+def describe(where):
+    """Etykieta grupy „kogo dotyczy” zbudowana z warunków, które naprawdę stosujemy do profili."""
+    names = {'auto': 'kierowcy', 'komunikacja': 'pasażerowie komunikacji', 'rower': 'jeżdżący rowerem',
+             'hulajnoga': 'jeżdżący hulajnogą', 'pieszo': 'chodzący pieszo'}
+    parts = []
+    if where.get('transport'):
+        parts.append(' i '.join(names.get(t, t) for t in where['transport']))
+    if where.get('dzieci'):
+        parts.append('rodzice dzieci')
+    if where.get('auto'):
+        parts.append('mający samochód')
+    if where.get('wiek'):
+        lo, hi = where['wiek']
+        parts.append(f'od {lo} lat' if hi >= 100 else f'do {hi} lat' if lo <= 15 else f'w wieku {lo}–{hi} lat')
+    if where.get('osiedle'):
+        parts.append('osiedle ' + ', '.join(where['osiedle']))
+    text = ', '.join(parts)
+    return text[:1].upper() + text[1:] if text else 'Wszyscy'
+
+
 def understand(q):
-    res = language.understand(q) or language.understand(q, model=BACKUP_MODEL)
-    if res and not res.get('off_topic') and res['u']['street'] is None and res['u']['area'] is None:
+    """Rozumienie pytania (pamiętane) plus położenie nazwanego miejsca (pamiętane osobno; nieudane szukanie ponawiamy przy następnym pytaniu)."""
+    res = cached('understand3', language.norm(q), lambda: language.understand(q) or language.understand(q, model=BACKUP_MODEL))
+    if res and not res.get('off_topic') and res['u']['street'] is None:
         try:
-            res['location'] = locate(q)
+            res['location'] = cached('locate', language.norm(q), lambda: {'found': locate(q)})['found']
         except Exception as e:
             sys.stderr.write(f'błąd lokalizacji: {type(e).__name__}\n')
         if res.get('location'):
@@ -91,7 +111,7 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if self.path == '/api/understand':
                 q = str(body.get('question', '')).strip()
-                return self.send_json(cached('understand2', language.norm(q), lambda: understand(q)))
+                return self.send_json(understand(q))
             if self.path == '/api/summary':
                 q, u, facts = body.get('question', ''), body.get('u'), body.get('facts')
                 return self.send_json(cached('summary', [q, facts], lambda: language.summarize(q, u, facts) or language.summarize(q, u, facts, model=BACKUP_MODEL)))
@@ -129,6 +149,8 @@ class Handler(SimpleHTTPRequestHandler):
                 t = {'label': t['label'], 'where': {k: v for k, v in t['where'].items() if k != 'osiedle'}}
                 res = people.simulate(str(body['statement']), PROFILES, touched=t,
                                       sample=None if body.get('full') else LIVE_SAMPLE)
+            if t and res.get('touched'):
+                res['touched']['label'] = describe(t.get('where') or {})
             line({'result': res})
         except Exception as e:
             sys.stderr.write(f'błąd symulacji: {type(e).__name__}: {str(e)[:200]}\n')

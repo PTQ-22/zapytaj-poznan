@@ -389,7 +389,7 @@ def sentences(text):
     return parts
 
 
-def check_summary(out, facts):
+def check_summary(out, facts, question=''):
     """Zwraca listę problemów (pusta = wynik dobry)."""
     if not isinstance(out, dict) or set(out) != {'title', 'text', 'basis'}:
         return ['zły kształt']
@@ -404,7 +404,7 @@ def check_summary(out, facts):
     if not 2 <= len(sentences(text)) <= 3:
         probs.append(f'tekst ma {len(sentences(text))} zdań')
     whole = ' '.join((title, text, basis))
-    allowed = fact_numbers(facts)
+    allowed = fact_numbers(facts) | numbers_in(question)  # liczby z pytania (np. „12 km/h”) wolno powtórzyć
     extra = sorted(numbers_in(whole) - allowed)
     if extra:
         probs.append('liczby spoza facts: ' + ', '.join(extra))
@@ -426,7 +426,7 @@ def check_summary(out, facts):
 
 
 SUMMARY_PROMPT = """Piszesz krótki wniosek dla urzędnika miasta Poznania na podstawie liczb z kilku źródeł. Zwróć wyłącznie JSON {"title": str, "text": str, "basis": str}.
-- title: jedno zdanie do 60 znaków, z kropką na końcu: konkretna rekomendacja albo ustalenie, np. „Rozpatrz limit i nocny zakaz osobno.” albo „Najpierw zmierz prędkość na dojeździe.”
+- title: jedno zdanie do 60 znaków, z kropką na końcu: najważniejsze ustalenie z danych, najlepiej z liczbą, np. „Na Jeżycach tempo 30 popiera 49%, kierowcy 14%.” albo „Nocą na SOR trafiło 766 rowerzystów.” Rekomendacja w tytule tylko wtedy, gdy wprost wynika z liczb, np. „Rozpatrz limit i nocny zakaz osobno.” Nie pisz tytułów typu „Sprawdź dane…”.
 - text: 2–3 krótkie zdania z liczbami z danych, np. „W weekendowe noce policja odnotowała 9 z 237 zdarzeń z hulajnogą, a na SOR trafiło wtedy 110 z 2083 poszkodowanych.”
 - basis: z czego to wynika, jednym zdaniem lub równoważnikiem, np. „Policja (rzeczywiste, 2022–2024), notatki SOR (syntetyczne), symulacja mieszkańców na modelu PCSS (nie sondaż).”
 Zasady:
@@ -434,9 +434,12 @@ Zasady:
 - Nie pisz, że coś jest przyczyną czegoś, i nie przewiduj skutków zmiany. Nie rekomenduj więcej, niż pokazują liczby; gdy dane są skąpe, rekomenduj sprawdzenie lub pomiar.
 - Wynik mieszkańców to symulacja na profilach syntetycznych, nie sondaż: zawsze nazwij go symulacją. Zwykle „poparcie” i „pct” to procent poparcia (pisz ze znakiem %), „margines” to niepewność w punktach procentowych, „n” to liczba profili, „dotyczy” to grupa, której zmiana dotyczy bezpośrednio, z jej własnym poparciem.
 - „pasuje” i „z” czytaj jako „X z Y”.
+- Gdy „rodzaj_pytania” mówi, że to pytanie o stan lub fakty, odpowiedz na nie wprost liczbą w tytule i w pierwszym zdaniu. Gdy dane nie pozwalają odpowiedzieć, napisz to wprost i nazwij, czego brakuje.
+- Źródło, które ma w danych „uwaga” o braku związku z pytaniem, pomiń albo skwituj jednym krótkim zdaniem; nie cytuj jego liczb.
+- Pisz o tym, co różni grupy mieszkańców (najwyższe i najniższe poparcie), nie tylko o średniej.
 - Notatki SOR są syntetyczne i nie mają lokalizacji; nie przypisuj ich do ulicy ani osiedla.
 - Język urzędowy, ale ludzki: krótkie zdania, bez żargonu, bez przymiotników oceniających („istotny”, „poważny”, „niepokojący”), bez słów „aż”, „tylko”, „zaledwie”, bez wykrzykników.
-- Pisz po polsku, tryb rozkazujący lub bezosobowy w tytule („Rozpatrz…”, „Sprawdź…”, „Zmierz…”)."""
+- Pisz po polsku. Tytuł to zdanie oznajmujące z ustaleniem albo rozkazujące z konkretną rekomendacją."""
 
 
 def summarize(question, u, facts, model=None, _info=None):
@@ -460,7 +463,7 @@ def summarize(question, u, facts, model=None, _info=None):
     for attempt in range(2):
         text, dt = chat(msgs, model=model, max_tokens=700, temperature=0.2)
         out = parse_json(text)
-        probs = check_summary(out, facts)
+        probs = check_summary(out, facts, question)
         if _info is not None:
             _info.setdefault('times', []).append(dt)
             _info.setdefault('problems', []).append(probs)
