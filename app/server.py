@@ -1,6 +1,6 @@
 """Serwer aplikacji „Zapytaj Poznań”: ekran z app/web i trzy usługi liczące na modelach PCSS.
 Uruchomienie: python3 app/server.py [port]   (domyślnie 8000). Tylko biblioteka standardowa."""
-import hashlib, json, sys, threading
+import hashlib, json, sys, threading, urllib.parse, urllib.request
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -14,6 +14,45 @@ CACHE.mkdir(exist_ok=True)
 PROFILES = json.loads((ROOT / 'data' / 'profiles.json').read_text(encoding='utf-8'))
 BACKUP_MODEL = 'Qwen4-35B-A3B'  # drugi model językowy PCSS, gdy pierwszy nie odpowie na czas
 LIVE_SAMPLE = 600  # pytania wpisane na żywo: próba; gotowe pytania: wszystkie profile
+
+
+def locate(question):
+    """Miejsce nazwane w pytaniu (lokal, plac, rondo, budynek) -> {"label", "point":[lon,lat]} albo None.
+    Nazwę wyciąga model językowy PCSS, położenie podaje OpenStreetMap (Nominatim); wysyłamy tam tylko nazwę miejsca."""
+    text, _ = language.chat([
+        {'role': 'system', 'content': 'Z pytania urzędnika wypisz miejsce w Poznaniu, o które chodzi (lokal, budynek, plac, rondo, park, most, '
+         'skrzyżowanie). Zwróć JSON {"opis": "jak w pytaniu, w mianowniku, np. klub Czekolada", "nazwa": "sama nazwa własna do wyszukania na mapie, '
+         'np. Czekolada"}. Gdy pytanie nie wymienia konkretnego miejsca albo wymienia tylko dzielnicę lub całe miasto, zwróć {"opis": null, "nazwa": null}.'},
+        {'role': 'user', 'content': question}], max_tokens=120, timeout=8)
+    out = language.parse_json(text) or {}
+    name, label = out.get('nazwa'), out.get('opis')
+    if not isinstance(name, str) or not name.strip():
+        return None
+    for q in dict.fromkeys([name.strip(), str(label or '').strip()]):
+        if not q:
+            continue
+        url = 'https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode(
+            {'q': q + ', Poznań', 'format': 'jsonv2', 'limit': 1, 'viewbox': '16.73,52.51,17.08,52.29', 'bounded': 1})
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'zapytaj-miasto-demo/1.0'}), timeout=8) as r:
+                hits = json.load(r)
+        except Exception:
+            return None
+        if hits:
+            return {'label': (label or name).strip(), 'point': [round(float(hits[0]['lon']), 5), round(float(hits[0]['lat']), 5)]}
+    return None
+
+
+def understand(q):
+    res = language.understand(q) or language.understand(q, model=BACKUP_MODEL)
+    if res and not res.get('off_topic') and res['u']['street'] is None and res['u']['area'] is None:
+        try:
+            res['location'] = locate(q)
+        except Exception as e:
+            sys.stderr.write(f'błąd lokalizacji: {type(e).__name__}\n')
+        if res.get('location'):
+            res['u'].update(road=True, place='okolice: ' + res['location']['label'])
+    return res
 
 
 def cached(kind, key, make):
@@ -52,7 +91,7 @@ class Handler(SimpleHTTPRequestHandler):
         try:
             if self.path == '/api/understand':
                 q = str(body.get('question', '')).strip()
-                return self.send_json(cached('understand', language.norm(q), lambda: language.understand(q) or language.understand(q, model=BACKUP_MODEL)))
+                return self.send_json(cached('understand2', language.norm(q), lambda: understand(q)))
             if self.path == '/api/summary':
                 q, u, facts = body.get('question', ''), body.get('u'), body.get('facts')
                 return self.send_json(cached('summary', [q, facts], lambda: language.summarize(q, u, facts) or language.summarize(q, u, facts, model=BACKUP_MODEL)))

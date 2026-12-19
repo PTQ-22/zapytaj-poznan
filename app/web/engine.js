@@ -78,7 +78,8 @@ export function sorQuery(u, cube) {
 export function policeQuery(u, data) {
   const inArea = u.area == null ? null : new Set(data.areas.find(a => a.id === u.area).events)
   const vehicle = p => u.vehicle == null || p[3] === u.vehicle
-  const where = p => u.street != null ? p[7] === u.street : !inArea || inArea.has(p)
+  const near = p => Math.hypot((p[0] - u.point[0]) * 67900, (p[1] - u.point[1]) * 111320) < 300  // metry od wskazanego miejsca
+  const where = p => u.point ? near(p) : u.street != null ? p[7] === u.street : !inArea || inArea.has(p)
   const when = p => u.time == null || (u.time === 'wn' ? weekendNight(p[6], p[5]) : p[5] >= 22 || p[5] < 6)
   const scope = data.zdarzenia.filter(p => vehicle(p) && where(p))
   const list = scope.filter(when)

@@ -37,7 +37,8 @@ function applyUnderstanding(e, r) {
   const s = r.u, u = e.u
   const street = s.street == null ? -1 : data.ulice.findIndex(n => norm(n) === norm(s.street))
   Object.assign(u, {vehicle: s.vehicle, age: s.age, time: s.time, topic: s.topic, cars: s.cars, road: s.road, fibre: s.fibre, place: s.place,
-    area: s.area == null ? null : data.areas.find(a => a.name === s.area)?.id ?? null, street: street < 0 ? null : street})
+    area: s.area == null ? null : data.areas.find(a => a.name === s.area)?.id ?? null, street: street < 0 ? null : street,
+    point: r.location?.point ?? null, spot: r.location?.label ?? null})
   u.chips = chips(u)
   e.sor = sorQuery(u, data.sor); e.pol = policeQuery(u, data); e.found = e.pol.n
   Object.assign(e.apply, {police: u.road, fibre: !!u.fibre, context: u.road})
@@ -87,7 +88,7 @@ function facts(e) {
     uraz_glowy_proc: share(m.head, m.n), upadek_bez_innego_pojazdu_proc: share(m.fall, m.n)}}
   if (u.topic === 'kask') Object.assign(f.notatki_sor, {uraz_glowy_w_kasku_proc: share(m.headY, m.helmY), uraz_glowy_bez_kasku_proc: share(m.headN, m.helmN)})
   if (u.topic === 'alk') f.notatki_sor.alkohol_potwierdzony_proc = share(m.alk, m.n)
-  if (e.apply.police) f.policja = {dane: 'rzeczywiste', miejsce: u.place ?? 'cały Poznań', zdarzenia_pasujace: e.pol.n, w_tym_z_ciezkim_urazem: e.pol.severe, wszystkie_zdarzenia_w_zakresie: e.pol.scope}
+  if (e.apply.police) f.policja = {dane: 'rzeczywiste', miejsce: u.point ? `do 300 m od miejsca: ${u.spot}` : u.place ?? 'cały Poznań', zdarzenia_pasujace: e.pol.n, w_tym_z_ciezkim_urazem: e.pol.severe, wszystkie_zdarzenia_w_zakresie: e.pol.scope}
   if (s.real) {
     const sorted = [...s.groups].sort((a, b) => b[1] - a[1]), top = sorted[0], low = sorted.at(-1)
     f.mieszkancy = {dane: 'symulacja, nie sondaż', liczba_profili: s.n, poparcie_proc: s.overall,
@@ -252,7 +253,7 @@ const sourceRows = (e, live) => e.order.map((k, n) => {
     <b>${SOURCES[k][0]}</b><p>${on ? (live ? WHY[k] : `${info(e, k)[0]} ${info(e, k)[1]}`) : SOURCES[k][0] + ' ' + skipped(k) + '.'}</p>${on ? kind(k) : ''}</${live ? 'div' : 'button'}>`
 }).join('')
 const WHY = {
-  people: 'Pytamy 2 500 profili mieszkańców.',
+  people: 'Pytamy profile mieszkańców zbudowane z danych GUS.',
   health: 'Szukamy pasujących urazów w notatkach z SOR.',
   police: 'Pytanie dotyczy ulicy, więc sprawdzamy zdarzenia zgłoszone policji.',
   fibre: 'Pytanie dotyczy ruchu aut, więc sprawdzamy pomiar prędkości.',
@@ -269,6 +270,8 @@ function policeMap(e) {
   }
   if (e.id === 1) return {list: policeQuery({...u, area: null}, data).list, opts: {area: u.area},
     caption: '<span class="key"></span>Zdarzenia z hulajnogą w weekendowe noce. Szare punkty to pozostałe zdarzenia. Obrys: Stare Miasto.'}
+  if (u.point) return {list: e.pol.list, opts: {focus: [[u.point[0] - .02, u.point[1] - .011], [u.point[0] + .02, u.point[1] + .011]], marker: {c: u.point, label: u.spot}},
+    caption: `<span class="key"></span>Zdarzenia do 300 m od miejsca: ${esc(u.spot)}. Szare punkty to pozostałe zdarzenia w okolicy. Położenie z OpenStreetMap.`}
   const focus = u.street != null ? e.pol.scopeList : u.area != null ? data.osiedla[u.area].r.flat() : null
   return {list: e.pol.list, opts: {area: u.street == null ? u.area ?? -1 : -1, focus: focus?.length ? focus : null},
     caption: `<span class="key"></span>Zdarzenia pasujące do pytania${u.place ? ', ' + u.place : ''}. Szare punkty to pozostałe zdarzenia.`}
@@ -514,8 +517,8 @@ function peopleExample(e) {
   const persons = i < 0 ? null : profiles[i]
   return `<h2>${i === 1 ? 'Zapytaj oddzielnie o limit i nocny zakaz.' : i === 0 ? 'Sprawdź, komu wolniejszy dojazd może utrudnić podróż.' : 'Jak zareagują mieszkańcy?'}</h2>
     <div class="score"><strong data-count="${overall}" data-suffix="%">${overall}%</strong><div><b>poparcia <small>±10 pkt proc.</small></b><span>Wynik przykładowy. W makiecie model nie odpowiada za wszystkie 2 500 profili.</span></div></div>
-    <dl class="stats"><div><dt>Osoby, których zmiana dotyczy · ${e.support.touched[0]}</dt><dd>${e.support.touched[1]}% <small>poparcia</small></dd></div>
-      <div><dt>Pozostali mieszkańcy</dt><dd>${Math.min(96, Math.round((overall * 100 - e.support.touched[1] * 15) / 85))}% <small>poparcia</small></dd></div></dl>
+    <dl class="stats"><div><dt>Osoby, których zmiana dotyczy · ${e.support.touched?.[0]}</dt><dd>${(e.support.touched?.[1] ?? 0)}% <small>poparcia</small></dd></div>
+      <div><dt>Pozostali mieszkańcy</dt><dd>${Math.min(96, Math.round((overall * 100 - (e.support.touched?.[1] ?? 0) * 15) / 85))}% <small>poparcia</small></dd></div></dl>
     <div class="ask"><small>Pytanie, które dostaje każdy profil</small>Czy popierasz taką zmianę: „${esc(e.question.replace(/^czy\s+/i, '').replace(/\?$/, ''))}”?
       <span class="answers"><i>Tak, popieram</i><i>Nie, nie popieram</i></span>
       <small>Każdy profil dostaje te same argumenty: za (mniej urazów i większe poczucie bezpieczeństwa) i przeciw (utrudnienie w codziennych dojazdach). Kolejność odpowiedzi jest losowa.</small></div>
