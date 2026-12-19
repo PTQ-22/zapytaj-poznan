@@ -7,14 +7,14 @@ Zespół świadomie nie buduje działającej aplikacji. Dopracowuje pomysł, pit
 ## Od czego zacząć
 
 1. [KONCEPCJA.md](KONCEPCJA.md) – aktualny pomysł, sprawdzone liczby, ograniczenia, otwarte sprawy. Czytaj najpierw.
-2. [demo_v4/](demo_v4/) – aktualna makieta: pytanie do miasta → jedna odpowiedź z czterech źródeł (mieszkańcy, policja, szpital, światłowód) → karta decyzji. Dwa gotowe pytania: hulajnogi w centrum i osobne zielone na rondach. Starsze wersje do porównania: [demo_v3/](demo_v3/) (jedna sprawa, bez pola pytania) i [demo/](demo/).
+2. [demo_v5/](demo_v5/) – aktualna makieta: pytanie → odpowiedź na górze → cztery źródła, każde odpowiada na własne podpytanie → notatka robocza z zadaniami. Dwa gotowe pytania: spowolnienie aut przy rondzie Śródka i hulajnogi w centrum. Starsze wersje do porównania: [demo_v4/](demo_v4/), [demo_v3/](demo_v3/) i [demo/](demo/).
 3. [research/](research/) – materiały, z których pomysł powstał. Część jest starsza niż obecna koncepcja, patrz uwagi w `research/README.md`.
 4. [tools/](tools/) – skrypty, którymi liczono dane. Bez danych źródłowych się nie uruchomią.
 
 ## Uruchomienie demo
 
 ```sh
-cd demo_v4 && python3 -m http.server 8000
+cd demo_v5 && python3 -m http.server 8000
 ```
 
 Otwórz http://localhost:8000. Serwer jest potrzebny, bo strona wczytuje `data.json`.

@@ -53,6 +53,13 @@ Symulacja mieszkańców:
 - Prawdziwe odpowiedzi modelu PCSS tylko dla trzech profili i jednego pytania (limit 12 km/h dla hulajnóg i zakaz wypożyczeń w noce weekendowe): emerytka 74 l. 95%, uczeń 15 l. 25%, użytkownik hulajnogi 34 l. 13%. Ok. 640 tokenów i 50 ms na zapytanie.
 - Reszta wyników mieszkańców w demo jest przykładowa.
 
+Hulajnogi w bazie policji (policzone 19.12 z surowego SEWIK, pole `dt` zawiera godzinę):
+- 237 zdarzeń z hulajnogą bez roweru z poprawnym GPS, wszystkie z lat 2022–2024 (76/70/91), 32 z ciężkim urazem.
+- W noce weekendowe (pt 22:00 – nd 6:00): 9 z 237 (4%). W nocy 22–6 w dowolny dzień: 27 (11%). Szczyt 14–17.
+- Osiedla: Wilda 33, Stare Miasto 29, Jeżyce 28, Św. Łazarz 25, Grunwald Południe 18, Rataje 15.
+- Policja nie zapisuje, czy hulajnoga była wypożyczona. Brak liczby przejazdów, więc to nie jest ryzyko na przejazd.
+- Skierowania do szpitala po upadkach: 2,7% liczone po notatkach (196/7 141), 2,8% po przypadkach (182/6 442). Makiety używają obu, trzeba ujednolicić.
+
 ## Niesprawdzone lub otwarte
 
 - **Położenie kabla** na Jana Pawła II (które 260 m) nie jest potwierdzone. Brak pomiaru referencyjnego prędkości.
