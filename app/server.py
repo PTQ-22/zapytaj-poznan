@@ -21,7 +21,7 @@ def locate(question):
     Nazwę wyciąga model językowy PCSS, położenie podaje OpenStreetMap (Nominatim); wysyłamy tam tylko nazwę miejsca."""
     text, _ = language.chat([
         {'role': 'system', 'content': 'Z pytania urzędnika wypisz miejsce w Poznaniu, o które chodzi (lokal, budynek, plac, rondo, park, most, '
-         'skrzyżowanie). Zwróć JSON {"opis": "jak w pytaniu, w mianowniku, np. klub Czekolada", "nazwa": "sama nazwa własna do wyszukania na mapie, '
+         'skrzyżowanie). Sama nazwa ulicy, dzielnicy albo miasta to nie jest takie miejsce. Zwróć JSON {"opis": "jak w pytaniu, w mianowniku, np. klub Czekolada", "nazwa": "sama nazwa własna do wyszukania na mapie, '
          'np. Czekolada"}. Gdy pytanie nie wymienia konkretnego miejsca albo wymienia tylko dzielnicę lub całe miasto, zwróć {"opis": null, "nazwa": null}.'},
         {'role': 'user', 'content': question}], max_tokens=120, timeout=8)
     if text is None:
@@ -64,10 +64,10 @@ def describe(where):
 
 def understand(q):
     """Rozumienie pytania (pamiętane) plus położenie nazwanego miejsca (pamiętane osobno; nieudane szukanie ponawiamy przy następnym pytaniu)."""
-    res = cached('understand3', language.norm(q), lambda: language.understand(q) or language.understand(q, model=BACKUP_MODEL))
-    if res and not res.get('off_topic') and res['u']['street'] is None:
+    res = cached('understand4', language.norm(q), lambda: language.understand(q) or language.understand(q, model=BACKUP_MODEL))
+    if res and not res.get('off_topic'):
         try:
-            res['location'] = cached('locate', language.norm(q), lambda: {'found': locate(q)})['found']
+            res['location'] = cached('locate2', language.norm(q), lambda: {'found': locate(q)})['found']
         except Exception as e:
             sys.stderr.write(f'błąd lokalizacji: {type(e).__name__}\n')
         if res.get('location'):

@@ -99,6 +99,7 @@ function facts(e) {
   else {
     f.policja = {dane: 'rzeczywiste, zdarzenia zgłoszone policji', miejsce: u.point ? `do 300 m od miejsca: ${u.spot}` : u.place ?? 'cały Poznań',
       zdarzenia_pasujace: e.pol.n, w_tym_z_ciezkim_urazem: e.pol.severe}
+    if (u.cars) f.policja.uwaga_o_zakresie = 'pytanie dotyczy samochodów, a te dane obejmują tylko zdarzenia z rowerem lub hulajnogą; to tło, nie odpowiedź na pytanie'
     if (u.time) f.policja.wszystkie_zdarzenia_o_kazdej_porze = e.pol.scope
     else f.policja.w_tym_w_weekendowe_noce = policeQuery({...u, time: 'wn'}, data).n
     if (!placed(u)) f.policja.osiedla_z_najwieksza_liczba_zdarzen = data.areas.map(a => { const set = new Set(a.events); return {osiedle: a.name, zdarzenia: e.pol.list.filter(p => set.has(p)).length} })
@@ -107,7 +108,7 @@ function facts(e) {
   if (s.real) {
     const sorted = [...s.groups].sort((a, b) => b[1] - a[1]), top = sorted[0], low = sorted.at(-1)
     f.mieszkancy = {dane: 'symulacja, nie sondaż', ...(e.survey?.proposal ? {} : {uwaga: 'symulacja mierzy poparcie dla działań w tej sprawie, nie odpowiada na pytanie o fakty'}),
-      liczba_profili: s.n, poparcie_proc: s.overall,
+      zdanie_oceniane: e.survey?.statement, liczba_profili: s.n, poparcie_proc: s.overall,
       ...(s.range && s.range[0] !== s.range[1] ? {poparcie_zaleznie_od_sformulowania_proc: s.range} : {}),
       najwyzsze_poparcie: {grupa: top[0], proc: top[1]}, najnizsze_poparcie: {grupa: low[0], proc: low[1]},
       ...(s.touched ? {osoby_ktorych_zmiana_dotyczy: {kto: s.touched[0], poparcie_proc: s.touched[1], liczba_profili: s.touched[2]}} : {})}
