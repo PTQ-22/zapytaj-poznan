@@ -50,7 +50,7 @@ button.step:hover b { text-decoration:underline }
 .bot { line-height:1.5; margin-top:8px; animation:rise .4s var(--ease) both }
 .bot h2 { font-size:19px; line-height:1.25; letter-spacing:-.01em; margin-bottom:6px }
 .bot small { display:block; margin-top:8px; color:var(--ink2); font-size:12px; line-height:1.4 }
-.pill { display:inline-flex; align-items:center; gap:12px; min-height:36px; margin-top:12px; padding:6px 6px 6px 16px; border-radius:999px; background:var(--accent); color:#fff; font-size:13px; font-weight:500 }
+.pill { white-space:nowrap; flex:none; display:inline-flex; align-items:center; gap:12px; min-height:36px; margin-top:12px; padding:6px 6px 6px 16px; border-radius:999px; background:var(--accent); color:#fff; font-size:13px; font-weight:500 }
 .pill::after { content:"\2192"; display:grid; place-items:center; width:24px; height:24px; border-radius:50%; background:#fff; color:var(--accent) }
 .pill:hover { background:#003d26 }
 .grey { min-height:32px; padding:6px 14px; border-radius:999px; background:var(--fill2); font-size:13px }
@@ -68,7 +68,7 @@ button.step:hover b { text-decoration:underline }
 @keyframes growx { from { transform:scaleX(0) } }
 
 /* Teczka pytania */
-.file { min-width:0; overflow-y:auto; padding:40px 48px 48px; display:flex; flex-direction:column; gap:24px }
+.file { min-width:0; overflow-y:auto; padding:40px 40px 48px; display:flex; flex-direction:column; gap:24px }
 .file > * { flex:none }
 .file h1 { font-size:30px; font-weight:400; line-height:1.1; letter-spacing:-.01em; text-wrap:balance; max-width:26em; margin-top:8px }
 .hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr); gap:48px; align-items:center; flex:1 }
@@ -199,3 +199,41 @@ dialog > p { margin:8px 0; color:var(--ink2) }
 .soft { min-height:32px; padding:6px 14px; border-radius:999px; background:var(--fill2); font-size:13px; display:inline-flex; align-items:center; gap:8px }
 .soft:hover { background:var(--line2) }
 .section > p:not(.fine) { color:var(--ink2); max-width:68ch; line-height:1.5 }
+
+/* Układ wyniku: treść po lewej, duża mapa miasta po prawej (jak na ekranie startowym) */
+.body { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:40px; align-items:start }
+.body.wide { grid-template-columns:minmax(0,1fr) }
+.body .section { max-width:none; gap:20px }
+.side { margin:0; position:sticky; top:0; display:flex; flex-direction:column; gap:12px; height:min(66vh,620px) }
+.side .cartography { flex:1; min-height:0 }
+.side .city { overflow:hidden }
+.side figcaption { color:var(--ink2); font-size:12px; line-height:1.45 }
+.hero .side { height:min(68vh,600px); position:static }
+.side.reader { height:auto }
+.side .districts { fill:var(--bg); vector-effect:non-scaling-stroke }
+.side .districts path { vector-effect:non-scaling-stroke }
+.locator circle { vector-effect:non-scaling-stroke; stroke:var(--bad); stroke-width:2 }
+.locator text { stroke-width:6; font-size:24px }
+.live .side .dots:not(.rest) circle { animation:pop .35s both; animation-delay:calc(var(--d,0) * 1ms) }
+.live .side .dots:not(.rest) { animation:none }
+@keyframes pop { from { opacity:0; r:0 } }
+.live .bars i { animation-duration:1.1s; animation-delay:calc(var(--n,0) * 1ms) }
+.live .groups i { animation-duration:1.4s }
+.verdict { font-size:30px !important; line-height:1.12 !important }
+.rows.plan { margin-top:0 }
+.rows.plan > * { display:grid; grid-template-columns:120px minmax(0,1fr) auto; gap:16px; padding:12px 0; border-bottom:1px solid var(--line); width:100%; align-items:baseline }
+.rows.plan button:hover:not(:disabled) b { text-decoration:underline }
+.rows.plan button:hover:not(:disabled) { background:rgb(13 16 22 / .03) }
+.rows.plan .skip, .rows.plan .skip b { color:var(--faint) }
+.live .rows.plan > *, .live .understood > div { animation:rise .5s var(--ease) both }
+.understood { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.understood dd { font-size:17px }
+.note { display:grid; gap:12px; padding:24px }
+.note h3 { font-size:15px; color:var(--ink); margin:0 }
+.note p { margin:4px 0; font-size:19px }
+.note .soft { justify-self:start }
+.fields { grid-template-columns:repeat(2,1fr) }
+.read mark { animation:hl .5s calc(var(--i) * .75s + .3s) forwards }
+.read .fields div { animation:fade .5s calc(var(--i) * .75s + .6s) forwards }
+.years { max-width:520px }
+@media (max-width:1100px) { .body { grid-template-columns:1fr } .side { position:static; height:380px } }

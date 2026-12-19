@@ -53,13 +53,23 @@ export function cityMap(data, mode, area = -1) {
   </div>`
 }
 
-export function eventMap(data, matched, area = -1) {
-  const chosen = new Set(matched)
+// Mapa miasta ze zdarzeniami pasującymi do pytania. focus: punkty [lon, lat], do których mapa się przybliża.
+export function eventMap(data, matched, {area = -1, focus = null, marker = null} = {}) {
+  let view = [0, 0, 620, 590]
+  if (focus?.length) {
+    const pts = focus.map(xy), xs = pts.map(p => p[0]), ys = pts.map(p => p[1])
+    const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2
+    const w = Math.max(70, (Math.max(...xs) - Math.min(...xs)) * 1.5, (Math.max(...ys) - Math.min(...ys)) * 1.5 * 620 / 590)
+    view = [cx - w / 2, cy - w * 590 / 1240, w, w * 590 / 620]
+  }
+  const k = view[2] / 620, chosen = new Set(matched)
+  const at = marker && xy(marker.c)
   return `<div class="cartography">
-    <svg viewBox="0 0 620 590" class="city" role="img" aria-label="Poznań. Zdarzenia policyjne pasujące do pytania">
+    <svg viewBox="0 0 620 590" data-view="${view.map(v => v.toFixed(1)).join(' ')}" class="city" role="img" aria-label="Poznań. Zdarzenia policyjne pasujące do pytania">
       <g class="districts">${data.areas.map(a => `<path class="${a.id === area ? 'selected' : ''}" d="${a.path}"><title>${a.name}</title></path>`).join('')}</g>
-      <g class="dots rest">${data.zdarzenia.filter(p => !chosen.has(p)).map(p => dot(p, 1.9)).join('')}</g>
-      <g class="dots">${matched.map(p => dot(p, matched.length > 500 ? 2.7 : 5)).join('')}</g>
+      <g class="dots rest">${data.zdarzenia.filter(p => !chosen.has(p)).map(p => dot(p, (2.1 * Math.min(1, k * 1.5)).toFixed(2))).join('')}</g>
+      <g class="dots">${matched.map(p => dot(p, ((matched.length > 500 ? 2.7 : 4.6) * Math.min(1, k * 1.5)).toFixed(2))).join('')}</g>
+      ${at ? `<g class="locator" transform="translate(${coords(at)}) scale(${k.toFixed(3)})"><circle r="34"/><text x="48" y="9">${marker.label}</text></g>` : ''}
     </svg>
     <span class="north">N<svg width="16" height="21" viewBox="0 0 16 21"><path fill="currentColor" d="M0 21L8 0L16 21L8 16Z"/></svg></span>
   </div>`

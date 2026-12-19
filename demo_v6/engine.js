@@ -40,7 +40,7 @@ export function understand(question, data) {
     ['Kiedy', u.time === 'wn' ? 'weekendowe noce' : u.time === 'n' ? 'noc 22–6' : 'cała doba'],
     ['Gdzie', u.place ?? 'cały Poznań'],
     ...(u.topic ? [['Temat', {kask: 'kask', alk: 'alkohol', glowa: 'urazy głowy'}[u.topic]]] : []),
-    ['Pytanie drogowe', u.road ? 'tak' : 'nie']
+    ['Dotyczy ulicy', u.road ? 'tak' : 'nie']
   ]
   return u
 }
@@ -82,5 +82,5 @@ export function policeQuery(u, data) {
   const list = scope.filter(when)
   const hours = Array(24).fill(0)
   scope.forEach(p => hours[p[5]]++)
-  return {list, n: list.length, scope: scope.length, severe: list.filter(p => p[4] >= 2).length, hours}
+  return {list, scopeList: scope, n: list.length, scope: scope.length, severe: list.filter(p => p[4] >= 2).length, hours}
 }
