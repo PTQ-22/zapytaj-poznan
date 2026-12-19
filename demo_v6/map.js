@@ -75,7 +75,7 @@ export function peopleMap(data, share, seed = 1) {
 }
 
 // Mapa miasta ze zdarzeniami pasującymi do pytania. focus: punkty [lon, lat], do których mapa się przybliża.
-export function eventMap(data, matched, {area = -1, focus = null, marker = null} = {}) {
+export function eventMap(data, matched, {area = -1, focus = null, marker = null, people = null, cable = null, counters = null} = {}) {
   let view = [0, 0, 620, 590]
   if (focus?.length) {
     const pts = focus.map(xy), xs = pts.map(p => p[0]), ys = pts.map(p => p[1])
@@ -85,11 +85,17 @@ export function eventMap(data, matched, {area = -1, focus = null, marker = null}
   }
   const k = view[2] / 620, chosen = new Set(matched)
   const at = marker && xy(marker.c)
+  const s = Math.min(1, k * 1.5)
+  const rand = i => { const v = Math.sin(i * 12.9898 + (people?.seed ?? 1) * 78.233) * 43758.5453; return v - Math.floor(v) }
+  const layers = (people ? `<g class="dots layer-people">${data.mieszkancy.map((p, i) => dot(p, (1.7 * s).toFixed(2), rand(i) > people.share + .22 * Math.sin(p[0] * 45 + people.seed) * Math.cos(p[1] * 60) ? 'no' : '')).join('')}</g>` : '')
+  const extra = (cable ? `<g class="layer-cable"><path d="${line(cable, xy)}"/><text x="${(xy(cable[0])[0] + 8 * s).toFixed(1)}" y="${(xy(cable[0])[1] + 14 * s).toFixed(1)}" style="font-size:${(13 * s).toFixed(1)}px">światłowód</text></g>` : '') +
+    (counters ? `<g class="layer-counters">${counters.map(c => { const [x, y] = xy(c.c), r = 5 * s
+      return `<rect x="${(x - r).toFixed(1)}" y="${(y - r).toFixed(1)}" width="${(2 * r).toFixed(1)}" height="${(2 * r).toFixed(1)}"/>${focus ? '' : '<!--'}<text x="${(x + r * 1.6).toFixed(1)}" y="${(y + r * .8).toFixed(1)}" style="font-size:${(12 * s).toFixed(1)}px">${c.n}</text>${focus ? '' : '-->'}` }).join('')}</g>` : '')
   return `<div class="cartography">
     <svg viewBox="0 0 620 590" data-view="${view.map(v => v.toFixed(1)).join(' ')}" class="city" role="img" aria-label="Poznań. Zdarzenia policyjne pasujące do pytania">
       <g class="districts">${data.areas.map(a => `<path class="${a.id === area ? 'selected' : ''}" d="${a.path}"><title>${a.name}</title></path>`).join('')}</g>
-      <g class="dots rest">${data.zdarzenia.filter(p => !chosen.has(p)).map(p => dot(p, (2.1 * Math.min(1, k * 1.5)).toFixed(2))).join('')}</g>
-      <g class="dots">${matched.map(p => dot(p, ((matched.length > 500 ? 2.7 : 4.6) * Math.min(1, k * 1.5)).toFixed(2))).join('')}</g>
+      ${layers}<g class="layer-police"><g class="dots rest">${data.zdarzenia.filter(p => !chosen.has(p)).map(p => dot(p, (2.1 * Math.min(1, k * 1.5)).toFixed(2))).join('')}</g>
+      <g class="dots">${matched.map(p => dot(p, ((matched.length > 500 ? 2.7 : 4.6) * Math.min(1, k * 1.5)).toFixed(2))).join('')}</g></g>${extra}
       ${at ? `<g class="locator" transform="translate(${coords(at)}) scale(${k.toFixed(3)})"><circle r="34"/><text x="48" y="9">${marker.label}</text></g>` : ''}
     </svg>
     <span class="north">N<svg width="16" height="21" viewBox="0 0 16 21"><path fill="currentColor" d="M0 21L8 0L16 21L8 16Z"/></svg></span>

@@ -8,8 +8,14 @@ const SOURCES = {
   people: ['Mieszkańcy', 'symulacja'],
   health: ['Notatki SOR', 'dane syntetyczne'],
   police: ['Policja', 'dane rzeczywiste'],
-  fibre: ['Światłowód', 'dane rzeczywiste']
+  fibre: ['Światłowód', 'dane rzeczywiste'],
+  context: ['Ruch i pogoda', 'planowane · dane przykładowe']
 }
+// Miejsca liczników i liczby są przykładowe: pokazują układ ekranu po podłączeniu danych miasta.
+const COUNTERS = [[16.944, 52.4025, 5400], [16.938, 52.412, 3100], [16.89, 52.402, 2900], [16.885, 52.409, 1800], [16.942, 52.395, 4200],
+  [16.93, 52.39, 2300], [16.92, 52.383, 1500], [16.926, 52.413, 2600], [16.956, 52.404, 2100], [16.942, 52.435, 1200]].map(([x, y, n]) => ({c: [x, y], n: number(n)}))
+const RIDES = [1, 1, 1, 1, 2, 6, 22, 58, 74, 49, 38, 40, 44, 46, 55, 72, 88, 80, 56, 38, 24, 14, 7, 3]
+const MONTHS = [[2, -1], [3, 0], [6, 4], [10, 9], [14, 14], [16, 18], [17, 20], [16, 19], [13, 14], [9, 9], [4, 4], [2, 0]]
 const scroll = $('.scroll'), file = $('.file'), dialog = $('dialog'), input = $('.composer textarea'), send = $('.send')
 const thread = []
 let data, tracks, current, stopPlayer, runId = 0, shown = 0
@@ -27,14 +33,15 @@ function ask(question) {
   const id = cases.findIndex(c => norm(c.question) === norm(question))
   const u = understand(question, data)
   const e = {question, id, u, sor: sorQuery(u, data.sor), pol: policeQuery(u, data),
-    order: id < 0 ? ['people', 'health', 'police', 'fibre'] : Object.keys(cases[id].tabs),
-    apply: {people: true, health: true, police: id >= 0 || u.road, fibre: id >= 0 || !!u.fibre},
+    order: [...(id < 0 ? ['people', 'health', 'police', 'fibre'] : Object.keys(cases[id].tabs)), 'context'],
+    apply: {people: true, health: true, police: id >= 0 || u.road, fibre: id >= 0 || !!u.fibre, context: id >= 0 || u.road},
     state: {}, ran: false, view: 'detail', profile: 0, memo: '', read: false}
   e.found = id === 1 ? policeQuery({...u, area: null}, data).n : id === 0 ? 7 : e.pol.n
   const names = id === 1 ? ['Seniorzy', 'Piesi', 'Uczniowie', 'Korzystający z hulajnóg']
     : ['Piesi 65+', 'Rodzice uczniów', 'Kierowcy dojeżdżający do pracy', u.vehicle === 1 ? 'Użytkownicy hulajnóg' : 'Rowerzyści', 'Młodzież 15–19 lat']
   const groups = id === 1 ? [86, 73, 49, 22].map((v, i) => [names[i], v]) : names.map(g => [g, 18 + hash(question + g) % 68])
-  e.support = {groups, overall: id === 1 ? 68 : Math.round(groups.reduce((s, g) => s + g[1], 0) / groups.length)}
+  const touched = id === 1 ? ['Korzystający z hulajnóg w centrum', 22] : id === 0 ? ['Kierowcy i rowerzyści jeżdżący przez rondo', 41] : [u.age === 0 ? 'Rodzice i uczniowie' : u.vehicle === 1 ? 'Korzystający z hulajnóg' : u.place ? `Mieszkający lub jeżdżący: ${u.place}` : 'Jeżdżący rowerem lub hulajnogą', 18 + hash(question + 'x') % 60]
+  e.support = {touched, groups, overall: id === 1 ? 68 : Math.round(groups.reduce((s, g) => s + g[1], 0) / groups.length)}
   e.tasks = tasks(e).map(() => true)
   thread.push(e)
   run(e)
@@ -44,23 +51,25 @@ function info(e, k) {
   const c = cases[e.id], {m, base, narrowed} = e.sor
   if (k === 'health') return [c?.tabs.health[0] ?? 'Co mówią notatki z SOR?',
     narrowed && m.n < base.n ? `Pasuje ${number(m.n)} z ${number(base.n)} przypadków.` : `${cases_(m.n)} w zbiorze.`]
+  if (k === 'context') return ['Czy to dużo, biorąc pod uwagę ruch i pogodę?', 'Układ ekranu, dane przykładowe.']
   if (c) return c.tabs[k]
   if (k === 'people') return ['Jak zareagują mieszkańcy?', 'Pięć grup, wartości przykładowe.']
   if (k === 'police') return ['Co zgłoszono policji?', `${events_(e.pol.n)} na mapie.`]
   return ['Jak zmierzyć efekt zmiany?', e.u.fibre === 'here' ? 'Jest nagranie z tej ulicy.' : 'Pomiar tam, gdzie biegnie miejski kabel.']
 }
 
-const skipped = k => k === 'police' ? 'pominięta, pytanie nie dotyczy ulicy' : 'pominięty, pytanie nie dotyczy ruchu aut'
+const skipped = k => k === 'police' ? 'pominięta, pytanie nie dotyczy ulicy' : k === 'context' ? 'pominięte, pytanie nie dotyczy ulicy' : 'pominięty, pytanie nie dotyczy ruchu aut'
 
 function progress(e, k, f) {
   const n = v => number(Math.round(v * f))
   if (k === 'people') return `Model decyzyjny odpowiada za profile: ${n(2500)} z 2 500`
   if (k === 'health') return `Czytam notatki: ${n(e.sor.all.n)} z ${number(e.sor.all.n)}, pasuje ${n(e.sor.m.n)}`
   if (k === 'police') return `Filtruję zdarzenia: ${n(2589)} z 2 589, pasuje ${n(e.found)}`
+  if (k === 'context') return 'Łączę liczniki rowerowe, pogodę i wezwania ratownictwa…'
   return 'Sprawdzam, czy mamy pomiar z tej ulicy…'
 }
 
-const PACE = {intro: 2600, people: 4200, health: 4600, police: 4200, fibre: 2600, gap: 700}
+const PACE = {intro: 2600, people: 4200, health: 4600, police: 4200, fibre: 2600, context: 3400, gap: 700}
 
 function run(e) {
   const id = ++runId
@@ -159,7 +168,8 @@ const WHY = {
   people: 'Pytamy 2 500 profili mieszkańców.',
   health: 'Szukamy pasujących urazów w notatkach z SOR.',
   police: 'Pytanie dotyczy ulicy, więc sprawdzamy zdarzenia zgłoszone policji.',
-  fibre: 'Pytanie dotyczy ruchu aut, więc sprawdzamy pomiar prędkości.'
+  fibre: 'Pytanie dotyczy ruchu aut, więc sprawdzamy pomiar prędkości.',
+  context: 'Planowane: liczniki rowerowe, pogoda i wezwania ratownictwa.'
 }
 
 function policeMap(e) {
@@ -195,7 +205,14 @@ function side(e, k) {
     ? '<span class="key"></span>22 przejazdy z kolejnym zdarzeniem <span class="key quiet" style="margin-left:12px"></span>4 bez kolejnych'
     : '<span class="key green"></span>26 przejazdów z co najmniej 3 zdarzeniami w latach 2018–2021')
   const m = policeMap(e)
-  return fig(eventMap(data, m.list, m.opts), m.caption)
+  if (k === 'context') return fig(eventMap(data, m.list, {...m.opts, counters: COUNTERS}), '<span class="key sq blue" style="margin-left:0"></span>Liczniki rowerowe z liczbą przejazdów na dobę. Miejsca i liczby są przykładowe.')
+  if (k !== 'summary') return fig(eventMap(data, m.list, m.opts), m.caption)
+  const street = data.zdarzenia.filter(p => data.ulice[p[7]]?.startsWith('Jana Pawła')).sort((a, b) => a[1] - b[1])
+  const cable = e.apply.fibre && street.length > 1 ? [street[0], street[street.length - 1]].map(p => [p[0], p[1]]) : null
+  const layer = (key, label, cls) => `<button class="layer" data-layer="${key}" aria-pressed="true"><span class="key ${cls}"></span>${label}</button>`
+  return `<figure class="side layered"><div class="layers">${layer('police', 'Policja: zdarzenia', '')}${layer('people', 'Mieszkańcy: za i przeciw', 'green')}${cable ? layer('cable', 'Światłowód', 'line') : ''}${layer('counters', 'Liczniki rowerowe', 'sq blue')}</div>
+    ${eventMap(data, m.list, {...m.opts, people: {share: e.support.overall / 100, seed: hash(e.question) % 50}, cable, counters: COUNTERS})}
+    <figcaption>Wszystkie źródła z położeniem na jednej mapie. Kliknij warstwę, żeby ją ukryć. Notatki SOR nie podają miejsca, więc ich tu nie ma. Liczniki i rozkład mieszkańców są przykładowe.</figcaption></figure>`
 }
 
 function sheet() {
@@ -235,7 +252,7 @@ function sheet() {
       <div class="under"><p class="fine">${a.basis.startsWith('Liczby') ? a.basis : 'Podstawa: ' + a.basis}</p><button class="pill" data-note="${thread.indexOf(e)}">Przygotuj notatkę</button></div>
       </section>${side(e, k)}</div>`
   } else body = `<div class="body ${live ? 'live' : ''} ${k === 'fibre' ? 'wide' : ''}"><section class="section">
-      <div class="under"><span class="eyebrow">${info(e, k)[0]}</span>${kind(k)}</div>${{people, health, police, fibre}[k](e)}</section>${side(e, k)}</div>`
+      <div class="under"><span class="eyebrow">${info(e, k)[0]}</span>${kind(k)}</div>${{people, health, police, fibre, context}[k](e)}</section>${side(e, k)}</div>`
   file.innerHTML = `<div><span class="eyebrow">Pytanie</span><h1>${esc(e.question)}</h1></div>
     <div class="tabs">${tab('summary', 'Wniosek')}${e.order.map(key => tab(key, SOURCES[key][0])).join('')}</div>${body}`
   if (k === 'fibre') stopPlayer = mountPlayer(tracks)
@@ -385,12 +402,17 @@ function people(e) {
   const persons = i < 0 ? null : profiles[i]
   return `<h2>${i === 1 ? 'Zapytaj oddzielnie o limit i nocny zakaz.' : i === 0 ? 'Sprawdź, komu wolniejszy dojazd może utrudnić podróż.' : 'Jak zareagują mieszkańcy?'}</h2>
     <div class="score"><strong data-count="${overall}" data-suffix="%">${overall}%</strong><div><b>poparcia <small>±10 pkt proc.</small></b><span>Wynik przykładowy. W makiecie model nie odpowiada za wszystkie 2 500 profili.</span></div></div>
+    <dl class="stats"><div><dt>Osoby, których zmiana dotyczy · ${e.support.touched[0]}</dt><dd>${e.support.touched[1]}% <small>poparcia</small></dd></div>
+      <div><dt>Pozostali mieszkańcy</dt><dd>${Math.min(96, Math.round((overall * 100 - e.support.touched[1] * 15) / 85))}% <small>poparcia</small></dd></div></dl>
+    <div class="ask"><small>Pytanie, które dostaje każdy profil</small>Czy popierasz taką zmianę: „${esc(e.question.replace(/^czy\s+/i, '').replace(/\?$/, ''))}”?
+      <span class="answers"><i>Tak, popieram</i><i>Nie, nie popieram</i></span>
+      <small>Każdy profil dostaje te same argumenty: za (mniej urazów i większe poczucie bezpieczeństwa) i przeciw (utrudnienie w codziennych dojazdach). Kolejność odpowiedzi jest losowa.</small></div>
     <div><h3 class="under">Poparcie według grup<span>przykład</span></h3>
       <div class="gbars">${groups.map(([g, v], k) => `<div><span>${g}</span><i><b style="width:${v}%;animation-delay:${500 + k * 300}ms"></b></i><em>${v}%</em></div>`).join('')}</div></div>
     ${persons ? `<div><h3 class="under">Trzy profile z bliska<span>${i ? 'odpowiedzi modelu PCSS' : 'przykład'}</span></h3>
       <div class="persons">${persons.map(([who, response], k) => `<button data-profile="${k}" aria-pressed="${j === k}"><i>${who[0]}</i><span><b>${who}</b>${i ? '' : `<small>${response}</small>`}</span>${i ? `<em>${response}%</em>` : ''}</button>`).join('')}</div></div>
       <div class="ask"><small>Pytanie do konsultacji dla tej osoby</small>${persons[j][2]}</div>`
-    : `<div class="ask"><small>Pytanie, które dostaje każdy profil</small>Czy popierasz taką zmianę: „${esc(e.question.replace(/^czy\s+/i, '').replace(/\?$/, ''))}”?</div>`}
+    : ''}
     <details class="trust"><summary>Na ile można ufać takiej symulacji?</summary>
       <dl class="stats">
         <div><dt>Zgodność z deklaracjami prawdziwych respondentów · Argyle i in., Political Analysis 2023</dt><dd>korelacja 0,90–0,94</dd></div>
@@ -400,6 +422,21 @@ function people(e) {
       </dl>
       <p class="fine">Dlatego traktujemy wynik jako pierwszą hipotezę do sprawdzenia w konsultacjach, nie jako sondaż. Badania dotyczą modeli językowych i głównie USA.</p></details>
     <p class="fine">Symulacja, nie sondaż. W produkcie profile powstają z danych GUS o wieku, płci i dojazdach, a szansę poparcia zwraca model decyzyjny PCSS basal-omni.</p>`
+}
+
+function context(e) {
+  const hours = e.id === 1 ? policeQuery({...e.u, area: null}, data).hours : e.pol.hours
+  const risk = hours.map((n, h) => n / RIDES[h])
+  return `<h2>Po podłączeniu tych danych policzymy ryzyko na przejazd.</h2>
+    <p class="lead">Dziś znamy liczbę zdarzeń, ale nie wiemy, ile osób przejeżdżało. <b>To podgląd planowanego ekranu: liczniki, pogoda i wezwania ratownictwa są tu przykładowe</b>, godziny zdarzeń pochodzą z policji.</p>
+    <div class="charts">
+      <div><h3 class="under">Przejazdy rowerów według godziny<span>liczniki · przykład</span></h3>${hoursChart(RIDES, false)}</div>
+      <div><h3 class="under">Zdarzenia na tę samą liczbę przejazdów<span>policja ÷ liczniki</span></h3>${hoursChart(risk, true)}</div>
+      <div><h3 class="under">Zdarzenia według miesiąca<span>pogoda · przykład</span></h3>${bars(MONTHS.map(m => m[0]), MONTHS.map(m => m[1] + '°'), i => MONTHS[i][1] >= 14)}</div>
+      <div><h3 class="under">Ratownictwo medyczne<span>przykład</span></h3>
+        <dl class="stats" style="grid-template-columns:1fr"><div><dt>Wezwania do wypadków z rowerem lub hulajnogą, rocznie</dt><dd>412</dd></div><div><dt>Mediana czasu dojazdu zespołu</dt><dd>8 min</dd></div></dl></div>
+    </div>
+    <p class="fine">Źródła do podłączenia: liczniki rowerowe miasta, dane pogodowe z portalu Otwarte Dane Poznań, wezwania zespołów ratownictwa z dane.gov.pl. Zielone słupki: noc 22–6 oraz miesiące ze średnią temperaturą od 14°C.</p>`
 }
 
 const fibre = e => recording(e.id === 1 ? true : e.id === 0 || e.u.fibre === 'here' ? false : 'else')
@@ -455,6 +492,7 @@ document.addEventListener('click', ev => {
   const target = ev.target.closest('button')
   if (!target || !data) return
   const d = target.dataset
+  if (d.layer) { const on = target.getAttribute('aria-pressed') !== 'true'; target.setAttribute('aria-pressed', on); target.closest('figure').classList.toggle('hide-' + d.layer, !on); return }
   if (d.preset) { if (!send.disabled) ask(presets[+d.preset][1]); return }
   if (d.open) {
     const [i, k] = d.open.split(':')
@@ -468,6 +506,18 @@ document.addEventListener('click', ev => {
   switch (d.action) {
     case 'reset': runId++; shown = 0; thread.length = 0; current = null; send.disabled = false; chat(); sheet(); break
     case 'close': dialog.close(); break
+    case 'sources':
+      dialog.innerHTML = `<div class="dhead"><h2 id="dialog-title">Skąd są dane</h2><button class="quiet" style="margin:0" data-action="close">Zamknij</button></div>
+        <p>Co w tej makiecie jest prawdziwe, a co przykładowe.</p>
+        <div class="rows plan">${[
+          ['Policja', 'Rzeczywiste. 2 589 zdarzeń z rowerem lub hulajnogą z bazy SEWIK, 2018–2024, liczone na żywo.'],
+          ['Światłowód', 'Rzeczywiste. Nagranie z Jana Pawła II z 7.05.2024. Położenie kabla na mapie przybliżone.'],
+          ['Notatki SOR', 'Syntetyczne dane z WCMC, 8 091 przypadków. Pola odczytane z tekstu, liczone na żywo.'],
+          ['Mieszkańcy', 'Trzy profile przy pytaniu o hulajnogi to odpowiedzi modelu decyzyjnego PCSS. Pozostałe liczby i rozkład na mapie są przykładowe.'],
+          ['Ruch i pogoda', 'Planowane. Liczniki rowerowe, pogoda i ratownictwo pokazane na danych przykładowych.'],
+          ['Wniosek', 'Dla trzech gotowych pytań napisany przez nas. Dla pozostałych zestawienie liczb; w produkcie układa go model językowy PCSS.']
+        ].map(([a, b]) => `<div><b>${a}</b><p>${b}</p></div>`).join('')}</div>`
+      dialog.showModal(); break
     case 'download': download(dialog.entry); break
     case 'detail': case 'early': case 'late': current.view = d.action; sheet(); break
     case 'read': current.read = false; sheet(); setTimeout(() => { current.read = true; file.querySelector('.note')?.classList.add('read') }, 60); break
