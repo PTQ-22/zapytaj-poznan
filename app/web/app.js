@@ -71,7 +71,7 @@ function real(e, r) {
   e.sim.result = r; e.sim.at = performance.now()
   e.support = {real: true, overall: round(r.overall), n: r.n, cached: r.cached, persons: r.persons,
     groups: r.groups.map(g => [g.label, round(g.pct), g.n]),
-    touched: r.touched?.n ? [r.touched.label, round(r.touched.pct), r.touched.n] : null, rest: r.rest && round(r.rest.pct),
+    touched: r.touched?.n && r.touched.n < r.n * .8 ? [r.touched.label, round(r.touched.pct), r.touched.n] : null, rest: r.rest && round(r.rest.pct),
     range: w?.mode === 'obie wersje' ? [round(Math.min(w.affirmative, w.negated)), round(Math.max(w.affirmative, w.negated))] : null,
     votes: new Map(r.ids.map((id, i) => [id, r.votes[i]]))}
   e.profile = 0
@@ -81,7 +81,8 @@ function real(e, r) {
 const share = (a, b) => b ? Math.round(a / b * 1000) / 10 : null
 function facts(e) {
   const {m, all} = e.sor, u = e.u, s = e.support
-  const f = {notatki_sor: {dane: 'syntetyczne, WCMC', przypadki_pasujace_do_pytania: m.n, wszystkie_przypadki: all.n,
+  const f = !e.sor.narrowed ? {notatki_sor: {dane: 'syntetyczne, WCMC', uwaga: 'pytanie nie zawęża notatek, bo notatki nie podają miejsca zdarzenia; nie wynika z nich nic o tym miejscu', wszystkie_przypadki: all.n}}
+    : {notatki_sor: {dane: 'syntetyczne, WCMC', przypadki_pasujace_do_pytania: m.n, wszystkie_przypadki: all.n,
     skierowani_do_szpitala_proc: share(m.hosp, m.n), skierowani_do_szpitala_caly_zbior_proc: share(all.hosp, all.n),
     uraz_glowy_proc: share(m.head, m.n), upadek_bez_innego_pojazdu_proc: share(m.fall, m.n)}}
   if (u.topic === 'kask') Object.assign(f.notatki_sor, {uraz_glowy_w_kasku_proc: share(m.headY, m.helmY), uraz_glowy_bez_kasku_proc: share(m.headN, m.helmN)})
