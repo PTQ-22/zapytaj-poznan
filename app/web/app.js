@@ -2,7 +2,7 @@ import { cases, profiles, exampleNotes, presets } from './content.js'
 import { prepare, cityMap, eventMap, peopleMap } from './map.js'
 import { mountPlayer, recording } from './recording.js'
 import { $, icon, esc, number } from './ui.js'
-import { understand, chips, sorQuery, policeQuery, norm, AGES, BANDS } from './engine.js'
+import { understand, chips, sorQuery, placeSor, policeQuery, norm, AGES, BANDS } from './engine.js'
 
 const SOURCES = {
   people: ['Mieszkańcy', 'symulacja'],
@@ -40,7 +40,7 @@ function applyUnderstanding(e, r) {
     area: s.area == null ? null : data.areas.find(a => a.name === s.area)?.id ?? null, street: street < 0 ? null : street,
     point: r.location?.point ?? null, spot: r.location?.label ?? null})
   u.chips = chips(u)
-  e.sor = sorQuery(u, data.sor); e.pol = policeQuery(u, data); e.found = e.pol.n
+  e.sor = sorQuery(u, data.sor, e.id < 0 ? data.sorCases : null); e.pol = policeQuery(u, data); e.found = e.pol.n
   plan(e)
   e.tasks = tasks(e).map(() => true)
 }
@@ -84,13 +84,14 @@ function facts(e) {
   const {m, all} = e.sor, u = e.u, s = e.support
   const f = {rodzaj_pytania: e.survey?.proposal ? 'propozycja zmiany' : 'pytanie o stan lub fakty: odpowiedz na nie wprost liczbami',
     zakres_danych: 'policja i notatki SOR obejmują wyłącznie zdarzenia z rowerem lub hulajnogą'}
-  if (!e.apply.health) f.notatki_sor = {uwaga: placed(u) ? 'pominięte: notatki nie podają miejsca zdarzenia, więc nic z nich nie wynika dla tego miejsca' : 'pominięte: pytanie niczego w notatkach nie zawęża'}
+  if (!e.apply.health) f.notatki_sor = {uwaga: 'pominięte: pytanie niczego w notatkach nie zawęża'}
   else {
-    f.notatki_sor = {dane: 'syntetyczne, WCMC, bez miejsca zdarzenia', przypadki_pasujace_do_pytania: m.n, wszystkie_przypadki: all.n,
+    f.notatki_sor = {dane: e.sor.located ? 'syntetyczne, WCMC; położenie przypadków jest ZAŁOŻONE (przybliżone, wzorowane na zdarzeniach policyjnych), bo oryginalne notatki nie podają miejsca' : 'syntetyczne, WCMC, bez miejsca zdarzenia',
+      ...(e.sor.located ? {miejsce: u.point ? `do 300 m od miejsca: ${u.spot}` : u.place} : {}), przypadki_pasujace_do_pytania: m.n, wszystkie_przypadki: all.n,
       skierowani_do_szpitala: {liczba: m.hosp, proc: share(m.hosp, m.n), proc_w_calym_zbiorze: share(all.hosp, all.n)},
       uraz_glowy: {liczba: m.head, proc: share(m.head, m.n)}, upadek_bez_innego_pojazdu: {liczba: m.fall, proc: share(m.fall, m.n)},
       potracenie_lub_zderzenie: {liczba: m.hit, proc: share(m.hit, m.n)}}
-    if (u.vehicle == null) [['rower', 0], ['hulajnoga', 1]].forEach(([name, v]) => { const x = sorQuery({...u, vehicle: v}, data.sor).m
+    if (u.vehicle == null) [['rower', 0], ['hulajnoga', 1]].forEach(([name, v]) => { const x = sorQuery({...u, vehicle: v}, data.sor, e.sor.located ? data.sorCases : null).m
       f.notatki_sor['w_tym_' + name] = {przypadki: x.n, uraz_glowy_proc: share(x.head, x.n), skierowani_do_szpitala_proc: share(x.hosp, x.n)} })
     if (u.topic === 'kask') f.notatki_sor.kask = {w_kasku: {przypadki: m.helmY, uraz_glowy_proc: share(m.headY, m.helmY)}, bez_kasku: {przypadki: m.helmN, uraz_glowy_proc: share(m.headN, m.helmN)}, kask_odnotowano_w_proc_notatek: share(m.helmY + m.helmN, m.n)}
     if (u.topic === 'alk') f.notatki_sor.alkohol_potwierdzony = {liczba: m.alk, proc: share(m.alk, m.n)}
@@ -150,7 +151,7 @@ async function ask(question) {
 function info(e, k) {
   const c = cases[e.id], {m, base, narrowed} = e.sor
   if (k === 'health') return [c?.tabs.health[0] ?? 'Co mówią notatki z SOR?',
-    narrowed && m.n < base.n ? `Pasuje ${number(m.n)} z ${number(base.n)} przypadków.` : `${cases_(m.n)} w zbiorze.`]
+    e.sor.located ? `${cases_(m.n)} w tym miejscu, położenie założone.` : narrowed && m.n < base.n ? `Pasuje ${number(m.n)} z ${number(base.n)} przypadków.` : `${cases_(m.n)} w zbiorze.`]
   if (k === 'context') return ['Czy to dużo, biorąc pod uwagę ruch i pogodę?', 'Układ ekranu, dane przykładowe.']
   if (k === 'people' && e.support.real) return [c?.tabs.people[0] ?? 'Jak zareagują mieszkańcy?', `Poparcie ${e.support.overall}% w symulacji, ${number(e.support.n)} profili.`]
   if (c) return c.tabs[k]
@@ -168,7 +169,7 @@ function plan(e) {
   e.apply.fibre = !!u.fibre && e.apply.police
   e.apply.context = e.apply.police
 }
-const skipped = (k, e) => k === 'health' ? (e && placed(e.u) ? 'pominięte, nie podają miejsca zdarzenia' : 'pominięte, pytanie ich nie zawęża (pojazd, wiek, pora)')
+const skipped = (k, e) => k === 'health' ? 'pominięte, pytanie ich nie zawęża (pojazd, wiek, pora, miejsce)'
   : k === 'police' ? (e?.u.road ? 'pominięta, pytanie nie wskazuje miejsca ani pojazdu' : 'pominięta, pytanie nie dotyczy ulicy') : k === 'context' ? 'pominięte, pytanie nie dotyczy ulicy' : 'pominięty, pytanie nie dotyczy ruchu aut'
 
 function progress(e, k, f) {
@@ -345,9 +346,9 @@ function side(e, k) {
   const street = data.zdarzenia.filter(p => data.ulice[p[7]]?.startsWith('Jana Pawła')).sort((a, b) => a[1] - b[1])
   const cable = e.apply.fibre && street.length > 1 ? [street[0], street[street.length - 1]].map(p => [p[0], p[1]]) : null
   const layer = (key, label, cls) => `<button class="layer" data-layer="${key}" aria-pressed="true"><span class="key ${cls}"></span>${label}</button>`
-  return `<figure class="side layered"><div class="layers">${layer('police', 'Policja: zdarzenia', '')}${layer('people', 'Mieszkańcy: za i przeciw', 'green')}${cable ? layer('cable', 'Światłowód', 'line') : ''}${layer('counters', 'Liczniki rowerowe', 'sq blue')}</div>
-    ${eventMap(data, m.list, {...m.opts, people: {share: e.support.overall / 100, seed: hash(e.question) % 50, votes: e.support.votes}, cable, counters: COUNTERS})}
-    <figcaption>Wszystkie źródła z położeniem na jednej mapie. Kliknij warstwę, żeby ją ukryć. Notatki SOR nie podają miejsca, więc ich tu nie ma. ${e.support.real ? 'Liczniki są przykładowe.' : 'Liczniki i rozkład mieszkańców są przykładowe.'}</figcaption></figure>`
+  return `<figure class="side layered"><div class="layers">${layer('police', 'Policja: zdarzenia', '')}${e.sor.located && e.apply.health ? layer('sor', 'Notatki SOR: położenie założone', 'ring') : ''}${layer('people', 'Mieszkańcy: za i przeciw', 'green')}${cable ? layer('cable', 'Światłowód', 'line') : ''}${layer('counters', 'Liczniki rowerowe', 'sq blue')}</div>
+    ${eventMap(data, m.list, {...m.opts, people: {share: e.support.overall / 100, seed: hash(e.question) % 50, votes: e.support.votes}, cable, counters: COUNTERS, sor: e.sor.located && e.apply.health ? e.sor.points : null})}
+    <figcaption>Wszystkie źródła z położeniem na jednej mapie. Kliknij warstwę, żeby ją ukryć. ${e.sor.located && e.apply.health ? 'Położenie przypadków z notatek SOR jest założone (przybliżone), bo notatki nie podają miejsca.' : 'Notatki SOR nie podają miejsca, więc ich tu nie ma.'} ${e.support.real ? 'Liczniki są przykładowe.' : 'Liczniki i rozkład mieszkańców są przykładowe.'}</figcaption></figure>`
 }
 
 function sheet() {
@@ -359,7 +360,7 @@ function sheet() {
       <p>Zadaj pytanie po lewej. Program sam dobiera źródła i liczy odpowiedź na danych.</p>
       <div class="rows">
         <div><b>Mieszkańcy</b><p>2 500 profili, odpowiada model decyzyjny PCSS. Każde pytanie.</p>${kind('people')}</div>
-        <div><b>Notatki SOR</b><p>${number(sorQuery({}, data.sor).all.n)} przypadków z WCMC odczytanych z tekstu. Każde pytanie.</p>${kind('health')}</div>
+        <div><b>Notatki SOR</b><p>${number(sorQuery({}, data.sor).all.n)} przypadków z WCMC odczytanych z tekstu. Notatki nie podają miejsca, więc położenie przypadków jest założone (przybliżone, na wzór zdarzeń policyjnych).</p>${kind('health')}</div>
         <div><b>Policja</b><p>2 589 zdarzeń z rowerem lub hulajnogą. Pytania o ulice.</p>${kind('police')}</div>
         <div><b>Światłowód</b><p>Prędkość aut bez kamer. Pytania o ruch aut.</p>${kind('fibre')}</div>
       </div></div>
@@ -466,7 +467,7 @@ function health(e) {
     : e.id === 1 ? [`W weekendowe noce na SOR trafiło ${number(m.n)} z ${number(base.n)} poszkodowanych na hulajnodze.`,
       `To <b>${rate(m.n, base.n)}</b>. Szpital pokazuje to samo co policja: nocny zakaz dotyczy małej części urazów. Notatki nie mówią, czy hulajnoga była wypożyczona.`]
     : [narrowed ? `W notatkach do pytania ${plural(m.n, ['pasuje', 'pasują', 'pasuje'])} ${cases_(m.n)}.` : 'Pytanie nie zawęża notatek. Pokazuję cały zbiór.',
-      narrowed ? `To <b>${rate(m.n, all.n)}</b> z ${number(all.n)} przypadków rowerowych i hulajnogowych.${u.topic === 'kask' ? ` Kask odnotowano w ${rate(m.helmY + m.helmN, m.n)} notatek.` : ''}` : 'Dodaj do pytania pojazd, wiek albo porę, żeby zawęzić wynik.']
+      narrowed ? `${e.sor.located ? `Położenie przypadków jest <b>założone</b>: notatki nie podają miejsca, więc przypisaliśmy im przybliżone punkty na wzór zdarzeń policyjnych (${esc(u.point ? 'do 300 m od miejsca: ' + u.spot : u.place)}). ` : ''}To <b>${rate(m.n, all.n)}</b> z ${number(all.n)} przypadków rowerowych i hulajnogowych.${u.topic === 'kask' ? ` Kask odnotowano w ${rate(m.helmY + m.helmN, m.n)} notatek.` : ''}` : 'Dodaj do pytania pojazd, wiek albo porę, żeby zawęzić wynik.']
   const row = (label, a, b, c, d) => `<div><dt>${label}</dt><dd>${rate(a, b)}${c == null ? '' : `<small>wszyscy: ${rate(c, d)}</small>`}</dd></div>`
   return `<h2>${lead[0]}</h2><p class="lead">${lead[1]}</p>
     <dl class="stats">
@@ -688,6 +689,7 @@ document.addEventListener('click', ev => {
 try {
   const [raw, segments] = await Promise.all(['data', 'slady'].map(name => fetch(`./${name}.json`).then(r => r.json())))
   data = prepare(raw)
+  data.sorCases = placeSor(data)
   tracks = segments
   chat(); sheet()
 } catch (error) {

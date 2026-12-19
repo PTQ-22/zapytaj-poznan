@@ -75,7 +75,7 @@ export function peopleMap(data, share, seed = 1, votes = null) {
 }
 
 // Mapa miasta ze zdarzeniami pasującymi do pytania. focus: punkty [lon, lat], do których mapa się przybliża.
-export function eventMap(data, matched, {area = -1, focus = null, marker = null, people = null, cable = null, counters = null} = {}) {
+export function eventMap(data, matched, {area = -1, focus = null, marker = null, people = null, cable = null, counters = null, sor = null} = {}) {
   let view = [0, 0, 620, 590]
   if (focus?.length) {
     const pts = focus.map(xy), xs = pts.map(p => p[0]), ys = pts.map(p => p[1])
@@ -88,7 +88,7 @@ export function eventMap(data, matched, {area = -1, focus = null, marker = null,
   const s = Math.min(1, k * 1.5)
   const rand = i => { const v = Math.sin(i * 12.9898 + (people?.seed ?? 1) * 78.233) * 43758.5453; return v - Math.floor(v) }
   const layers = (people ? `<g class="dots layer-people">${data.mieszkancy.map((p, i) => people.votes ? (people.votes.has(i) ? dot(p, (1.9 * s).toFixed(2), people.votes.get(i) < .5 ? 'no' : '') : '') : dot(p, (1.7 * s).toFixed(2), rand(i) > people.share + .22 * Math.sin(p[0] * 45 + people.seed) * Math.cos(p[1] * 60) ? 'no' : '')).join('')}</g>` : '')
-  const extra = (cable ? `<g class="layer-cable"><path d="${line(cable, xy)}"/><text x="${(xy(cable[0])[0] + 8 * s).toFixed(1)}" y="${(xy(cable[0])[1] + 14 * s).toFixed(1)}" style="font-size:${(13 * s).toFixed(1)}px">światłowód</text></g>` : '') +
+  const extra = (sor ? `<g class="dots layer-sor">${sor.map(c => dot(c, (3 * s).toFixed(2))).join('')}</g>` : '') + (cable ? `<g class="layer-cable"><path d="${line(cable, xy)}"/><text x="${(xy(cable[0])[0] + 8 * s).toFixed(1)}" y="${(xy(cable[0])[1] + 14 * s).toFixed(1)}" style="font-size:${(13 * s).toFixed(1)}px">światłowód</text></g>` : '') +
     (counters ? `<g class="layer-counters">${counters.map(c => { const [x, y] = xy(c.c), r = 5 * s
       return `<rect x="${(x - r).toFixed(1)}" y="${(y - r).toFixed(1)}" width="${(2 * r).toFixed(1)}" height="${(2 * r).toFixed(1)}"/>${focus ? '' : '<!--'}<text x="${(x + r * 1.6).toFixed(1)}" y="${(y + r * .8).toFixed(1)}" style="font-size:${(12 * s).toFixed(1)}px">${c.n}</text>${focus ? '' : '-->'}` }).join('')}</g>` : '')
   return `<div class="cartography">

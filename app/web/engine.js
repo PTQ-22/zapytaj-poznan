@@ -64,7 +64,37 @@ function sum(rows) {
 }
 
 // Notatki SOR: tabela liczników [pojazd, wiek, pora, noc weekendowa, mechanizm, kask, alkohol, głowa, skierowanie, liczba].
-export function sorQuery(u, cube) {
+// Oryginalne notatki nie podają miejsca. Dane są syntetyczne, więc każdemu przypadkowi przypisujemy ZAŁOŻONE, przybliżone
+// położenie: losujemy (zawsze tak samo) zdarzenie policyjne z tym samym pojazdem i, gdy się da, z tej samej pory doby,
+// i przesuwamy punkt o kilkadziesiąt metrów. Rozkład w mieście jest więc wzorowany na policji, nie zmierzony.
+export function placeSor(data) {
+  let seed = 20261220
+  const rand = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
+  const band = h => h >= 22 || h < 6 ? 0 : h < 10 ? 1 : h < 14 ? 2 : h < 18 ? 3 : 4
+  const areaOf = new Map()
+  data.areas.forEach(a => a.events.forEach(p => areaOf.set(p, a.id)))
+  const pools = {}
+  for (const p of data.zdarzenia) { (pools[p[3] + ':' + band(p[5])] ??= []).push(p); (pools[p[3]] ??= []).push(p) }
+  const out = []
+  for (const r of data.sor) {
+    const pool = pools[r[0] + ':' + r[2]]?.length >= 5 ? pools[r[0] + ':' + r[2]] : pools[r[0]] ?? data.zdarzenia
+    for (let i = 0; i < r[9]; i++) {
+      const p = pool[Math.floor(rand() * pool.length)], a = rand() * 6.2832, d = 20 + rand() * 90
+      out.push({row: [...r.slice(0, 9), 1], c: [p[0] + Math.cos(a) * d / 67900, p[1] + Math.sin(a) * d / 111320], street: p[7], area: areaOf.get(p) ?? null})
+    }
+  }
+  return out
+}
+
+// cases: przypadki z założonym położeniem (placeSor). Gdy pytanie wskazuje miejsce, liczymy tylko przypadki z tego miejsca.
+export function sorQuery(u, cube, cases = null) {
+  const here = cases && (u.point || u.street != null || u.area != null) ? cases.filter(k => u.point
+    ? Math.hypot((k.c[0] - u.point[0]) * 67900, (k.c[1] - u.point[1]) * 111320) < 300 : u.street != null ? k.street === u.street : k.area === u.area) : null
+  if (here) {
+    const local = sorQuery(u, here.map(k => k.row))
+    const points = here.filter(k => (u.vehicle == null || k.row[0] === u.vehicle) && (u.age == null || k.row[1] === u.age) && (u.time == null || (u.time === 'wn' ? k.row[3] === 1 : k.row[2] === 0))).map(k => k.c)
+    return {...local, all: sum(cube), narrowed: true, located: true, points}
+  }
   const match = r => (u.vehicle == null || r[0] === u.vehicle) && (u.age == null || r[1] === u.age) &&
     (u.time == null || (u.time === 'wn' ? r[3] === 1 : r[2] === 0))
   const vehicle = r => u.vehicle == null || r[0] === u.vehicle

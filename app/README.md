@@ -57,3 +57,7 @@ Ten sam format co `sor` w `demo_v6/data.json`: wiersze `[vehicle, ageBand, timeB
 Katalog `app/cache/` jest w repozytorium. Zawiera zapamiętane odpowiedzi modeli PCSS dla pytań, które już zadano (rozumienie pytania, odpowiedzi profili, wniosek, położenie miejsca). Bez pliku `.env` program działa na tych pytaniach tak samo jak z kluczami: trzy gotowe pytania i wszystkie wcześniej zadane. Nowe pytanie bez kluczy przechodzi na proste reguły i pokazuje komunikat, że modele nie odpowiedziały.
 
 W cache nie ma kluczy ani danych źródłowych, tylko wyniki dla profili syntetycznych.
+
+## Założone położenie przypadków SOR
+
+Notatki SOR nie podają miejsca zdarzenia. Dane są syntetyczne, więc `placeSor` w `app/web/engine.js` przypisuje każdemu z 8 100 przypadków przybliżony punkt: losuje (zawsze tak samo, stałe ziarno) zdarzenie policyjne z tym samym pojazdem i porą doby i przesuwa punkt o 20–110 m. Dzięki temu pytanie o miejsce zawęża też notatki. Rozkład przypadków w mieście jest więc wzorowany na policji, nie zmierzony; ekran i wniosek zawsze piszą „położenie założone”. Trzy gotowe pytania liczą notatki po staremu, bez miejsca.

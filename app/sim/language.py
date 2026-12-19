@@ -439,7 +439,7 @@ Zasady:
 - Gdy „rodzaj_pytania” mówi, że to pytanie o stan lub fakty, odpowiedz na nie wprost liczbą w tytule i w pierwszym zdaniu. Gdy dane nie pozwalają odpowiedzieć, napisz to wprost i nazwij, czego brakuje.
 - Źródło, które ma w danych „uwaga” o braku związku z pytaniem, pomiń albo skwituj jednym krótkim zdaniem; nie cytuj jego liczb.
 - Pisz o tym, co różni grupy mieszkańców (najwyższe i najniższe poparcie), nie tylko o średniej.
-- Notatki SOR są syntetyczne i nie mają lokalizacji; nie przypisuj ich do ulicy ani osiedla.
+- Notatki SOR są syntetyczne. Gdy ich opis w danych mówi, że położenie przypadków jest założone, podaj liczbę dla miejsca z pola „miejsce” i dopisz krótko „przy założonym położeniu”. W innym razie nie przypisuj notatek do ulicy ani osiedla.
 - Język urzędowy, ale ludzki: krótkie zdania, bez żargonu, bez przymiotników oceniających („istotny”, „poważny”, „niepokojący”), bez słów „aż”, „tylko”, „zaledwie”, bez wykrzykników.
 - Pisz po polsku. Tytuł to zdanie oznajmujące z ustaleniem albo rozkazujące z konkretną rekomendacją."""
 
