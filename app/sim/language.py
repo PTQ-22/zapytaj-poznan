@@ -6,7 +6,7 @@ summarize(question, u, facts) -> {"title", "text", "basis"} | None
 None oznacza „użyj reguł z przeglądarki”. Tylko biblioteka standardowa.
 Klucze z ../.env (PCSS_API_KEY, PCSS_BASE_URL); nigdy ich nie wypisujemy.
 """
-import json
+import json, sys
 import os
 import re
 import threading
@@ -347,7 +347,7 @@ CAUSAL = ('spowoduje', 'powoduje', 'spowodował', 'skutkuje', 'doprowadzi', 'zap
 EFFECT = (' zmniejszy ', ' ograniczy ', ' poprawi ', ' zwiększy bezpiecz', ' obniży liczb', ' zredukuje ')
 EVALUATIVE = ('alarmując', 'niepokojąc', 'dramatyczn', 'ogromn', 'znacząc', 'istotn', 'kluczow', 'niezwykle',
               'bardzo', 'poważn', 'drastyczn', 'rekordow', 'skandal', 'świetn', 'doskonał', 'niestety',
-              'na szczęście', 'zaledwie', 'aż ', 'tylko ', 'jedynie')
+              'na szczęście', 'zaledwie', 'aż ')  # „tylko” i „jedynie” opisują też zakres danych, więc ich nie odrzucamy
 SIM_KEYS = ('mieszk', 'symul', 'poparc', 'profil')
 _ABBR = re.compile(r'\b(ul|al|os|pl|św|gen|abp|ks|np|tzw|r|ok|tj|m\.in|godz|min|nr|im|wg)\.\s', re.I)
 
@@ -403,7 +403,7 @@ def check_summary(out, facts, question=''):
         probs.append('tytuł dłuższy niż 60 znaków')
     if len(sentences(title)) != 1:
         probs.append('tytuł to nie jedno zdanie')
-    if not 2 <= len(sentences(text)) <= 3:
+    if not 2 <= len(sentences(text)) <= 4:
         probs.append(f'tekst ma {len(sentences(text))} zdań')
     whole = ' '.join((title, text, basis))
     allowed = fact_numbers(facts) | numbers_in(question)  # liczby z pytania (np. „12 km/h”) wolno powtórzyć
@@ -447,6 +447,9 @@ Zasady:
 - Gdy „rodzaj_pytania” mówi, że to pytanie o stan lub fakty, odpowiedz na nie wprost liczbą w tytule i w pierwszym zdaniu. Gdy dane nie pozwalają odpowiedzieć, napisz to wprost i nazwij, czego brakuje.
 - Źródło, które ma w danych „uwaga” o braku związku z pytaniem, pomiń albo skwituj jednym krótkim zdaniem; nie cytuj jego liczb.
 - Pisz o tym, co różni grupy mieszkańców (najwyższe i najniższe poparcie), nie tylko o średniej.
+- Gdy pytanie stawia warunek, którego nie ma w „zastosowane_filtry” źródła (rok, dzień tygodnia, godziny, odcinek ulicy, wiek w danych policji, wypożyczona hulajnoga), napisz w pierwszym zdaniu, że dane tego warunku nie uwzględniają, i dopiero potem podaj liczby jako tło.
+- Gdy pytanie dotyczy podgrupy (np. urazów głowy, skierowań do szpitala, upadków), w tytule podaj liczbę tej podgrupy, a nie wszystkich przypadków.
+- Gdy w danych jest „swiatlowod” z liczbami, a pytanie dotyczy prędkości lub ruchu aut, podaj te liczby i zaznacz, że to odczyt przybliżony, nie potwierdzone wykroczenia.
 - Notatki SOR są syntetyczne. Gdy ich opis w danych mówi, że położenie przypadków jest założone, podaj liczbę dla miejsca z pola „miejsce” i dopisz krótko „przy założonym położeniu”. W innym razie nie przypisuj notatek do ulicy ani osiedla.
 - Język urzędowy, ale ludzki: krótkie zdania, bez żargonu, bez przymiotników oceniających („istotny”, „poważny”, „niepokojący”), bez słów „aż”, „tylko”, „zaledwie”, bez wykrzykników.
 - Pisz po polsku. Tytuł to zdanie oznajmujące z ustaleniem albo rozkazujące z konkretną rekomendacją."""
@@ -483,4 +486,5 @@ def summarize(question, u, facts, model=None, _info=None):
         msgs = msgs[:2] + [{'role': 'assistant', 'content': text or ''},
                            {'role': 'user', 'content': 'Popraw wynik. Problemy: ' + '; '.join(probs)
                             + '. Zwróć cały JSON jeszcze raz.'}]
+    sys.stderr.write('wniosek odrzucony: ' + '; '.join(probs) + '\n')
     return None

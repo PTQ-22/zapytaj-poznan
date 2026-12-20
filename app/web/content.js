@@ -27,7 +27,7 @@ export const cases = [
     evidence: [
       'Policja i mapa miasta (rzeczywiste, 2018–2024): 7 zdarzeń z rowerem do 20 m od przejazdu 13503, wszystkie z pojazdem silnikowym. To nie dowód nadmiernej prędkości.',
       'Światłowód (rzeczywiste, Jana Pawła II, 7.05.2024): 48 śladów w 6 min. Dokładny odcinek i prędkości niepotwierdzone. Mniej szybkich przejazdów nie dowodzi poprawy bezpieczeństwa.',
-      'SOR WCMC (syntetyczne, brak lokalizacji): upadki bez udziału innego pojazdu to 76,3% przypadków rowerowych w zbiorze. Nie znamy liczby upadków na Śródce.',
+      'SOR WCMC (syntetyczne): notatki nie podają miejsca, więc położenie przypadków jest założone (przybliżone, na wzór zdarzeń policyjnych). W całym zbiorze upadki bez udziału innego pojazdu to 76,3% przypadków rowerowych.',
       'Mieszkańcy: symulacja na 2 500 profilach z danych GUS, odpowiada model decyzyjny PCSS. Poparcie 60%. To nie sondaż.'
     ]
   },

@@ -33,6 +33,10 @@ const api = (name, body, ms) => fetch('/api/' + name, {method: 'POST', headers: 
   .then(r => r.ok ? r.json() : null).catch(() => null)
 
 // Wynik modelu językowego PCSS zastępuje reguły z przeglądarki (dla pytań wpisanych ręcznie).
+// Notatki dla pytania: pytania wpisane i Śródka liczą przypadki z miejsca (położenie założone, przy Śródce 300 m od przejazdu);
+// pytanie o hulajnogi zostaje przy całym mieście, tak jak dane policji w tym scenariuszu.
+const sorFor = (id, u) => sorQuery(id === 0 ? {...u, point: data.crossing.c} : u, data.sor, id === 1 ? null : data.sorCases)
+
 function applyUnderstanding(e, r) {
   const s = r.u, u = e.u
   const street = s.street == null ? -1 : data.ulice.findIndex(n => norm(n) === norm(s.street))
@@ -40,7 +44,7 @@ function applyUnderstanding(e, r) {
     area: s.area == null ? null : data.areas.find(a => a.name === s.area)?.id ?? null, street: street < 0 ? null : street,
     point: r.location?.point ?? null, spot: r.location?.label ?? null})
   u.chips = chips(u)
-  e.sor = sorQuery(u, data.sor, e.id < 0 ? data.sorCases : null); e.pol = policeQuery(u, data); e.found = e.pol.n
+  e.sor = sorFor(e.id, u); e.pol = policeQuery(u, data); e.found = e.pol.n
   plan(e)
   e.tasks = tasks(e).map(() => true)
 }
@@ -124,6 +128,12 @@ function facts(e) {
     if (!placed(u)) f.policja.osiedla_z_najwieksza_liczba_zdarzen = data.areas.map(a => { const set = new Set(a.events); return {osiedle: a.name, zdarzenia: e.pol.list.filter(p => set.has(p)).length} })
       .sort((a, b) => b.zdarzenia - a.zdarzenia).slice(0, 3)
   }
+  if (e.apply.fibre) f.swiatlowod = u.fibre === 'here'
+    ? {dane: 'rzeczywiste nagranie ze światłowodu, ul. Jana Pawła II, 7.05.2024, trzy fragmenty po około 2 minuty', slady_pojazdow: tracks.flat().length,
+      mediana_predkosci_kmh_w_kolejnych_fragmentach: tracks.map(t => { const v = t.map(x => x[2]).sort((a, b) => a - b); return v[Math.floor(v.length / 2)] }),
+      slady_z_odczytem_powyzej_50_kmh: tracks.flat().filter(x => x[2] > 50).length,
+      uwaga_o_zakresie: 'odczyt prędkości jest przybliżony, bez pomiaru kontrolnego radarem; to nie są potwierdzone wykroczenia; kabel nie widzi rowerów, hulajnóg ani pieszych'}
+    : {uwaga: 'z tej ulicy nie ma nagrania; światłowód to propozycja pomiaru przed zmianą i po niej'}
   if (s.real) {
     const sorted = [...s.groups].sort((a, b) => b[1] - a[1]), top = sorted[0] ?? ['wszyscy', s.overall], low = sorted.at(-1) ?? top
     f.mieszkancy = {dane: 'symulacja, nie sondaż', ...(e.survey?.proposal ? {} : {uwaga: 'symulacja mierzy poparcie dla działań w tej sprawie, nie odpowiada na pytanie o fakty'}),
@@ -139,7 +149,7 @@ async function ask(question) {
   const tidy = t => norm(t).replace(/\s+/g, ' ').replace(/[ ?!.]+$/, '')
   const id = cases.findIndex(c => tidy(c.question) === tidy(question))
   const u = understand(question, data)
-  const e = {question, id, u, sor: sorQuery(u, data.sor, id < 0 ? data.sorCases : null), pol: policeQuery(u, data),
+  const e = {question, id, u, sor: sorFor(id, u), pol: policeQuery(u, data),
     order: [...(id < 0 ? ['people', 'health', 'police', 'fibre'] : Object.keys(cases[id].tabs)), 'context'],
     apply: {people: true, health: true, police: id >= 0 || u.road, fibre: id >= 0 || !!u.fibre, context: id >= 0 || u.road},
     state: {}, ran: false, view: 'detail', profile: 0, memo: '', read: false}
@@ -159,7 +169,8 @@ async function ask(question) {
   e.offline = !r
   if (r && id < 0 && (r.off_topic || !r.statement)) {
     Object.assign(e, {thinking: false, reject: true, ran: true}); send.disabled = false
-    return chat()
+    current = null
+    chat(); return sheet()
   }
   if (r && id < 0) applyUnderstanding(e, r)
   e.survey = r && {statement: r.statement, touched: r.touched, proposal: r.is_proposal}
@@ -483,7 +494,7 @@ const bars = (values, labels, hit) => {
 function health(e) {
   const {m, all, base, anyTime, anyAge, narrowed} = e.sor, u = e.u
   const lead = e.id === 0 ? ['Sprawdź też nawierzchnię, nie tylko prędkość.',
-      `W notatkach <b>${rate(m.fall, m.n)}</b> urazów rowerzystów to upadki bez udziału innego pojazdu. Potrącenia i zderzenia to ${rate(m.hit, m.n)}. Notatki nie podają miejsca, więc dla Śródki to hipoteza do sprawdzenia.`]
+      `Do 300 m od przejazdu jest ${cases_(m.n)} rowerzystów, przy <b>założonym</b> położeniu (notatki nie podają miejsca). <b>${rate(m.fall, m.n)}</b> z nich to upadki bez udziału innego pojazdu, potrącenia i zderzenia to ${rate(m.hit, m.n)}. To hipoteza do sprawdzenia na miejscu.`]
     : e.id === 1 ? [`W weekendowe noce na SOR trafiło ${number(m.n)} z ${number(base.n)} poszkodowanych na hulajnodze.`,
       `To <b>${rate(m.n, base.n)}</b>. Szpital pokazuje to samo co policja: nocny zakaz dotyczy małej części urazów. Notatki nie mówią, czy hulajnoga była wypożyczona.`]
     : [narrowed ? `W notatkach do pytania ${plural(m.n, ['pasuje', 'pasują', 'pasuje'])} ${cases_(m.n)}.` : 'Pytanie nie zawęża notatek. Pokazuję cały zbiór.',
@@ -626,8 +637,8 @@ const fibre = e => recording(e.id === 1 ? true : e.id === 0 || e.u.fibre === 'he
 
 function taskText(e, key, text) {
   if (key !== 'people' || e.id < 0) return text
-  const [name, , question] = profiles[e.id][e.profile]
-  return `${text} Pytanie do konsultacji (${name}): „${question}”`
+  const [, , question] = profiles[e.id][Math.min(e.profile, profiles[e.id].length - 1)]
+  return `${text} Przykładowe pytanie do konsultacji: „${question}”`
 }
 
 function note(e) {
@@ -646,7 +657,8 @@ function download(e) {
   const a = answer(e), c = cases[e.id]
   const list = tasks(e).filter((_, i) => e.tasks[i]).map(([k, t]) => `- ${SOURCES[k][0]}: ${taskText(e, k, t)}`)
   const text = ['ZAPYTAJ POZNAŃ | NOTATKA ROBOCZA', e.question, 'Jak rozumiemy pytanie: ' + e.u.chips.map(([l, v]) => `${l}: ${v}`).join('; '),
-    a.title, a.why, ...(list.length ? ['Do wykonania:', ...list] : []), e.memo, 'Podstawy i ograniczenia:', ...(c ? c.evidence : [a.basis])].filter(Boolean).join('\n\n')
+    a.title, a.why, ...(list.length ? ['Do wykonania:', ...list] : []), e.memo, 'Podstawy i ograniczenia:', ...(c ? c.evidence.filter(t => e.support?.real || !t.startsWith('Mieszkańcy')) : [a.basis]),
+    ...(e.support?.real ? [] : ['Mieszkańcy: modele PCSS nie odpowiedziały, symulacji nie wykonano.'])].filter(Boolean).join('\n\n')
   const link = document.createElement('a')
   link.href = URL.createObjectURL(new Blob(['\uFEFF', text], {type: 'text/plain;charset=utf-8'}))
   link.download = 'zapytaj-poznan-notatka.txt'
@@ -683,7 +695,7 @@ document.addEventListener('click', ev => {
     chat(); sheet(); return
   }
   if (d.tab) { if (current.ran) { current.tab = d.tab; current.view = 'detail'; chat(); sheet() } return }
-  if (d.profile) { current.profile = +d.profile; sheet(); return }
+  if (d.profile) { const top = file.scrollTop; current.profile = +d.profile; sheet(); file.scrollTop = top; return }
   if (d.note) return note(thread[+d.note])
   switch (d.action) {
     case 'reset': runId++; shown = 0; thread.length = 0; current = null; send.disabled = false; chat(); sheet(); break
@@ -718,4 +730,4 @@ try {
 }
 
 // Enter albo strzałka w prawo przechodzi do następnego etapu, gdy program czeka na „Dalej”.
-document.addEventListener('keydown', ev => { if (current?.pause && (ev.key === 'Enter' || ev.key === 'ArrowRight') && !ev.isComposing) { ev.preventDefault(); current.pause.go() } })
+document.addEventListener('keydown', ev => { if (current?.pause && (ev.key === 'Enter' || ev.key === 'ArrowRight') && !ev.isComposing && !dialog.open && !ev.target.closest?.('textarea, input, select')) { ev.preventDefault(); current.pause.go() } })

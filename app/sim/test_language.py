@@ -200,7 +200,7 @@ class SummaryChecks(unittest.TestCase):
             "przyczyna": {**GOOD, "text": "Zakaz spowoduje spadek o 9 zdarzeń. Na SOR trafiło 110 osób."},
             "ocena": {**GOOD, "text": "To niepokojące 9 z 237 zdarzeń. Na SOR trafiło 110 osób."},
             "jedno zdanie": {**GOOD, "text": "Policja odnotowała 9 z 237 zdarzeń."},
-            "cztery zdania": {**GOOD, "text": "Jest 9. Jest 237. Jest 110. Jest 2083."},
+            "pięć zdań": {**GOOD, "text": "Jest 9. Jest 237. Jest 110. Jest 2083. Jest 9."},
             "bez symulacji": {**GOOD, "basis": "Policja i SOR, poparcie mieszkańców 68%."},
             "zły kształt": {"title": "x", "text": "y"},
         }
