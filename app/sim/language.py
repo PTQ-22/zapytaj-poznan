@@ -177,7 +177,7 @@ def place_of(street, area):
 # ---------------------------------------------------------------- understand
 
 AGE_MAP = {'do15': 0, '16-24': 1, '25-44': 2, '45-64': 3, '65+': 4}
-TIME_MAP = {'noc_weekend': 'wn', 'noc': 'n'}
+TIME_MAP = {'noc_weekend': 'wn', 'noc': 'n', 'wieczor_noc': 'w'}
 TOPIC_MAP = {'kask': 'kask', 'alkohol': 'alk', 'glowa': 'glowa'}
 VEHICLE_MAP = {'rower': 0, 'hulajnoga': 1}
 TRANSPORT = {'auto', 'komunikacja', 'rower', 'hulajnoga', 'pieszo'}
@@ -188,13 +188,13 @@ BAD_WORDS = ('niebezpieczn', 'skandal', 'absurd', 'koniecznie', 'oczywisci', 'wr
 def _understand_prompt():
     osiedla = ', '.join(_load_data()['osiedla'])
     return f"""Jesteś analitykiem urzędu miasta Poznania. Urzędnik pyta o bezpieczeństwo w mieście, zwykle o rowery i hulajnogi. Rozbierz pytanie na pola i zwróć wyłącznie obiekt JSON:
-{{"off_topic": bool, "vehicle": "rower"|"hulajnoga"|null, "age": "do15"|"16-24"|"25-44"|"45-64"|"65+"|null, "time": "noc_weekend"|"noc"|null, "topic": "kask"|"alkohol"|"glowa"|null, "cars": bool, "area": str|null, "street": str|null, "road": bool, "is_proposal": bool, "statement": str, "touched": {{"label": str, "where": {{...}}}}|null}}
+{{"off_topic": bool, "vehicle": "rower"|"hulajnoga"|null, "age": "do15"|"16-24"|"25-44"|"45-64"|"65+"|null, "time": "noc_weekend"|"noc"|"wieczor_noc"|null, "topic": "kask"|"alkohol"|"glowa"|null, "cars": bool, "area": str|null, "street": str|null, "road": bool, "is_proposal": bool, "statement": str, "touched": {{"label": str, "where": {{...}}}}|null}}
 
 Zasady:
 - off_topic: true, gdy pytanie nie dotyczy bezpieczeństwa ludzi w Poznaniu (ruch, drogi, urazy, policja, porządek). Wtedy pozostałe pola: null/false, statement "", touched null.
 - vehicle: "rower", gdy pytanie wspomina rowery, rowerzystów, przejazd lub drogę rowerową, a nie hulajnogi (piesi i auta tego nie zmieniają); "hulajnoga", gdy wspomina hulajnogi, a nie rowery; gdy oba albo żadne: null.
 - age: "do15" dla dzieci, uczniów szkół, nastolatków, niepełnoletnich; "65+" dla seniorów, emerytów, starszych; inne przedziały tylko gdy pytanie wprost je podaje; inaczej null.
-- time: tylko pora nocna. "noc_weekend", gdy pytanie mówi o nocy w weekend (noc z piątku lub soboty); "noc", gdy o nocy bez weekendu; sam weekend lub dzień bez nocy: null.
+- time: pora ciemna. "noc_weekend", gdy pytanie mówi o nocy w weekend (noc z piątku lub soboty); "noc", gdy o nocy bez weekendu; "wieczor_noc", gdy mówi o wieczorze, zmroku, ciemności lub jeździe po zmroku (np. „po zmroku”, „wieczorem”, „po ciemku”, „bez świateł”); sam weekend lub dzień: null.
 - topic: "kask" gdy pytanie dotyczy kasków; "alkohol" gdy alkoholu/nietrzeźwości; "glowa" gdy urazów głowy; inaczej null.
 - cars: true, gdy pytanie dotyczy samochodów, kierowców, prędkości aut, spowalniania lub uspokajania ruchu (np. tempo 30, progi, fotoradar).
 - area: osiedle z listy, dokładnie w tej pisowni, tylko gdy pytanie wprost nazywa osiedle albo centrum (centrum, Śródmieście = "Stare Miasto"). Nie zgaduj osiedla z nazwy ulicy. Inaczej null. Lista: {osiedla}.
@@ -454,7 +454,7 @@ def summarize(question, u, facts, model=None, _info=None):
             if u.get(k) is not None:
                 ctx[k] = u[k]
     # bez cyfr: liczby w zakresie nie pochodzą z facts i nie mogą trafić do wniosku
-    explain = {'vehicle': {0: 'rower', 1: 'hulajnoga'}, 'time': {'wn': 'weekendowe noce', 'n': 'noce'},
+    explain = {'vehicle': {0: 'rower', 1: 'hulajnoga'}, 'time': {'wn': 'weekendowe noce', 'n': 'noce', 'w': 'wieczór i noc (po zmroku)'},
                'age': {0: 'dzieci', 1: 'młodzież i młodzi dorośli', 2: 'dorośli', 3: 'osoby w średnim wieku',
                        4: 'seniorzy'},
                'topic': {'kask': 'kask', 'alk': 'alkohol', 'glowa': 'urazy głowy'}}

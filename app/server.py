@@ -71,7 +71,7 @@ def understand(q):
     pinned = PINNED.get(language.norm(q))
     if pinned:  # gotowe pytania mają stałe rozumienie, żeby wynik na pokazie nie zależał od chwilowej odpowiedzi modelu
         return json.loads(json.dumps(pinned))
-    res = cached('understand4', language.norm(q), lambda: language.understand(q) or language.understand(q, model=BACKUP_MODEL))
+    res = cached('understand5', language.norm(q), lambda: language.understand(q) or language.understand(q, model=BACKUP_MODEL))
     if res and not res.get('off_topic'):
         try:
             res['location'] = cached('locate2', language.norm(q), lambda: {'found': locate(q)})['found']

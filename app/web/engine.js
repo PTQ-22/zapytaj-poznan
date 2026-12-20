@@ -3,6 +3,9 @@
 export const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replaceAll('ł', 'l')
 export const AGES = ['do 15', '16–24', '25–44', '45–64', '65+', 'brak']
 export const BANDS = ['22–6', '6–10', '10–14', '14–18', '18–22']
+// Pora z pytania: 'wn' weekendowe noce, 'n' noc 22–6, 'w' wieczór i noc 18–6 (przybliżenie „po zmroku”).
+export const sorWhen = (t, r) => t == null || (t === 'wn' ? r[3] === 1 : t === 'w' ? r[2] === 0 || r[2] === 4 : r[2] === 0)
+export const hourWhen = (t, h) => t === 'w' ? h >= 18 || h < 6 : h >= 22 || h < 6
 const weekendNight = (dow, h) => (dow === 4 && h >= 22) || (dow === 5 && (h < 6 || h >= 22)) || (dow === 6 && h < 6)
 
 export function understand(question, data) {
@@ -12,7 +15,7 @@ export function understand(question, data) {
   const u = {
     vehicle: scooter && !bike ? 1 : bike && !scooter ? 0 : null,
     age: has(/senior|emeryt|starsz/) ? 4 : has(/dziec|uczni|uczen | w szkol|szkoln|nastolat|niepelnolet/) ? 0 : null,
-    time: has(/ noc/) ? (has(/weekend|sobot|piatk/) ? 'wn' : 'n') : null,
+    time: has(/ noc/) ? (has(/weekend|sobot|piatk/) ? 'wn' : 'n') : has(/zmrok|wieczor|po ciemku/) ? 'w' : null,
     topic: has(/kask/) ? 'kask' : has(/alkohol|pijan|trzezw/) ? 'alk' : has(/glow/) ? 'glowa' : null,
     cars: has(/ aut|samochod|kierowc|spowoln|zwoln|tempo 30|uspokoj/),
     area: null, street: null
@@ -41,7 +44,7 @@ export function understand(question, data) {
 export const chips = u => [
     ['Pojazd', u.vehicle === 1 ? 'hulajnoga' : u.vehicle === 0 ? 'rower' : 'rower i hulajnoga'],
     ['Kto', u.age === 0 ? 'dzieci do 15 lat' : u.age === 4 ? 'osoby 65+' : u.age != null ? 'wiek ' + AGES[u.age] : 'wszyscy'],
-    ['Kiedy', u.time === 'wn' ? 'weekendowe noce' : u.time === 'n' ? 'noc 22–6' : 'cała doba'],
+    ['Kiedy', u.time === 'wn' ? 'weekendowe noce' : u.time === 'n' ? 'noc 22–6' : u.time === 'w' ? 'po zmroku (18–6)' : 'cała doba'],
     ['Gdzie', u.place ?? 'cały Poznań'],
     ...(u.topic ? [['Temat', {kask: 'kask', alk: 'alkohol', glowa: 'urazy głowy'}[u.topic]]] : []),
     ['Dotyczy ulicy', u.road ? 'tak' : 'nie']
@@ -92,15 +95,15 @@ export function sorQuery(u, cube, cases = null) {
     ? Math.hypot((k.c[0] - u.point[0]) * 67900, (k.c[1] - u.point[1]) * 111320) < 300 : u.street != null ? k.street === u.street : k.area === u.area) : null
   if (here) {
     const local = sorQuery(u, here.map(k => k.row))
-    const points = here.filter(k => (u.vehicle == null || k.row[0] === u.vehicle) && (u.age == null || k.row[1] === u.age) && (u.time == null || (u.time === 'wn' ? k.row[3] === 1 : k.row[2] === 0))).map(k => k.c)
+    const points = here.filter(k => (u.vehicle == null || k.row[0] === u.vehicle) && (u.age == null || k.row[1] === u.age) && sorWhen(u.time, k.row)).map(k => k.c)
     return {...local, all: sum(cube), narrowed: true, located: true, points}
   }
   const match = r => (u.vehicle == null || r[0] === u.vehicle) && (u.age == null || r[1] === u.age) &&
-    (u.time == null || (u.time === 'wn' ? r[3] === 1 : r[2] === 0))
+    sorWhen(u.time, r)
   const vehicle = r => u.vehicle == null || r[0] === u.vehicle
   return {m: sum(cube.filter(match)), all: sum(cube), base: sum(cube.filter(vehicle)),
     anyTime: sum(cube.filter(r => vehicle(r) && (u.age == null || r[1] === u.age))),
-    anyAge: sum(cube.filter(r => vehicle(r) && (u.time == null || (u.time === 'wn' ? r[3] === 1 : r[2] === 0)))),
+    anyAge: sum(cube.filter(r => vehicle(r) && sorWhen(u.time, r))),
     narrowed: u.vehicle != null || u.age != null || u.time != null}
 }
 
@@ -110,7 +113,7 @@ export function policeQuery(u, data) {
   const vehicle = p => u.vehicle == null || p[3] === u.vehicle
   const near = p => Math.hypot((p[0] - u.point[0]) * 67900, (p[1] - u.point[1]) * 111320) < 300  // metry od wskazanego miejsca
   const where = p => u.point ? near(p) : u.street != null ? p[7] === u.street : !inArea || inArea.has(p)
-  const when = p => u.time == null || (u.time === 'wn' ? weekendNight(p[6], p[5]) : p[5] >= 22 || p[5] < 6)
+  const when = p => u.time == null || (u.time === 'wn' ? weekendNight(p[6], p[5]) : hourWhen(u.time, p[5]))
   const scope = data.zdarzenia.filter(p => vehicle(p) && where(p))
   const list = scope.filter(when)
   const hours = Array(24).fill(0)

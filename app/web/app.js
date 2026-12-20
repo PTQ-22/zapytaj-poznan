@@ -2,7 +2,7 @@ import { cases, profiles, exampleNotes, presets } from './content.js'
 import { prepare, cityMap, eventMap, peopleMap } from './map.js'
 import { mountPlayer, recording } from './recording.js'
 import { $, icon, esc, number } from './ui.js'
-import { understand, chips, sorQuery, placeSor, policeQuery, norm, AGES, BANDS } from './engine.js'
+import { understand, chips, sorQuery, placeSor, policeQuery, hourWhen, norm, AGES, BANDS } from './engine.js'
 
 const SOURCES = {
   people: ['Mieszkańcy', 'symulacja'],
@@ -479,7 +479,7 @@ function health(e) {
         : row('Potrącenie lub zderzenie', m.hit, m.n, all.hit, all.n) + row('Alkohol potwierdzony', m.alk, m.n, all.alk, all.n)}
     </dl>
     <div class="charts">
-      <div><h3>O której trafiają na SOR</h3>${bars(anyTime.band, BANDS, i => u.time ? i === 0 : true)}</div>
+      <div><h3>O której trafiają na SOR</h3>${bars(anyTime.band, BANDS, i => u.time ? i === 0 || (u.time === 'w' && i === 4) : true)}</div>
       <div><h3>Wiek poszkodowanych</h3>${bars(anyAge.age, AGES, i => u.age == null || i === u.age)}</div>
     </div>
     <p class="fine">Zielone słupki pasują do pytania. WCMC, 2022–10.2026, dane syntetyczne. Pola z tekstu odczytał model decyzyjny PCSS.</p>`
@@ -487,7 +487,7 @@ function health(e) {
 
 function hoursChart(hours, time) {
   const max = Math.max(...hours, 1)
-  return `<div class="bars">${hours.map((n, h) => `<i class="${!time || h >= 22 || h < 6 ? 'hit' : ''}" style="height:${n / max * 100}%;animation-delay:${h * 45}ms" title="${h}:00 · ${n}"></i>`).join('')}</div>
+  return `<div class="bars">${hours.map((n, h) => `<i class="${!time || hourWhen(time, h) ? 'hit' : ''}" style="height:${n / max * 100}%;animation-delay:${h * 45}ms" title="${h}:00 · ${n}"></i>`).join('')}</div>
     <div class="barkey ends"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>23:00</span></div>`
 }
 
