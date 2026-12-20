@@ -135,7 +135,7 @@ def resolve_street(name, question=''):
     ulice = _load_data()['ulice']
     q = norm(question)
     # engine.js: wzmianka o Śródce lub Jana Pawła oznacza ul. Jana Pawła II (nagranie światłowodu)
-    if 'srodk' in q or 'jana pawla' in q:
+    if re.search(r'srodk[aeio]\b|srodce', q) or 'jana pawla' in q:
         return next(n for n in ulice if norm(n).startswith('jana pawla'))
     if not isinstance(name, str) or not name.strip():
         return None
@@ -343,6 +343,8 @@ NUMBER_WORDS = re.compile(
     r'jedna trzecia|dwie trzecie|kilkanaście|kilkadziesiąt|dwukrotnie|trzykrotnie|dwa razy|trzy razy)\b', re.I)
 CAUSAL = ('spowoduje', 'powoduje', 'spowodował', 'skutkuje', 'doprowadzi', 'zapobiegnie', 'uratuje',
           'przyczyną', 'z powodu', 'dzięki', 'wynika z tego, że', 'udowadnia', 'dowodzi')
+# Czasowniki, którymi model zapowiada skutek zmiany; dane tego nie pokazują.
+EFFECT = (' zmniejszy ', ' ograniczy ', ' poprawi ', ' zwiększy bezpiecz', ' obniży liczb', ' zredukuje ')
 EVALUATIVE = ('alarmując', 'niepokojąc', 'dramatyczn', 'ogromn', 'znacząc', 'istotn', 'kluczow', 'niezwykle',
               'bardzo', 'poważn', 'drastyczn', 'rekordow', 'skandal', 'świetn', 'doskonał', 'niestety',
               'na szczęście', 'zaledwie', 'aż ', 'tylko ', 'jedynie')
@@ -422,6 +424,12 @@ def check_summary(out, facts, question=''):
     if isinstance(facts, dict) and any(s in norm(str(k)) for k in facts for s in SIM_KEYS):
         if 'symulac' not in low:
             probs.append('brak słowa „symulacja”')
+    sor = facts.get('notatki_sor') if isinstance(facts, dict) else None
+    if isinstance(sor, dict) and sor.get('miejsce') and 'sor' in low and 'założon' not in low:
+        probs.append('liczby SOR dla miejsca bez słów „założone położenie”')
+    for w in EFFECT:
+        if w in low:
+            probs.append('przewidywanie skutku zmiany: ' + w.strip())
     return probs
 
 

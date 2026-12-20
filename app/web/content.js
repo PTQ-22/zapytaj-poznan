@@ -27,15 +27,15 @@ export const cases = [
     evidence: [
       'Policja i mapa miasta (rzeczywiste, 2018–2024): 7 zdarzeń z rowerem do 20 m od przejazdu 13503, wszystkie z pojazdem silnikowym. To nie dowód nadmiernej prędkości.',
       'Światłowód (rzeczywiste, Jana Pawła II, 7.05.2024): 48 śladów w 6 min. Dokładny odcinek i prędkości niepotwierdzone. Mniej szybkich przejazdów nie dowodzi poprawy bezpieczeństwa.',
-      'SOR WCMC (syntetyczne, brak lokalizacji): upadki odpowiadają za 64% skierowań do szpitala w zbiorze. Nie znamy liczby upadków na Śródce.',
-      'Profile mieszkańców: przykładowa symulacja bez uruchomienia modelu PCSS, nie sondaż.'
+      'SOR WCMC (syntetyczne, brak lokalizacji): upadki bez udziału innego pojazdu to 76,3% przypadków rowerowych w zbiorze. Nie znamy liczby upadków na Śródce.',
+      'Mieszkańcy: symulacja na 2 500 profilach z danych GUS, odpowiada model decyzyjny PCSS. Poparcie 60%. To nie sondaż.'
     ]
   },
   {
     question: 'Czy wprowadzić limit 12 km/h dla hulajnóg w centrum i zakaz wypożyczeń w weekendowe noce?',
     icon: 'scooter',
     title: 'Rozpatrz limit i nocny zakaz osobno.',
-    why: 'W weekendowe noce policja odnotowała 9 z 237 zdarzeń z hulajnogą, a na SOR trafiło wtedy 110 z 2 084 poszkodowanych. Nocny zakaz ominie większość urazów.',
+    why: 'W weekendowe noce policja odnotowała 9 z 237 zdarzeń z hulajnogą, a na SOR zgłosiło się wtedy 110 z 2 084 poszkodowanych. Większość zgłoszeń przypada na inne pory. Dane nie mówią, czy hulajnoga była wypożyczona.',
     basis: 'Policja (rzeczywiste, 2022–2024) i notatki SOR (syntetyczne)',
     tabs: {
       police: ['Czy problem dotyczy weekendowych nocy?', '9 z 237 zdarzeń. Szczyt jest po południu.'],
@@ -50,9 +50,9 @@ export const cases = [
       ['fibre', 'Poprosić operatorów o anonimowe zestawienie prędkości w strefie przed próbą i po niej oraz liczbę nocnych wypożyczeń. Oddzielnie monitorować urazy.']
     ],
     evidence: [
-      'PCSS (symulacja): prawdopodobieństwa poparcia pakietu przez trzy fikcyjne profile: emerytka 95%, uczeń 25%, użytkownik hulajnogi 13%. Nie jest to sondaż.',
+      'Mieszkańcy: symulacja na 2 500 profilach z danych GUS, odpowiada model decyzyjny PCSS. Poparcie pakietu 56%, wśród seniorów 65+ 73%. To nie sondaż.',
       'Policja (rzeczywiste, 2022–2024): 237 zdarzeń z hulajnogą bez roweru. W noce z piątku na sobotę i z soboty na niedzielę (22–6): 9. W nocy w dowolny dzień: 27. Stare Miasto: 29, razem z Wildą, Jeżycami i Św. Łazarzem: 115. Brak informacji, czy hulajnoga była wypożyczona.',
-      'SOR WCMC (syntetyczne): 110 z 2 084 poszkodowanych na hulajnodze zgłosiło się w weekendowe noce. Wszystkie typy hulajnóg, bez lokalizacji i informacji o najmie.',
+      'SOR WCMC (syntetyczne): 110 z 2 084 poszkodowanych na hulajnodze zgłosiło się w weekendowe noce (godzina zgłoszenia, nie urazu). Wszystkie typy hulajnóg, bez lokalizacji i informacji o najmie.',
       'Światłowód (rzeczywiste, Jana Pawła II): nie wykrywa hulajnóg, nie zweryfikuje limitu.'
     ]
   }

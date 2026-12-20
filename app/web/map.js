@@ -53,7 +53,8 @@ export function cityMap(data, mode, area = -1) {
   </div>`
 }
 
-// Profile mieszkańców: każdy punkt to jeden profil, kolor mówi, czy popiera zmianę.
+// Profile mieszkańców: każdy punkt to jeden profil. Kolor losujemy (zawsze tak samo) zgodnie z prawdopodobieństwem poparcia,
+// które model podał dla profilu, żeby udział zielonych punktów odpowiadał wynikowi w procentach.
 // share: przeciętne poparcie 0–1; rozkład po mieście jest poglądowy.
 export function peopleMap(data, share, seed = 1, votes = null) {
   const names = ['Morasko', 'Piątkowo', 'Jeżyce', 'Grunwald', 'Wilda', 'Rataje', 'Naramowice', 'Głuszyna', 'Antoninek', 'Strzeszyn', 'Ławica', 'Szczepankowo']
@@ -67,7 +68,7 @@ export function peopleMap(data, share, seed = 1, votes = null) {
   return `<div class="cartography voices">
     <svg viewBox="0 0 620 590" class="city" role="img" aria-label="Poznań. Profile mieszkańców, zielone za zmianą, pomarańczowe przeciw">
       <g class="districts">${data.areas.map(a => `<path d="${a.path}"><title>${a.name}</title></path>`).join('')}</g>
-      <g class="dots">${data.mieszkancy.map((p, i) => votes ? (votes.has(i) ? dot(p, votes.size < 1000 ? 3.4 : 2.7, votes.get(i) < .5 ? 'no' : '') : '') : dot(p, 2.7, rand(i) > share + .22 * Math.sin(p[0] * 45 + seed) * Math.cos(p[1] * 60) ? 'no' : '')).join('')}</g>
+      <g class="dots">${data.mieszkancy.map((p, i) => votes ? (votes.has(i) ? dot(p, votes.size < 1000 ? 3.4 : 2.7, rand(i) > votes.get(i) ? 'no' : '') : '') : dot(p, 2.7, rand(i) > share + .22 * Math.sin(p[0] * 45 + seed) * Math.cos(p[1] * 60) ? 'no' : '')).join('')}</g>
       <g class="names">${labels}</g>
     </svg>
     <span class="north">N<svg width="16" height="21" viewBox="0 0 16 21"><path fill="currentColor" d="M0 21L8 0L16 21L8 16Z"/></svg></span>
@@ -87,7 +88,7 @@ export function eventMap(data, matched, {area = -1, focus = null, marker = null,
   const at = marker && xy(marker.c)
   const s = Math.min(1, k * 1.5)
   const rand = i => { const v = Math.sin(i * 12.9898 + (people?.seed ?? 1) * 78.233) * 43758.5453; return v - Math.floor(v) }
-  const layers = (people ? `<g class="dots layer-people">${data.mieszkancy.map((p, i) => people.votes ? (people.votes.has(i) ? dot(p, (1.9 * s).toFixed(2), people.votes.get(i) < .5 ? 'no' : '') : '') : dot(p, (1.7 * s).toFixed(2), rand(i) > people.share + .22 * Math.sin(p[0] * 45 + people.seed) * Math.cos(p[1] * 60) ? 'no' : '')).join('')}</g>` : '')
+  const layers = (people ? `<g class="dots layer-people">${data.mieszkancy.map((p, i) => people.votes ? (people.votes.has(i) ? dot(p, (1.9 * s).toFixed(2), rand(i) > people.votes.get(i) ? 'no' : '') : '') : dot(p, (1.7 * s).toFixed(2), rand(i) > people.share + .22 * Math.sin(p[0] * 45 + people.seed) * Math.cos(p[1] * 60) ? 'no' : '')).join('')}</g>` : '')
   const sorLayer = sor ? `<g class="dots layer-sor">${sor.map(c => dot(c, (4 * s).toFixed(2))).join('')}</g>` : ''  // pod zdarzeniami policji
   const extra = (cable ? `<g class="layer-cable"><path d="${line(cable, xy)}"/><text x="${(xy(cable[0])[0] + 8 * s).toFixed(1)}" y="${(xy(cable[0])[1] + 14 * s).toFixed(1)}" style="font-size:${(13 * s).toFixed(1)}px">światłowód</text></g>` : '') +
     (counters ? `<g class="layer-counters">${counters.map(c => { const [x, y] = xy(c.c), r = 5 * s

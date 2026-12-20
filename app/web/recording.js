@@ -3,11 +3,11 @@ import { $, icon } from './ui.js'
 const starts = ['09:19:22', '09:29:22', '09:11:22']
 const stamp = t => [Math.floor(t / 60), Math.floor(t % 60)].map(v => String(v).padStart(2, '0')).join(':')
 
-export function recording(scooter) {
+export function recording(scooter, crossing = false) {
   const other = scooter === 'else'
   if (other) scooter = false
   return `<h2>${other ? 'Z tej ulicy nie mamy nagrania. Tak wygląda pomiar na Jana Pawła II.' : scooter ? 'Tym kablem nie sprawdzisz limitu.' : 'Czy po zmianie auta zwolnią? Sprawdź bez kamer.'}</h2>
-    <p>${other ? 'Miejski światłowód mierzy prędkość aut bez kamer. Ustal, czy kabel biegnie wzdłuż ulicy z pytania, i porównaj te same pory przed zmianą i po niej.' : scooter ? 'Poproś operatorów o prędkości w strefie. Kabel nie wykrywa hulajnóg, rowerów ani pieszych.' : 'Przy 7 zdarzeniach w 7 lat trudno szybko ocenić efekt. Ustal, czy kabel obejmuje dojazd, sprawdź odczyt radarem i porównaj te same pory przed zmianą i po niej.'}</p>
+    <p>${other ? 'Miejski światłowód mierzy prędkość aut bez kamer. Ustal, czy kabel biegnie wzdłuż ulicy z pytania, i porównaj te same pory przed zmianą i po niej.' : scooter ? 'Poproś operatorów o prędkości w strefie. Kabel nie wykrywa hulajnóg, rowerów ani pieszych.' : (crossing ? 'Przy 7 zdarzeniach w 7 lat trudno szybko ocenić efekt. ' : 'Samych zdarzeń jest za mało, żeby szybko ocenić efekt zmiany. ') + 'Ustal, czy kabel obejmuje dojazd, sprawdź odczyt radarem i porównaj te same pory przed zmianą i po niej.'}</p>
     <div class="player">
       <div class="row"><strong>Jana Pawła II · 7.05.2024</strong><span>48 śladów w 6 min</span></div>
       <div id="signal">

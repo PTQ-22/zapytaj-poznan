@@ -48,8 +48,9 @@ function applyUnderstanding(e, r) {
 // Odpowiedzi modelu decyzyjnego PCSS napływają strumieniem; ekran pokazuje prawdziwy postęp.
 async function simulate(e) {
   const s = e.sim = {done: 0, total: 0}
+  const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 120000)  // symulacja nie może wisieć bez końca
   try {
-    const res = await fetch('/api/people', {method: 'POST', body: JSON.stringify({statement: e.survey.statement, touched: e.survey.touched, full: e.id >= 0})})
+    const res = await fetch('/api/people', {method: 'POST', signal: stop.signal, body: JSON.stringify({statement: e.survey.statement, touched: e.survey.touched, full: e.id >= 0})})
     const reader = res.body.getReader(), decoder = new TextDecoder()
     let buffer = ''
     for (;;) {
@@ -64,7 +65,8 @@ async function simulate(e) {
       }
     }
     if (!s.result) throw new Error('brak wyniku')
-  } catch { s.failed = true }
+  } catch { s.failed = true; if (current === e && e.tab === 'people' && !e.ran) sheet() }
+  finally { clearTimeout(limit) }
 }
 
 function real(e, r) {
@@ -74,7 +76,7 @@ function real(e, r) {
     groups: r.groups.map(g => [g.label, round(g.pct), g.n]),
     touched: r.touched?.n >= 15 && r.touched.n < r.n * .8 ? [r.touched.label, round(r.touched.pct), r.touched.n] : null, rest: r.rest && round(r.rest.pct),
     range: w?.mode === 'obie wersje' ? [round(Math.min(w.affirmative, w.negated)), round(Math.max(w.affirmative, w.negated))] : null,
-    votes: new Map(r.ids.map((id, i) => [id, r.votes[i]]))}
+    wording: w, votes: new Map(r.ids.map((id, i) => [id, r.votes[i]]))}
   e.profile = 0
   if (e === current) { chat(); if (e.tab === 'people' || e.ran) sheet() }
 }
@@ -82,12 +84,17 @@ function real(e, r) {
 const share = (a, b) => b ? Math.round(a / b * 1000) / 10 : null
 function facts(e) {
   const {m, all} = e.sor, u = e.u, s = e.support
+  // Każde źródło dostaje opis filtrów, które naprawdę zastosowano, żeby model nie przypisał liczbie innego znaczenia.
+  const veh = u.vehicle === 1 ? 'tylko hulajnoga' : u.vehicle === 0 ? 'tylko rower' : 'rower lub hulajnoga'
+  const pora = u.time === 'wn' ? 'tylko weekendowe noce' : u.time === 'n' ? 'tylko noc 22–6' : u.time === 'w' ? 'tylko wieczór i noc 18–6' : 'cała doba'
   const f = {rodzaj_pytania: e.survey?.proposal ? 'propozycja zmiany' : 'pytanie o stan lub fakty: odpowiedz na nie wprost liczbami',
     zakres_danych: 'policja i notatki SOR obejmują wyłącznie zdarzenia z rowerem lub hulajnogą'}
   if (!e.apply.health) f.notatki_sor = {uwaga: 'pominięte: pytanie niczego w notatkach nie zawęża'}
   else {
     f.notatki_sor = {dane: e.sor.located ? 'syntetyczne, WCMC; położenie przypadków jest ZAŁOŻONE (przybliżone, wzorowane na zdarzeniach policyjnych), bo oryginalne notatki nie podają miejsca' : 'syntetyczne, WCMC, bez miejsca zdarzenia',
-      ...(e.sor.located ? {miejsce: u.point ? `do 300 m od miejsca: ${u.spot}` : u.place} : {}), przypadki_pasujace_do_pytania: m.n, wszystkie_przypadki: all.n,
+      ...(e.sor.located ? {miejsce: u.point ? `do 300 m od miejsca: ${u.spot}` : u.place} : {}),
+      zastosowane_filtry: {pojazd: veh, pora: pora + ' (godzina zgłoszenia na SOR, nie urazu)', wiek: u.age == null ? 'wszyscy' : AGES[u.age]},
+      przypadki_pasujace_do_pytania: {liczba: m.n, opis: 'wszystkie przypadki po filtrach, bez względu na mechanizm urazu'}, wszystkie_przypadki: all.n,
       skierowani_do_szpitala: {liczba: m.hosp, proc: share(m.hosp, m.n), proc_w_calym_zbiorze: share(all.hosp, all.n)},
       uraz_glowy: {liczba: m.head, proc: share(m.head, m.n)}, upadek_bez_innego_pojazdu: {liczba: m.fall, proc: share(m.fall, m.n)},
       potracenie_lub_zderzenie: {liczba: m.hit, proc: share(m.hit, m.n)}}
@@ -99,6 +106,7 @@ function facts(e) {
   if (!e.apply.police) f.policja = {uwaga: 'pominięta: pytanie nie wskazuje miejsca ani pojazdu albo nie dotyczy ulicy'}
   else {
     f.policja = {dane: 'rzeczywiste, zdarzenia zgłoszone policji', miejsce: u.point ? `do 300 m od miejsca: ${u.spot}` : u.place ?? 'cały Poznań',
+      zastosowane_filtry: {pojazd: veh, pora, ...(u.age != null ? {wiek: 'pominięty: w danych policji nie ma wieku uczestników'} : {})},
       zdarzenia_pasujace: e.pol.n, w_tym_z_ciezkim_urazem: e.pol.severe}
     if (u.cars) f.policja.uwaga_o_zakresie = 'pytanie dotyczy samochodów, a te dane obejmują tylko zdarzenia z rowerem lub hulajnogą; to tło, nie odpowiedź na pytanie'
     if (u.time) f.policja.wszystkie_zdarzenia_o_kazdej_porze = e.pol.scope
@@ -120,7 +128,7 @@ function facts(e) {
 async function ask(question) {
   const id = cases.findIndex(c => norm(c.question) === norm(question))
   const u = understand(question, data)
-  const e = {question, id, u, sor: sorQuery(u, data.sor), pol: policeQuery(u, data),
+  const e = {question, id, u, sor: sorQuery(u, data.sor, id < 0 ? data.sorCases : null), pol: policeQuery(u, data),
     order: [...(id < 0 ? ['people', 'health', 'police', 'fibre'] : Object.keys(cases[id].tabs)), 'context'],
     apply: {people: true, health: true, police: id >= 0 || u.road, fibre: id >= 0 || !!u.fibre, context: id >= 0 || u.road},
     state: {}, ran: false, view: 'detail', profile: 0, memo: '', read: false}
@@ -136,6 +144,7 @@ async function ask(question) {
   e.thinking = true; send.disabled = true
   chat()
   const r = await api('understand', {question}, 40000)
+  if (!thread.includes(e)) return  // w międzyczasie zaczęto nową rozmowę
   e.offline = !r
   if (r && id < 0 && (r.off_topic || !r.statement)) {
     Object.assign(e, {thinking: false, reject: true, ran: true}); send.disabled = false
@@ -175,7 +184,7 @@ const skipped = (k, e) => k === 'health' ? 'pominięte, pytanie ich nie zawęża
 function progress(e, k, f) {
   const n = v => number(Math.round(v * f))
   if (k === 'people' && e.sim && !e.sim.failed) return e.sim.total ? `Model decyzyjny PCSS odpowiada za profile: ${number(e.sim.done)} z ${number(e.sim.total)}` : 'Wysyłam profile do modelu decyzyjnego PCSS…'
-  if (k === 'people') return `Model decyzyjny odpowiada za profile: ${n(2500)} z 2 500`
+  if (k === 'people') return 'Modele PCSS nie odpowiedziały. Pokazuję wynik przykładowy, nie symulację.'
   if (k === 'health') return `Czytam notatki: ${n(e.sor.all.n)} z ${number(e.sor.all.n)}, pasuje ${n(e.sor.m.n)}`
   if (k === 'police') return `Filtruję zdarzenia: ${n(2589)} z 2 589, pasuje ${n(e.found)}`
   if (k === 'context') return 'Łączę liczniki rowerowe, pogodę i wezwania ratownictwa…'
@@ -239,11 +248,11 @@ function answer(e) {
   if (c) return c
   if (e.llm) return {title: esc(e.llm.title), why: esc(e.llm.text), basis: esc(e.llm.basis)}
   const {m, all, narrowed} = e.sor, u = e.u
-  const why = [narrowed ? `Notatki SOR: ${cases_(m.n)}, skierowanie do szpitala ${rate(m.hosp, m.n)} (cały zbiór: ${rate(all.hosp, all.n)}).` : `Notatki SOR: ${cases_(m.n)}, pytanie ich nie zawęża.`]
+  const why = e.apply.health ? [narrowed ? `Notatki SOR (syntetyczne${e.sor.located ? ', położenie założone' : ''}): ${cases_(m.n)}, skierowanie do szpitala ${rate(m.hosp, m.n)} (cały zbiór: ${rate(all.hosp, all.n)}).` : `Notatki SOR: ${cases_(m.n)}, pytanie ich nie zawęża.`] : []
   if (u.topic === 'kask') why.push(`Uraz głowy: ${rate(m.headY, m.helmY)} w kasku, ${rate(m.headN, m.helmN)} bez kasku.`)
   if (u.topic === 'alk') why.push(`Alkohol potwierdzono w ${rate(m.alk, m.n)} notatek.`)
   if (e.apply.police) why.push(`Policja: ${events_(e.pol.n)}, w tym ${e.pol.severe} z ciężkim urazem.`)
-  return {title: e.apply.police && u.place ? `Policja: ${events_(e.pol.n)}, ${u.place}. Ciężkich: ${e.pol.severe}.` : narrowed ? `Pytanie dotyczy ${rate(m.n, all.n)} urazów z notatek SOR.` : 'Pytanie obejmuje wszystkie urazy z notatek SOR.',
+  return {title: e.apply.police && u.place ? `Policja: ${events_(e.pol.n)}, ${u.place}. Ciężkich: ${e.pol.severe}.` : !e.apply.health ? (e.support?.real ? `Symulacja mieszkańców: poparcie ${e.support.overall}%.` : 'Brak danych pasujących do pytania.') : narrowed ? `Pytanie dotyczy ${rate(m.n, all.n)} przypadków z notatek SOR.` : 'Pytanie obejmuje wszystkie przypadki z notatek SOR.',
     why: why.join(' '), basis: e.support?.real ? `Liczby policzone teraz na danych. Symulacja mieszkańców: poparcie ${e.support.overall}%. Model językowy PCSS nie ułożył wniosku, więc pokazuję same liczby.` : 'Liczby policzone teraz na danych. Reakcje mieszkańców są przykładowe.'}
 }
 
@@ -263,7 +272,7 @@ function tasks(e) {
 function chat() {
   if (!thread.length) {
     scroll.innerHTML = `<div class="welcome"><h1>Co chcesz sprawdzić w Poznaniu?</h1>
-      <p>Każde pytanie trafia do profili mieszkańców i do notatek z SOR. Pytania o ulice sprawdzamy też w bazie policji i na światłowodzie.</p>
+      <p>Każde pytanie trafia do profili mieszkańców. Notatki z SOR, bazę policji i światłowód program dobiera do pytania.</p>
       <div class="suggest"><small>Zacznij od</small>${presets.map(([, q], i) => `<button data-preset="${i}"><span>${q}</span>${icon('right', 14)}</button>`).join('')}</div></div>`
     return
   }
@@ -336,7 +345,7 @@ function side(e, k) {
         <div class="fields">${note.fields.map((name, i) => `<div style="--i:${i}"><small>${name}</small>${note.values[i]}</div>`).join('')}</div></div></figure>`
   }
   if (k === 'people' || (k === 'summary' && !e.apply.police))
-    return fig(peopleMap(data, e.support.overall / 100, hash(e.question) % 50, e.sim && !e.sim.failed ? e.support.votes ?? new Map() : null), e.support.real ? `<span class="key green"></span>za <span class="key warm" style="margin-left:12px"></span>przeciw · ${number(e.support.n)} profili. Każdy punkt to jeden profil z odpowiedzią modelu, nie głos mieszkańca.` : e.sim && !e.sim.failed ? 'Punkty pojawią się, gdy model odpowie za wszystkie profile.' : `<span class="key green"></span>za <span class="key warm" style="margin-left:12px"></span>przeciw · 2 500 profili w 42 osiedlach. Każdy punkt to jeden profil, nie głos mieszkańca.${e.id === 1 ? ' Rozkład na mapie jest przykładowy.' : ' Wynik przykładowy.'}`)
+    return fig(peopleMap(data, e.support.overall / 100, hash(e.question) % 50, e.sim && !e.sim.failed ? e.support.votes ?? new Map() : null), e.support.real ? `<span class="key green"></span>za <span class="key warm" style="margin-left:12px"></span>przeciw · ${number(e.support.n)} profili. Każdy punkt to jeden profil, nie głos mieszkańca. Kolor losujemy zgodnie z prawdopodobieństwem poparcia, które podał model.` : e.sim && !e.sim.failed ? 'Punkty pojawią się, gdy model odpowie za wszystkie profile.' : `<span class="key green"></span>za <span class="key warm" style="margin-left:12px"></span>przeciw · 2 500 profili w 42 osiedlach. Każdy punkt to jeden profil, nie głos mieszkańca.${e.id === 1 ? ' Rozkład na mapie jest przykładowy.' : ' Wynik przykładowy.'}`)
   if (k === 'police' && e.id === 0 && e.view !== 'detail') return fig(cityMap(data, e.view), e.view === 'late'
     ? '<span class="key"></span>22 przejazdy z kolejnym zdarzeniem <span class="key quiet" style="margin-left:12px"></span>4 bez kolejnych'
     : '<span class="key green"></span>26 przejazdów z co najmniej 3 zdarzeniami w latach 2018–2021')
@@ -359,7 +368,7 @@ function sheet() {
       <h1>Jedno pytanie, cztery źródła.</h1>
       <p>Zadaj pytanie po lewej. Program sam dobiera źródła i liczy odpowiedź na danych.</p>
       <div class="rows">
-        <div><b>Mieszkańcy</b><p>2 500 profili, odpowiada model decyzyjny PCSS. Każde pytanie.</p>${kind('people')}</div>
+        <div><b>Mieszkańcy</b><p>2 500 profili z danych GUS, odpowiada model decyzyjny PCSS. Dwa przygotowane scenariusze liczymy na wszystkich profilach, pytania wpisane na próbie 600.</p>${kind('people')}</div>
         <div><b>Notatki SOR</b><p>${number(sorQuery({}, data.sor).all.n)} przypadków z WCMC odczytanych z tekstu. Notatki nie podają miejsca, więc położenie przypadków jest założone (przybliżone, na wzór zdarzeń policyjnych).</p>${kind('health')}</div>
         <div><b>Policja</b><p>2 589 zdarzeń z rowerem lub hulajnogą. Pytania o ulice.</p>${kind('police')}</div>
         <div><b>Światłowód</b><p>Prędkość aut bez kamer. Pytania o ruch aut.</p>${kind('fibre')}</div>
@@ -482,7 +491,7 @@ function health(e) {
       <div><h3>O której trafiają na SOR</h3>${bars(anyTime.band, BANDS, i => u.time ? i === 0 || (u.time === 'w' && i === 4) : true)}</div>
       <div><h3>Wiek poszkodowanych</h3>${bars(anyAge.age, AGES, i => u.age == null || i === u.age)}</div>
     </div>
-    <p class="fine">Zielone słupki pasują do pytania. WCMC, 2022–10.2026, dane syntetyczne. Pola z tekstu odczytał model decyzyjny PCSS.</p>`
+    <p class="fine">${u.time === 'wn' ? `Zielony słupek to noc 22–6 we wszystkie dni; na weekendowe noce przypada z niego ${number(m.n)}.` : 'Zielone słupki pasują do pytania.'} Godzina to czas zgłoszenia na SOR, nie urazu. WCMC, 2022–10.2026, dane syntetyczne. Pola z tekstu odczytał model decyzyjny PCSS.</p>`
 }
 
 function hoursChart(hours, time) {
@@ -496,7 +505,7 @@ function police(e) {
   if (e.id === 1) {
     const city = policeQuery({...e.u, area: null}, data)
     return `<h2>Weekendowe noce to ${city.n} z ${city.scope} zdarzeń z hulajnogą.</h2>
-      <p class="lead">Zakaz wypożyczeń w noce z piątku na sobotę i z soboty na niedzielę objąłby <b>${rate(city.n, city.scope)}</b> zgłoszonych zdarzeń. Najwięcej jest ich między 14 a 18.</p>
+      <p class="lead">Zakaz wypożyczeń w noce z piątku na sobotę i z soboty na niedzielę dotyczy pory, na którą przypada <b>${rate(city.n, city.scope)}</b> zgłoszonych zdarzeń w całym Poznaniu. Najwięcej jest ich między 14 a 18.</p>
       <div><h3>O której dochodzi do zdarzeń z hulajnogą, cały Poznań</h3>${hoursChart(city.hours, true)}</div>
       <dl class="stats">
         <div class="big"><dt>Weekendowe noce</dt><dd data-count="${city.n}">${city.n}</dd></div>
@@ -548,7 +557,7 @@ function people(e) {
     ${s.touched ? `<dl class="stats"><div><dt>Osoby, których zmiana dotyczy · ${esc(s.touched[0])} (${s.touched[2]})</dt><dd>${s.touched[1]}% <small>poparcia</small></dd></div>
       <div><dt>Pozostali mieszkańcy</dt><dd>${s.rest}% <small>poparcia</small></dd></div></dl>` : ''}
     <div class="ask"><small>Zdanie, które model ocenia dla każdego profilu</small>${esc(e.survey.statement)}
-      <small style="margin-top:8px">Pytamy też o wersję zaprzeczoną i uśredniamy obie odpowiedzi, bo samo sformułowanie przesuwa wynik.</small></div>
+      <small style="margin-top:8px">${s.wording && s.wording.mode !== 'obie wersje' ? 'Pytaliśmy też o wersję zaprzeczoną, ale odpowiedzi na nią były niespójne, więc pokazujemy wynik wersji twierdzącej.' : 'Pytamy też o wersję zaprzeczoną i uśredniamy obie odpowiedzi, bo samo sformułowanie przesuwa wynik.'}</small></div>
     <div><h3 class="under">Poparcie według grup<span>liczba profili w grupie</span></h3>
       <div class="gbars">${rows.map(([g, v, n], k) => `<div><span>${g} <small>${n}</small></span><i><b style="width:${v}%;animation-delay:${500 + k * 300}ms"></b></i><em>${v}%</em></div>`).join('')}</div></div>
     <div><h3 class="under">Trzy profile z bliska<span>odpowiedzi modelu PCSS</span></h3>
@@ -562,7 +571,7 @@ function peopleExample(e) {
   const i = e.id, j = e.profile, {groups, overall} = e.support
   const persons = i < 0 ? null : profiles[i]
   return `<h2>${i === 1 ? 'Zapytaj oddzielnie o limit i nocny zakaz.' : i === 0 ? 'Sprawdź, komu wolniejszy dojazd może utrudnić podróż.' : 'Jak zareagują mieszkańcy?'}</h2>
-    <div class="score"><strong data-count="${overall}" data-suffix="%">${overall}%</strong><div><b>poparcia <small>±10 pkt proc.</small></b><span>Wynik przykładowy. W makiecie model nie odpowiada za wszystkie 2 500 profili.</span></div></div>
+    <div class="score"><strong data-count="${overall}" data-suffix="%">${overall}%</strong><div><b>poparcia</b><span>Wynik przykładowy, nie symulacja: modele PCSS nie odpowiedziały.</span></div></div>
     <dl class="stats"><div><dt>Osoby, których zmiana dotyczy · ${e.support.touched?.[0]}</dt><dd>${(e.support.touched?.[1] ?? 0)}% <small>poparcia</small></dd></div>
       <div><dt>Pozostali mieszkańcy</dt><dd>${Math.min(96, Math.round((overall * 100 - (e.support.touched?.[1] ?? 0) * 15) / 85))}% <small>poparcia</small></dd></div></dl>
     <div class="ask"><small>Pytanie, które dostaje każdy profil</small>Czy popierasz taką zmianę: „${esc(e.question.replace(/^czy\s+/i, '').replace(/\?$/, ''))}”?
@@ -600,7 +609,7 @@ function context(e) {
     <p class="fine">Źródła do podłączenia: liczniki rowerowe miasta, dane pogodowe z portalu Otwarte Dane Poznań, wezwania zespołów ratownictwa z dane.gov.pl. Zielone słupki: noc 22–6 oraz miesiące ze średnią temperaturą od 14°C.</p>`
 }
 
-const fibre = e => recording(e.id === 1 ? true : e.id === 0 || e.u.fibre === 'here' ? false : 'else')
+const fibre = e => recording(e.id === 1 ? true : e.id === 0 || e.u.fibre === 'here' ? false : 'else', e.id === 0)
 
 /* ---------- notatka ---------- */
 
@@ -658,7 +667,7 @@ document.addEventListener('click', ev => {
   if (d.preset) { if (!send.disabled) ask(presets[+d.preset][1]); return }
   if (d.open) {
     const [i, k] = d.open.split(':')
-    if (!thread[+i].ran) return
+    if (!thread[+i].ran || (current && !current.ran)) return  // w trakcie analizy nie przełączamy na wcześniejsze pytania
     current = thread[+i]; current.tab = k
     chat(); sheet(); return
   }
