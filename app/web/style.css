@@ -298,3 +298,5 @@ h3.under span { color:var(--faint); font-size:12px }
 dialog .rows.plan > div { grid-template-columns:120px minmax(0,1fr) }
 
 .gbars span small { color:var(--faint); font-size:12px; margin-left:4px }
+
+.layer-route path { fill:none; stroke:var(--bad); stroke-width:2.5; stroke-opacity:.55; stroke-linecap:round; vector-effect:non-scaling-stroke }

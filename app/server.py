@@ -35,11 +35,20 @@ def locate(question):
         if not q:
             continue
         url = 'https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode(
-            {'q': q + ', Poznań', 'format': 'jsonv2', 'limit': 1, 'viewbox': '16.73,52.51,17.08,52.29', 'bounded': 1})
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'zapytaj-miasto-demo/1.0'}), timeout=4) as r:
+            {'q': q + ', Poznań', 'format': 'jsonv2', 'limit': 40, 'viewbox': '16.73,52.51,17.08,52.29', 'bounded': 1, 'polygon_geojson': 1})
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'zapytaj-miasto-demo/1.0'}), timeout=6) as r:
             hits = json.load(r)
         if hits:
-            return {'label': (label or name).strip(), 'point': [round(float(hits[0]['lon']), 5), round(float(hits[0]['lat']), 5)]}
+            top = hits[0]
+            out = {'label': (label or name).strip(), 'point': [round(float(top['lon']), 5), round(float(top['lat']), 5)]}
+            # Trasa (np. Wartostrada) to w OpenStreetMap wiele odcinków o tej samej nazwie: bierzemy wszystkie, nie jeden punkt.
+            if top.get('category') == 'highway' and top.get('geojson', {}).get('type') == 'LineString':
+                route = [[[round(x, 5), round(y, 5)] for x, y in h['geojson']['coordinates']] for h in hits
+                         if h.get('category') == 'highway' and h.get('name') == top.get('name') and h.get('geojson', {}).get('type') == 'LineString']
+                metres = sum((((a[0] - b[0]) * 67900) ** 2 + ((a[1] - b[1]) * 111320) ** 2) ** .5 for seg in route for a, b in zip(seg, seg[1:]))
+                if metres > 800:
+                    out['route'] = route
+            return out
     return None
 
 
@@ -81,7 +90,7 @@ def understand(q):
 
     def find():
         try:
-            spot['found'] = cached('locate2', language.norm(q), lambda: {'found': locate(q)})['found']
+            spot['found'] = cached('locate3', language.norm(q), lambda: {'found': locate(q)})['found']
         except Exception as e:
             sys.stderr.write(f'błąd lokalizacji: {type(e).__name__}\n')
     finder = threading.Thread(target=find, daemon=True)

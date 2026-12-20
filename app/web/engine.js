@@ -90,9 +90,20 @@ export function placeSor(data) {
 }
 
 // cases: przypadki z założonym położeniem (placeSor). Gdy pytanie wskazuje miejsce, liczymy tylko przypadki z tego miejsca.
+// Czy punkt leży do 300 m od wskazanego miejsca: od punktu albo, gdy miejsce jest trasą (np. Wartostrada), od najbliższego jej odcinka.
+const M = p => [p[0] * 67900, p[1] * 111320]
+function toSegment(p, a, b) {
+  const [px, py] = M(p), [ax, ay] = M(a), [bx, by] = M(b), dx = bx - ax, dy = by - ay
+  const t = dx || dy ? Math.max(0, Math.min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy))) : 0
+  return Math.hypot(px - ax - t * dx, py - ay - t * dy)
+}
+export const nearPlace = (p, u) => u.route
+  ? u.route.some(seg => seg.some((a, i) => i && toSegment(p, seg[i - 1], a) < 300))
+  : Math.hypot((p[0] - u.point[0]) * 67900, (p[1] - u.point[1]) * 111320) < 300
+
 export function sorQuery(u, cube, cases = null) {
   const here = cases && (u.point || u.street != null || u.area != null) ? cases.filter(k => u.point
-    ? Math.hypot((k.c[0] - u.point[0]) * 67900, (k.c[1] - u.point[1]) * 111320) < 300 : u.street != null ? k.street === u.street : k.area === u.area) : null
+    ? nearPlace(k.c, u) : u.street != null ? k.street === u.street : k.area === u.area) : null
   if (here) {
     const local = sorQuery(u, here.map(k => k.row))
     const points = here.filter(k => (u.vehicle == null || k.row[0] === u.vehicle) && (u.age == null || k.row[1] === u.age) && sorWhen(u.time, k.row)).map(k => k.c)
@@ -111,7 +122,7 @@ export function sorQuery(u, cube, cases = null) {
 export function policeQuery(u, data) {
   const inArea = u.area == null ? null : new Set(data.areas.find(a => a.id === u.area).events)
   const vehicle = p => u.vehicle == null || p[3] === u.vehicle
-  const near = p => Math.hypot((p[0] - u.point[0]) * 67900, (p[1] - u.point[1]) * 111320) < 300  // metry od wskazanego miejsca
+  const near = p => nearPlace(p, u)
   const where = p => u.point ? near(p) : u.street != null ? p[7] === u.street : !inArea || inArea.has(p)
   const when = p => u.time == null || (u.time === 'wn' ? weekendNight(p[6], p[5]) : hourWhen(u.time, p[5]))
   const scope = data.zdarzenia.filter(p => vehicle(p) && where(p))

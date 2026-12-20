@@ -42,7 +42,7 @@ function applyUnderstanding(e, r) {
   const street = s.street == null ? -1 : data.ulice.findIndex(n => norm(n) === norm(s.street))
   Object.assign(u, {vehicle: s.vehicle, age: s.age, time: s.time, topic: s.topic, cars: s.cars, road: s.road, fibre: s.fibre, place: s.place,
     area: s.area == null ? null : data.areas.find(a => a.name === s.area)?.id ?? null, street: street < 0 ? null : street,
-    point: r.location?.point ?? null, spot: r.location?.label ?? null})
+    point: r.location?.point ?? null, route: r.location?.route ?? null, spot: r.location?.label ?? null})
   u.chips = chips(u)
   e.sor = sorFor(e.id, u); e.pol = policeQuery(u, data); e.found = e.pol.n
   plan(e)
@@ -106,7 +106,7 @@ function facts(e) {
   if (!e.apply.health) f.notatki_sor = {uwaga: 'pominięte: pytanie niczego w notatkach nie zawęża'}
   else {
     f.notatki_sor = {dane: e.sor.located ? 'syntetyczne, WCMC; położenie przypadków jest ZAŁOŻONE (przybliżone, wzorowane na zdarzeniach policyjnych), bo oryginalne notatki nie podają miejsca' : 'syntetyczne, WCMC, bez miejsca zdarzenia',
-      ...(e.sor.located ? {miejsce: u.point ? `do 300 m od miejsca: ${u.spot}` : u.place} : {}),
+      ...(e.sor.located ? {miejsce: u.point ? `do 300 m od ${u.route ? 'trasy' : 'miejsca'}: ${u.spot}` : u.place} : {}),
       zastosowane_filtry: {pojazd: veh, pora: pora + ' (godzina zgłoszenia na SOR, nie urazu)', wiek: u.age == null ? 'wszyscy' : AGES[u.age]},
       przypadki_pasujace_do_pytania: {liczba: m.n, opis: 'wszystkie przypadki po filtrach, bez względu na mechanizm urazu'}, wszystkie_przypadki: all.n,
       skierowani_do_szpitala: {liczba: m.hosp, proc: share(m.hosp, m.n), proc_w_calym_zbiorze: share(all.hosp, all.n)},
@@ -119,7 +119,7 @@ function facts(e) {
   }
   if (!e.apply.police) f.policja = {uwaga: 'pominięta: pytanie nie wskazuje miejsca ani pojazdu albo nie dotyczy ulicy'}
   else {
-    f.policja = {dane: 'rzeczywiste, zdarzenia zgłoszone policji', miejsce: u.point ? `do 300 m od miejsca: ${u.spot}` : u.place ?? 'cały Poznań',
+    f.policja = {dane: 'rzeczywiste, zdarzenia zgłoszone policji', miejsce: u.point ? `do 300 m od ${u.route ? 'trasy' : 'miejsca'}: ${u.spot}` : u.place ?? 'cały Poznań',
       zastosowane_filtry: {pojazd: veh, pora, ...(u.age != null ? {wiek: 'pominięty: w danych policji nie ma wieku uczestników'} : {})},
       zdarzenia_pasujace: e.pol.n, w_tym_z_ciezkim_urazem: e.pol.severe}
     if (u.cars) f.policja.uwaga_o_zakresie = 'pytanie dotyczy samochodów, a te dane obejmują tylko zdarzenia z rowerem lub hulajnogą; to tło, nie odpowiedź na pytanie'
@@ -347,8 +347,12 @@ function policeMap(e) {
   }
   if (e.id === 1) return {list: policeQuery({...u, area: null}, data).list, opts: {area: u.area},
     caption: '<span class="key"></span>Zdarzenia z hulajnogą w weekendowe noce. Szare punkty to pozostałe zdarzenia. Obrys: Stare Miasto.'}
-  if (u.point) return {list: e.pol.list, opts: {focus: [[u.point[0] - .02, u.point[1] - .011], [u.point[0] + .02, u.point[1] + .011]], marker: {c: u.point, label: u.spot}},
-    caption: `<span class="key"></span>Zdarzenia do 300 m od miejsca: ${esc(u.spot)}. Szare punkty to pozostałe zdarzenia w okolicy. Położenie z OpenStreetMap.`}
+  if (u.point) {
+    const all = u.route ? u.route.flat() : [[u.point[0] - .02, u.point[1] - .011], [u.point[0] + .02, u.point[1] + .011]]
+    const mid = u.route ? u.route.reduce((a, b) => b.length > a.length ? b : a) : null
+    return {list: e.pol.list, opts: {focus: all, route: u.route, marker: {c: mid ? mid[mid.length >> 1] : u.point, label: u.spot, plain: !!u.route}},
+      caption: `<span class="key"></span>Zdarzenia do 300 m od ${u.route ? 'trasy' : 'miejsca'}: ${esc(u.spot)}. Szare punkty to pozostałe zdarzenia w okolicy. Położenie z OpenStreetMap.`}
+  }
   const focus = u.street != null ? e.pol.scopeList : u.area != null ? data.osiedla[u.area].r.flat() : null
   return {list: e.pol.list, opts: {area: u.street == null ? u.area ?? -1 : -1, focus: focus?.length ? focus : null},
     caption: `<span class="key"></span>Zdarzenia pasujące do pytania${u.place ? ', ' + u.place : ''}. Szare punkty to pozostałe zdarzenia.`}
