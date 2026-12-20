@@ -71,6 +71,9 @@ def _env():
                     cfg[k.strip()] = v.strip().strip('"').strip("'")
     except OSError:
         pass
+    for k in ("PCSS_API_KEY", "PCSS_BASE_URL", "GUS_API_KEY"):  # na serwerze klucze przychodzą ze zmiennych środowiska
+        if os.environ.get(k):
+            cfg[k] = os.environ[k]
     return cfg
 
 

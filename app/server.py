@@ -1,7 +1,7 @@
 import pathlib
 """Serwer aplikacji „Zapytaj Poznań”: ekran z app/web i trzy usługi liczące na modelach PCSS.
 Uruchomienie: python3 app/server.py [port]   (domyślnie 8000). Tylko biblioteka standardowa."""
-import hashlib, json, sys, threading, urllib.parse, urllib.request
+import hashlib, json, os, sys, threading, urllib.parse, urllib.request
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -185,8 +185,8 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 if __name__ == '__main__':
-    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
-    srv = ThreadingHTTPServer(('127.0.0.1', port), partial(Handler, directory=str(ROOT / 'web')))
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else int(os.environ.get('PORT', 8000))
+    srv = ThreadingHTTPServer((os.environ.get('HOST', '127.0.0.1'), port), partial(Handler, directory=str(ROOT / 'web')))
     srv.daemon_threads = True
     print(f'Zapytaj Poznań: http://localhost:{port}')
     srv.serve_forever()

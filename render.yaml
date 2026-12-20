@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: zapytaj-poznan
+    runtime: docker
+    plan: free
+    region: frankfurt
+    healthCheckPath: /index.html
+    envVars:
+      - key: PCSS_API_KEY
+        sync: false
+      - key: PCSS_BASE_URL
+        sync: false
