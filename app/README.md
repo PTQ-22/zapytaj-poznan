@@ -4,7 +4,7 @@
 1. Skopiuj `../.env.example` do `../.env` i wpisz klucze GUS i PCSS.
 2. `python3 app/server.py` i otwórz http://localhost:8000.
 
-Bez zależności spoza Pythona 3. Wyniki modeli są zapamiętywane w `app/cache/` (poza repo): to samo pytanie drugi raz wraca od razu i nie zużywa tokenów. Gdy serwer PCSS nie odpowiada, ekran przechodzi na reguły z przeglądarki i oznacza liczby mieszkańców jako przykładowe.
+Bez zależności spoza Pythona 3. Wyniki modeli są zapamiętywane w `app/cache/` (w repozytorium): to samo pytanie drugi raz wraca od razu i nie zużywa tokenów. Gdy serwer PCSS nie odpowiada, ekran przechodzi na reguły z przeglądarki i oznacza liczby mieszkańców jako przykładowe.
 
 ## Co jest gdzie
 - `server.py` – ekran i trzy usługi: `/api/understand`, `/api/people` (strumień postępu), `/api/summary`.

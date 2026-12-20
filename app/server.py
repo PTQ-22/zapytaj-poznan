@@ -36,7 +36,7 @@ def locate(question):
             continue
         url = 'https://nominatim.openstreetmap.org/search?' + urllib.parse.urlencode(
             {'q': q + ', Poznań', 'format': 'jsonv2', 'limit': 1, 'viewbox': '16.73,52.51,17.08,52.29', 'bounded': 1})
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'zapytaj-miasto-demo/1.0'}), timeout=8) as r:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'zapytaj-miasto-demo/1.0'}), timeout=4) as r:
             hits = json.load(r)
         if hits:
             return {'label': (label or name).strip(), 'point': [round(float(hits[0]['lon']), 5), round(float(hits[0]['lat']), 5)]}
@@ -63,20 +63,33 @@ def describe(where):
     return text[:1].upper() + text[1:] if text else 'Wszyscy'
 
 
-PINNED = json.loads((pathlib.Path(__file__).parent / 'data' / 'presets.json').read_text(encoding='utf-8'))
+PINNED = {' '.join(k.split()).rstrip(' ?!.'): v for k, v in json.loads((pathlib.Path(__file__).parent / 'data' / 'presets.json').read_text(encoding='utf-8')).items()}
+
+
+def qkey(q):
+    """Pytanie bez wielkości liter, polskich znaków, zbędnych spacji i końcowej interpunkcji."""
+    return ' '.join(language.norm(q).split()).rstrip(' ?!.')
 
 
 def understand(q):
     """Rozumienie pytania (pamiętane) plus położenie nazwanego miejsca (pamiętane osobno; nieudane szukanie ponawiamy przy następnym pytaniu)."""
-    pinned = PINNED.get(language.norm(q))
+    pinned = PINNED.get(qkey(q))
     if pinned:  # gotowe pytania mają stałe rozumienie, żeby wynik na pokazie nie zależał od chwilowej odpowiedzi modelu
         return json.loads(json.dumps(pinned))
-    res = cached('understand5', language.norm(q), lambda: language.understand(q) or language.understand(q, model=BACKUP_MODEL))
-    if res and not res.get('off_topic'):
+    # Miejsca szukamy równolegle z rozumieniem pytania i czekamy na nie najwyżej kilkanaście sekund.
+    spot = {}
+
+    def find():
         try:
-            res['location'] = cached('locate2', language.norm(q), lambda: {'found': locate(q)})['found']
+            spot['found'] = cached('locate2', language.norm(q), lambda: {'found': locate(q)})['found']
         except Exception as e:
             sys.stderr.write(f'błąd lokalizacji: {type(e).__name__}\n')
+    finder = threading.Thread(target=find, daemon=True)
+    finder.start()
+    res = cached('understand5', language.norm(q), lambda: language.understand(q) or language.understand(q, model=BACKUP_MODEL))
+    if res and not res.get('off_topic'):
+        finder.join(12)
+        res['location'] = spot.get('found')
         if res.get('location'):
             res['u'].update(road=True, place='okolice: ' + res['location']['label'])
     return res
@@ -85,11 +98,18 @@ def understand(q):
 def cached(kind, key, make):
     """Wynik modelu językowego z pamięci na dysku; None nie jest zapamiętywane."""
     path = CACHE / f'{kind}-{hashlib.sha256(json.dumps(key, ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20]}.json'
-    if path.exists():
+    try:
         return json.loads(path.read_text(encoding='utf-8'))
+    except (OSError, ValueError):  # brak pliku albo plik uszkodzony: liczymy od nowa
+        pass
     out = make()
     if out is not None:
-        path.write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
+        try:  # zapis przez plik tymczasowy, żeby równoległe żądanie nie przeczytało połowy
+            tmp = path.with_suffix(f'.{threading.get_ident()}.tmp')
+            tmp.write_text(json.dumps(out, ensure_ascii=False), encoding='utf-8')
+            tmp.replace(path)
+        except OSError:
+            pass
     return out
 
 

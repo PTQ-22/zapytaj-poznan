@@ -48,7 +48,7 @@ function applyUnderstanding(e, r) {
 // Odpowiedzi modelu decyzyjnego PCSS napływają strumieniem; ekran pokazuje prawdziwy postęp.
 async function simulate(e) {
   const s = e.sim = {done: 0, total: 0}
-  const stop = new AbortController(), limit = setTimeout(() => stop.abort(), 120000)  // symulacja nie może wisieć bez końca
+  const stop = new AbortController(), limit = setTimeout(() => stop.abort(), e.id >= 0 ? 180000 : 60000)  // symulacja nie może wisieć bez końca
   try {
     const res = await fetch('/api/people', {method: 'POST', signal: stop.signal, body: JSON.stringify({statement: e.survey.statement, touched: e.survey.touched, full: e.id >= 0})})
     const reader = res.body.getReader(), decoder = new TextDecoder()
@@ -78,7 +78,17 @@ function real(e, r) {
     range: w?.mode === 'obie wersje' ? [round(Math.min(w.affirmative, w.negated)), round(Math.max(w.affirmative, w.negated))] : null,
     wording: w, votes: new Map(r.ids.map((id, i) => [id, r.votes[i]]))}
   e.profile = 0
+  prepareSummary(e)
   if (e === current) { chat(); if (e.tab === 'people' || e.ran) sheet() }
+}
+
+// Wniosek zamawiamy od razu po symulacji, żeby był gotowy, zanim użytkownik dojdzie do ostatniego etapu.
+function prepareSummary(e) {
+  if (e.id >= 0 || !e.survey || e.summary) return
+  try {
+    const {vehicle, age, time, topic, place} = e.u
+    e.summary = api('summary', {question: e.question, u: {vehicle, age, time, topic, place}, facts: facts(e)}, 30000)
+  } catch { e.summary = Promise.resolve(null) }
 }
 
 const share = (a, b) => b ? Math.round(a / b * 1000) / 10 : null
@@ -115,7 +125,7 @@ function facts(e) {
       .sort((a, b) => b.zdarzenia - a.zdarzenia).slice(0, 3)
   }
   if (s.real) {
-    const sorted = [...s.groups].sort((a, b) => b[1] - a[1]), top = sorted[0], low = sorted.at(-1)
+    const sorted = [...s.groups].sort((a, b) => b[1] - a[1]), top = sorted[0] ?? ['wszyscy', s.overall], low = sorted.at(-1) ?? top
     f.mieszkancy = {dane: 'symulacja, nie sondaż', ...(e.survey?.proposal ? {} : {uwaga: 'symulacja mierzy poparcie dla działań w tej sprawie, nie odpowiada na pytanie o fakty'}),
       zdanie_oceniane: e.survey?.statement, liczba_profili: s.n, poparcie_proc: s.overall,
       ...(s.range && s.range[0] !== s.range[1] ? {poparcie_zaleznie_od_sformulowania_proc: s.range} : {}),
@@ -126,7 +136,8 @@ function facts(e) {
 }
 
 async function ask(question) {
-  const id = cases.findIndex(c => norm(c.question) === norm(question))
+  const tidy = t => norm(t).replace(/\s+/g, ' ').replace(/[ ?!.]+$/, '')
+  const id = cases.findIndex(c => tidy(c.question) === tidy(question))
   const u = understand(question, data)
   const e = {question, id, u, sor: sorQuery(u, data.sor, id < 0 ? data.sorCases : null), pol: policeQuery(u, data),
     order: [...(id < 0 ? ['people', 'health', 'police', 'fibre'] : Object.keys(cases[id].tabs)), 'context'],
@@ -220,8 +231,8 @@ function run(e) {
       const finish = () => { e.writing = false; e.ran = true; e.live = null; e.tab = 'summary'; send.disabled = false; chat(); sheet() }
       if (e.id >= 0 || !e.survey) return finish()
       e.writing = true; chat()
-      const {vehicle, age, time, topic, place} = e.u
-      api('summary', {question: e.question, u: {vehicle, age, time, topic, place}, facts: facts(e)}, 15000).then(r => { if (id !== runId) return; e.llm = r; finish() })
+      prepareSummary(e)
+      e.summary.then(r => { if (id !== runId) return; e.llm = r; finish() })
       return
     }
     const k = e.order[i], start = performance.now(), length = PACE[k]

@@ -25,7 +25,7 @@ export function understand(question, data) {
     return n.length > 4 && q.includes(' ' + n.slice(0, n.length <= 6 ? -1 : -2))
   }) ?? (has(/centrum|srodmiesc/) ? data.areas.find(a => a.name === 'Stare Miasto') : null)
   if (district) u.area = district.id
-  const here = has(/srodk[aeiąęo]\b|srodce|jana pawla/)
+  const here = has(/srodk[ae]\b|srodce|jana pawla/)
   if (here) u.street = data.ulice.findIndex(n => norm(n).startsWith('jana pawla'))
   else if (has(/ marcin/)) u.street = data.ulice.findIndex(n => norm(n).endsWith('marcin'))
   else data.ulice.forEach((name, i) => {

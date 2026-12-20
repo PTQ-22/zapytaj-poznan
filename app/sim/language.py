@@ -135,7 +135,7 @@ def resolve_street(name, question=''):
     ulice = _load_data()['ulice']
     q = norm(question)
     # engine.js: wzmianka o Śródce lub Jana Pawła oznacza ul. Jana Pawła II (nagranie światłowodu)
-    if re.search(r'srodk[aeio]\b|srodce', q) or 'jana pawla' in q:
+    if re.search(r'srodk[ae]\b|srodce', q) or 'jana pawla' in q:
         return next(n for n in ulice if norm(n).startswith('jana pawla'))
     if not isinstance(name, str) or not name.strip():
         return None

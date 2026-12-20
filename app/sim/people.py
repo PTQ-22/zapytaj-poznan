@@ -53,8 +53,9 @@ DEFAULT_WORKERS = 64           # 300 profili: 32 wątki 12,8 s, 64 – 5,3 s, 12
 SAMPLE_SEED = 2026
 MIN_GROUP_N = 15
 MIN_NEG_CORR = 0.5
-RETRIES = 3
-TIMEOUT = 60
+RETRIES = 2
+TIMEOUT = 20           # jedna odpowiedź trwa zwykle 1–2 s; dłuższe czekanie blokowałoby pokaz
+MIN_ANSWERED = 0.9     # poniżej tej części próby nie pokazujemy wyniku
 
 
 # --- konfiguracja i wywołanie PCSS ---------------------------------------------------------------
@@ -403,8 +404,8 @@ def simulate(statement, profiles, touched=None, on_progress=None, sample=None, *
                 except Exception:
                     pass
     ok = [i for i in range(len(chosen)) if res[i] is not None]
-    if not ok:
-        raise RuntimeError("Model PCSS nie odpowiedział" + (f" ({fatal})" if fatal else ""))
+    if len(ok) < MIN_ANSWERED * len(chosen):
+        raise RuntimeError(f"Model PCSS odpowiedział tylko za {len(ok)} z {len(chosen)} profili" + (f" ({fatal})" if fatal else ""))
     prof = [chosen[i] for i in ok]
     pa = [res[i]["za"] for i in ok]
     pn = [res[i]["nie"] for i in ok]
